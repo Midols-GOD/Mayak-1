@@ -476,8 +476,8 @@
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Пропозиції від нас</h2>
             </div>
 
-            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                <!-- ХАРЧУВАННЯ + ПРИКЛАД МЕНЮ + УМОВИ ДЛЯ ДІТЕЙ -->
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <!-- 1. ХАРЧУВАННЯ -->
                 <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Харчування
@@ -526,11 +526,11 @@
                         <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
                             <div class="flex justify-between items-center text-sm text-white">
                                 <span>Звичайна ціна (150 + 250 + 200):</span>
-                                <span class="line-through text-white/75">600 ₴ / день</span>
+                                <span class="line-through text-white/75">600 ₴ / ніч</span>
                             </div>
                             <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
                                 <span class="text-white">Спеціальна пропозиція:</span>
-                                <span class="text-priceYellow text-lg font-black">350 ₴ <span class="text-xs text-white font-normal">/ день за особу</span></span>
+                                <span class="text-priceYellow text-lg font-black">350 ₴ <span class="text-xs text-white font-normal">/ ніч за особу</span></span>
                             </div>
                             <div class="text-xs text-white pt-1.5 border-t border-gray-800/40">
                                 У день виїзду (до 10:00) сніданок - 100 ₴ за особу.
@@ -543,7 +543,7 @@
                     </button>
                 </div>
 
-                <!-- УБД -->
+                <!-- 2. УБД -->
                 <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         УБД
@@ -557,7 +557,7 @@
                         <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-white">
                             <div class="flex items-start space-x-2.5">
                                 <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-priceYellow font-extrabold">Знижка -10%</strong> - на проживання у 2-х, 3-х та 4-х місних номерах за посвідченням УБД.</div>
+                                <div><strong class="text-priceYellow font-extrabold">Знижка -10%</strong> - на звичайні номери (2-х, 3-х та 4-х місні) за посвідченням УБД.</div>
                             </div>
                             <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
                                 <i class="fa-solid fa-check text-accentCyan mt-1"></i>
@@ -580,6 +580,42 @@
 
                     <button type="button" onclick="openCallAdminModal()" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
                         <i class="fa-solid fa-phone mr-2"></i>Подзвонити нам
+                    </button>
+                </div>
+
+                <!-- 3. РАННІЙ ВИЇЗД ДЛЯ ВСІХ ГОСТЕЙ -->
+                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                        Умови виїзду
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Ранній виїзд для всіх гостей</h3>
+                        
+                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-white">
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div>Якщо виїжджаєте раніше, гроші за прожиті ночі та за 2 останні ночі одразу не повертаємо, а за решту невикористаних ночей - повертаємо.</div>
+                            </div>
+                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div>Сума за ці 2 ночі не згорає - ви можете використати її в рахунок наступного заїзду <strong class="text-priceYellow font-extrabold">у цьому ж сезоні</strong>.</div>
+                            </div>
+                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div>Умова діє для всіх гостей та всіх номерів на базі відпочинку.</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-white mb-4">
+                            Деталі щодо перенесення коштів на наступний заїзд у поточному сезоні уточнюйте в адміністратора.
+                        </p>
+                    </div>
+
+                    <button type="button" onclick="openCallAdminModal()" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
+                        <i class="fa-solid fa-phone mr-2"></i>Уточнити деталі
                     </button>
                 </div>
             </div>
@@ -728,7 +764,7 @@
                             <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
                                 <span class="text-white font-bold block">Харчування</span>
-                                <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ день • виїзд: сніданок 100 ₴</span>
+                                <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
                             </span>
                         </label>
 
@@ -981,7 +1017,7 @@
                         Як діють знижки для УБД?
                     </h3>
                     <p class="text-white text-sm pl-7 leading-relaxed">
-                        Для УБД діє знижка -10% на стандартні номери (2-х, 3-х та 4-х місні) при пред'явленні посвідчення. Деталі щодо проживання можна уточнити за телефоном.
+                        Для УБД діє знижка -10% на звичайні номери (2-х, 3-х та 4-х місні) при пред'явленні посвідчення. Деталі щодо проживання можна уточнити за телефоном.
                     </p>
                 </div>
             </div>
@@ -1328,7 +1364,7 @@
             });
         }
 
-        const FULL_MEAL_DAY_RATE = 350;
+        const FULL_MEAL_NIGHT_RATE = 350;
         const EXIT_BREAKFAST_RATE = 100;
         const LONG_STAY_NIGHTS_THRESHOLD = 4;
         const LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE = 500;
@@ -1337,10 +1373,11 @@
             return normalizeRoomCategory(roomName) === 'номер люкс' ? 200 : 100;
         }
 
-        function getLuxeFourGuestsNightlySurcharge(roomName, guestCount) {
+        function getEffectiveNightRate(baseRate, roomName, guestCount) {
+            const parsedBase = parseInt(baseRate, 10) || 800;
             const isLuxe = normalizeRoomCategory(roomName) === 'номер люкс';
             const guests = parseInt(guestCount, 10) || 1;
-            return (isLuxe && guests >= 4) ? LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE : 0;
+            return (isLuxe && guests >= 4) ? (parsedBase + LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE) : parsedBase;
         }
 
         function calculateStayPricing(startDate, endDate, baseRate, roomName, guestCount = 2) {
@@ -1359,32 +1396,31 @@
             const isShortStay = nights > 0 && nights < LONG_STAY_NIGHTS_THRESHOLD;
             const perNightSurcharge = isShortStay ? getShortStayNightSurcharge(roomName) : 0;
             const shortStaySurchargeTotal = perNightSurcharge * nights;
-            const baseRoomSum = parsedBase * nights;
-            const luxeFourGuestsPerNight = getLuxeFourGuestsNightlySurcharge(roomName, guestCount);
-            const luxeFourGuestsSum = luxeFourGuestsPerNight * nights;
+            const effectiveNightRate = getEffectiveNightRate(parsedBase, roomName, guestCount);
+            const roomStaySum = effectiveNightRate * nights;
 
             return {
                 nights,
                 baseRate: parsedBase,
+                effectiveNightRate,
                 isShortStay,
                 perNightSurcharge,
                 shortStaySurchargeTotal,
-                luxeFourGuestsSum,
-                baseRoomSum,
-                firstNightRate: parsedBase + luxeFourGuestsPerNight
+                roomStaySum,
+                prepayRate: parsedBase
             };
         }
 
         function calculateMealsTotal(nights, guestCount) {
             const guests = Math.max(1, parseInt(guestCount, 10) || 1);
-            if (nights <= 0) return { total: 0, fullDays: 0, guests, fullDaysSum: 0, exitBreakfastSum: 0 };
-            const fullDaysSum = nights * guests * FULL_MEAL_DAY_RATE;
+            if (nights <= 0) return { total: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
+            const nightsSum = nights * guests * FULL_MEAL_NIGHT_RATE;
             const exitBreakfastSum = guests * EXIT_BREAKFAST_RATE;
             return {
-                total: fullDaysSum + exitBreakfastSum,
-                fullDays: nights,
+                total: nightsSum + exitBreakfastSum,
+                nights,
                 guests,
-                fullDaysSum,
+                nightsSum,
                 exitBreakfastSum
             };
         }
@@ -1864,7 +1900,7 @@
                 renderAll();
             }
 
-            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, roomSum = 0, shortStaySum = 0, luxeFourGuestsSum = 0, hasMeals = false, hasUbd = false }) {
+            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, roomSum = 0, shortStaySum = 0, hasMeals = false, hasUbd = false }) {
                 if (!sortedRowsContainer) return;
 
                 const items = [
@@ -1873,7 +1909,7 @@
                         label: 'Передоплата (1 ніч):',
                         amount: prepaySum,
                         valueText: `${prepaySum.toLocaleString()} ₴`,
-                        valueClass: 'text-priceYellow font-bold'
+                        valueClass: 'text-white font-bold'
                     },
                     {
                         key: 'room',
@@ -1890,17 +1926,7 @@
                         label: 'Короткий заїзд:',
                         amount: shortStaySum,
                         valueText: `+${shortStaySum.toLocaleString()} ₴`,
-                        valueClass: 'text-priceYellow font-bold'
-                    });
-                }
-
-                if (luxeFourGuestsSum > 0) {
-                    items.push({
-                        key: 'luxeFour',
-                        label: 'Доплата (4 гостя в «Люксі»):',
-                        amount: luxeFourGuestsSum,
-                        valueText: `+${luxeFourGuestsSum.toLocaleString()} ₴`,
-                        valueClass: 'text-priceYellow font-bold'
+                        valueClass: 'text-white font-bold'
                     });
                 }
 
@@ -1910,7 +1936,7 @@
                         label: 'Знижка УБД (-10%):',
                         amount: ubdDiscount,
                         valueText: `-${ubdDiscount.toLocaleString()} ₴`,
-                        valueClass: 'text-priceYellow font-bold'
+                        valueClass: 'text-white font-bold'
                     });
                 }
 
@@ -1945,13 +1971,12 @@
                 if (checkIn && checkOut) {
                     const pricing = calculateStayPricing(checkIn, checkOut, baseRate, selectedRoomName, guestCount);
                     const nights = pricing.nights;
-                    const baseRoomSum = pricing.baseRoomSum;
+                    const roomSum = pricing.roomStaySum;
                     const shortStaySum = pricing.shortStaySurchargeTotal;
-                    const luxeFourGuestsSum = pricing.luxeFourGuestsSum;
-                    const stayBeforeUbd = baseRoomSum + shortStaySum + luxeFourGuestsSum;
+                    const stayBeforeUbd = roomSum + shortStaySum;
 
                     const ubdDiscount = isUbd ? Math.round(stayBeforeUbd * 0.10) : 0;
-                    const prepaySum = pricing.firstNightRate;
+                    const prepaySum = pricing.prepayRate;
                     const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0 };
                     const mealsSum = mealCalc.total;
                     const totalSum = stayBeforeUbd - ubdDiscount + mealsSum;
@@ -1963,9 +1988,8 @@
                         ubdDiscount,
                         prepaySum,
                         mealsSum,
-                        roomSum: baseRoomSum,
+                        roomSum,
                         shortStaySum,
-                        luxeFourGuestsSum,
                         hasMeals,
                         hasUbd: isUbd
                     });
@@ -1975,14 +1999,14 @@
                     btnLabel.textContent = `Заїзд: ${checkIn.toLocaleDateString('uk-UA', opts)} (оберіть виїзд)`;
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, luxeFourGuestsSum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 } else {
                     btnLabel.textContent = 'Обрати дати заїзду та виїзду';
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, luxeFourGuestsSum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 }
@@ -2094,7 +2118,7 @@
 
                     if (!assignedRoomNumber) {
                         const nextFreeDate = getNextAvailableDateStr(selectedRoomName, checkIn, activeBookings, maxRooms);
-                        let suggestionText = nextFreeDate ? `Вільний номер буде доступний починаючи з ${nextFreeDate}.` : 'На жаль, на найближчі дні все зайнято.';
+                        let suggestionText = nextFreeDate ? `Вільний номер буде доступний починаючи з ${nextFreeDate}.` : 'На жаль, на найближчі ночі все зайнято.';
 
                         showCustomNotice({
                             title: 'Вільних номерів немає',
@@ -2109,20 +2133,18 @@
 
                     const pricing = calculateStayPricing(checkIn, checkOut, baseRate, selectedRoomName, guestCount);
                     const nights = pricing.nights;
-                    const baseRoomSum = pricing.baseRoomSum;
+                    const roomSum = pricing.roomStaySum;
                     const shortStaySum = pricing.shortStaySurchargeTotal;
-                    const luxeFourGuestsSum = pricing.luxeFourGuestsSum;
-                    const stayBeforeUbd = baseRoomSum + shortStaySum + luxeFourGuestsSum;
+                    const stayBeforeUbd = roomSum + shortStaySum;
 
                     const ubdDiscount = hasUbd ? Math.round(stayBeforeUbd * 0.10) : 0;
-                    const prepaySum = pricing.firstNightRate;
+                    const prepaySum = pricing.prepayRate;
                     const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0 };
                     const mealsSum = mealCalc.total;
                     const totalSum = stayBeforeUbd - ubdDiscount + mealsSum;
 
                     const tags = [];
                     if (pricing.isShortStay && shortStaySum > 0) tags.push('короткий заїзд');
-                    if (luxeFourGuestsSum > 0) tags.push('+500 ₴/ніч за 4-го гостя');
                     if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
                     if (hasUbd) tags.push('+ УБД');
                     const roomTypeWithTags = tags.length > 0 ? `${selectedRoomName} (${tags.join(', ')})` : selectedRoomName;
