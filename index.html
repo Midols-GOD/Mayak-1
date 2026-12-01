@@ -318,7 +318,8 @@
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Двоспальне ліжко</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі, стільці, тумбочки</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Туалети на території (у номері санвузла немає)</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Туалети на території</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-shower text-accentCyan mr-3 text-base"></i><span>Душ на території</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Чистота та регулярне прибирання</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Безкоштовний інтернет</span></div>
                             </div>
@@ -363,7 +364,8 @@
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Спальні місця</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Туалети на території (у номері санвузла немає)</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Туалети на території</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-shower text-accentCyan mr-3 text-base"></i><span>Душ на території</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Чистота та регулярне прибирання</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Безкоштовний інтернет</span></div>
                             </div>
@@ -409,6 +411,7 @@
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі, стільці</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Туалети на території</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-shower text-accentCyan mr-3 text-base"></i><span>Душ на території</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Чистота та регулярне прибирання</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Безкоштовний інтернет</span></div>
                             </div>
@@ -764,44 +767,44 @@
                             <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
                                 <span class="text-white font-bold block">Харчування</span>
-                                <span class="line-through text-gray-400 whitespace-nowrap">600 ₴</span> <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
+                                <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
                             </span>
                         </label>
 
                         <label id="ubdOptionLabel" class="flex items-center gap-2.5 bg-darkBg border border-gray-700/90 hover:border-accentCyan/70 rounded-xl px-3.5 py-2.5 cursor-pointer transition-all">
                             <input type="checkbox" id="includeUbd" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
-                                <span class="text-white font-bold block">Знижка УБД <span class="text-priceYellow font-black whitespace-nowrap">-10%</span></span>
+                                <span class="text-white font-bold block">УБД (-10%)</span>
                                 <span id="ubdOptionHint" class="text-white">За посвідченням при заїзді</span>
                             </span>
                         </label>
                     </div>
 
-                    <!-- ПІДСУМКОВИЙ ПІДРАХУНОК -->
-                    <div class="max-w-2xl mx-auto mt-2">
-                        <div class="bg-darkBg border border-gray-800 rounded-2xl p-5 sm:p-4 mb-5">
-                            <div class="flex justify-between text-sm text-white pb-2.5 mb-2.5 border-b border-gray-800/70">
-                                <span>Тривалість:</span>
-                                <span id="calcNightsCount" class="text-white font-bold">0 ночей</span>
-                            </div>
-
-                            <div id="calcSortedRows" class="space-y-2.5 text-sm">
-                                <!-- Динамічно сортуються від меншої суми до більшої -->
-                            </div>
-
-                            <!-- Разом -->
-                            <div class="flex justify-between items-center text-base border-t border-gray-800 pt-3 mt-3">
-                                <span class="text-white font-bold">Разом:</span>
-                                <span id="calcTotalPrice" class="text-2xl font-black text-accentCyan">0 ₴</span>
-                            </div>
+                    <div class="max-w-2xl mx-auto bg-darkBg/70 rounded-2xl p-5 border border-gray-800 mb-6 space-y-2.5 text-sm">
+                        <div class="flex justify-between items-center text-white">
+                            <span>Кількість ночей:</span>
+                            <span id="calcNightsCount" class="font-bold text-white">0 ночей</span>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                            <input type="text" id="guestName" placeholder="Ваше ім'я та прізвище *" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-4 py-3.5 text-white focus:outline-none text-sm sm:text-base">
-                            <input type="tel" id="guestPhone" maxlength="18" placeholder="Телефон (+380 / +373...) *" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-4 py-3.5 text-white focus:outline-none text-sm sm:text-base">
+                        <div id="calcSortedRows" class="space-y-2"></div>
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-3 mt-2">
+                            <span class="text-white font-bold text-base">Разом:</span>
+                            <span id="calcTotalPrice" class="text-2xl font-black text-priceYellow">0 ₴</span>
                         </div>
+                    </div>
 
-                        <button type="button" id="bookNowBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-base sm:text-lg shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-all cursor-pointer">
+                    <div class="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="guestName" class="block text-xs font-bold text-white uppercase mb-1.5">Ім'я та прізвище:</label>
+                            <input type="text" id="guestName" placeholder="Введіть ваше ім'я" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-4 py-3 text-sm text-white outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="guestPhone" class="block text-xs font-bold text-white uppercase mb-1.5">Номер телефону:</label>
+                            <input type="tel" id="guestPhone" placeholder="+38 (0__) ___-__-__" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-4 py-3 text-sm text-white outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto">
+                        <button type="button" id="bookNowBtn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-black text-base shadow-xl shadow-cyan-500/25 hover:opacity-95 transition-all cursor-pointer">
                             <i class="fa-solid fa-check-to-slot mr-1.5"></i>Забронювати номер
                         </button>
                     </div>
@@ -810,7 +813,6 @@
         </div>
     </section>
 
-    <!-- ШАХМАТНА ДОШКА ЗАЙНЯТОСТІ -->
     <div id="adminMatrixSection" class="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12 hidden">
         <div class="bg-cardBg rounded-3xl p-4 sm:p-8 border border-gray-800 shadow-2xl">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
