@@ -529,7 +529,7 @@
                                 <span class="line-through text-white/75">600 ₴ / день</span>
                             </div>
                             <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
-                                <span class="text-white">Акційна ціна:</span>
+                                <span class="text-white">Спеціальна пропозиція:</span>
                                 <span class="text-priceYellow text-lg font-black">350 ₴ <span class="text-xs text-white font-normal">/ день за особу</span></span>
                             </div>
                             <div class="text-xs text-white pt-1.5 border-t border-gray-800/40">
@@ -622,7 +622,7 @@
                                     <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="2-х місний номер" data-price="800" data-label="2-х місний номер" data-min-guests="1" data-max-guests="2" data-default-guests="2">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">2-х місний номер</div>
-                                            <div class="text-xs text-white/80">Розраховано на 2 людей • за ніч • туалети на території</div>
+                                            <div class="text-xs text-white/80">Розраховано на 2 людей • за ніч</div>
                                         </div>
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">800 ₴</span>
                                     </button>
@@ -630,7 +630,7 @@
                                     <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="3-х місний номер" data-price="1050" data-label="3-х місний номер" data-min-guests="1" data-max-guests="3" data-default-guests="3">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">3-х місний номер</div>
-                                            <div class="text-xs text-white/80">Розраховано на 3 людей • за ніч • туалети на території</div>
+                                            <div class="text-xs text-white/80">Розраховано на 3 людей • за ніч</div>
                                         </div>
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 050 ₴</span>
                                     </button>
@@ -638,7 +638,7 @@
                                     <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="4-х місний номер" data-price="1400" data-label="4-х місний номер" data-min-guests="1" data-max-guests="4" data-default-guests="4">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">4-х місний номер</div>
-                                            <div class="text-xs text-white/80">Розраховано до 4 людей • за ніч • туалети на території</div>
+                                            <div class="text-xs text-white/80">Розраховано до 4 людей • за ніч</div>
                                         </div>
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 400 ₴</span>
                                     </button>
@@ -1331,16 +1331,16 @@
         const FULL_MEAL_DAY_RATE = 350;
         const EXIT_BREAKFAST_RATE = 100;
         const LONG_STAY_NIGHTS_THRESHOLD = 4;
-        const LUXE_FOUR_GUESTS_SURCHARGE = 500;
+        const LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE = 500;
 
         function getShortStayNightSurcharge(roomName) {
             return normalizeRoomCategory(roomName) === 'номер люкс' ? 200 : 100;
         }
 
-        function getLuxeFourGuestsSurcharge(roomName, guestCount) {
+        function getLuxeFourGuestsNightlySurcharge(roomName, guestCount) {
             const isLuxe = normalizeRoomCategory(roomName) === 'номер люкс';
             const guests = parseInt(guestCount, 10) || 1;
-            return (isLuxe && guests >= 4) ? LUXE_FOUR_GUESTS_SURCHARGE : 0;
+            return (isLuxe && guests >= 4) ? LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE : 0;
         }
 
         function calculateStayPricing(startDate, endDate, baseRate, roomName, guestCount = 2) {
@@ -1360,7 +1360,8 @@
             const perNightSurcharge = isShortStay ? getShortStayNightSurcharge(roomName) : 0;
             const shortStaySurchargeTotal = perNightSurcharge * nights;
             const baseRoomSum = parsedBase * nights;
-            const luxeFourGuestsSum = nights > 0 ? getLuxeFourGuestsSurcharge(roomName, guestCount) : 0;
+            const luxeFourGuestsPerNight = getLuxeFourGuestsNightlySurcharge(roomName, guestCount);
+            const luxeFourGuestsSum = luxeFourGuestsPerNight * nights;
 
             return {
                 nights,
@@ -1370,7 +1371,7 @@
                 shortStaySurchargeTotal,
                 luxeFourGuestsSum,
                 baseRoomSum,
-                firstNightRate: parsedBase
+                firstNightRate: parsedBase + luxeFourGuestsPerNight
             };
         }
 
@@ -2121,7 +2122,7 @@
 
                     const tags = [];
                     if (pricing.isShortStay && shortStaySum > 0) tags.push('короткий заїзд');
-                    if (luxeFourGuestsSum > 0) tags.push('+500 ₴ за 4-го гостя');
+                    if (luxeFourGuestsSum > 0) tags.push('+500 ₴/ніч за 4-го гостя');
                     if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
                     if (hasUbd) tags.push('+ УБД');
                     const roomTypeWithTags = tags.length > 0 ? `${selectedRoomName} (${tags.join(', ')})` : selectedRoomName;
