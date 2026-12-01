@@ -526,7 +526,7 @@
                         <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
                             <div class="flex justify-between items-center text-sm text-white">
                                 <span>Звичайна ціна (150 + 250 + 200):</span>
-                                <span class="line-through text-white/75">600 ₴ / ніч</span>
+                                <span class="line-through text-gray-400">600 ₴ / ніч</span>
                             </div>
                             <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
                                 <span class="text-white">Спеціальна пропозиція:</span>
@@ -764,7 +764,7 @@
                             <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
                                 <span class="text-white font-bold block">Харчування</span>
-                                <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
+                                <span class="line-through text-gray-400 whitespace-nowrap">600 ₴</span> <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
                             </span>
                         </label>
 
@@ -1365,6 +1365,7 @@
         }
 
         const FULL_MEAL_NIGHT_RATE = 350;
+        const FULL_MEAL_REGULAR_NIGHT_RATE = 600;
         const EXIT_BREAKFAST_RATE = 100;
         const LONG_STAY_NIGHTS_THRESHOLD = 4;
         const LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE = 500;
@@ -1413,11 +1414,13 @@
 
         function calculateMealsTotal(nights, guestCount) {
             const guests = Math.max(1, parseInt(guestCount, 10) || 1);
-            if (nights <= 0) return { total: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
+            if (nights <= 0) return { total: 0, regularTotal: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
             const nightsSum = nights * guests * FULL_MEAL_NIGHT_RATE;
+            const regularNightsSum = nights * guests * FULL_MEAL_REGULAR_NIGHT_RATE;
             const exitBreakfastSum = guests * EXIT_BREAKFAST_RATE;
             return {
                 total: nightsSum + exitBreakfastSum,
+                regularTotal: regularNightsSum + exitBreakfastSum,
                 nights,
                 guests,
                 nightsSum,
@@ -1900,7 +1903,7 @@
                 renderAll();
             }
 
-            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, roomSum = 0, shortStaySum = 0, hasMeals = false, hasUbd = false }) {
+            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, mealsRegularSum = 0, roomSum = 0, shortStaySum = 0, hasMeals = false, hasUbd = false }) {
                 if (!sortedRowsContainer) return;
 
                 const items = [
@@ -1908,15 +1911,13 @@
                         key: 'prepay',
                         label: 'Передоплата (1 ніч):',
                         amount: prepaySum,
-                        valueText: `${prepaySum.toLocaleString()} ₴`,
-                        valueClass: 'text-white font-bold'
+                        valueHtml: `<span class="text-white font-bold">${prepaySum.toLocaleString()} ₴</span>`
                     },
                     {
                         key: 'room',
                         label: 'Проживання:',
                         amount: roomSum,
-                        valueText: `${roomSum.toLocaleString()} ₴`,
-                        valueClass: 'text-white font-bold'
+                        valueHtml: `<span class="text-white font-bold">${roomSum.toLocaleString()} ₴</span>`
                     }
                 ];
 
@@ -1925,8 +1926,7 @@
                         key: 'shortStay',
                         label: 'Короткий заїзд:',
                         amount: shortStaySum,
-                        valueText: `+${shortStaySum.toLocaleString()} ₴`,
-                        valueClass: 'text-white font-bold'
+                        valueHtml: `<span class="text-priceYellow font-bold">+${shortStaySum.toLocaleString()} ₴</span>`
                     });
                 }
 
@@ -1935,8 +1935,7 @@
                         key: 'ubd',
                         label: 'Знижка УБД (-10%):',
                         amount: ubdDiscount,
-                        valueText: `-${ubdDiscount.toLocaleString()} ₴`,
-                        valueClass: 'text-white font-bold'
+                        valueHtml: `<span class="text-priceYellow font-bold">-${ubdDiscount.toLocaleString()} ₴</span>`
                     });
                 }
 
@@ -1945,8 +1944,7 @@
                         key: 'meals',
                         label: 'Харчування:',
                         amount: mealsSum,
-                        valueText: `${mealsSum.toLocaleString()} ₴`,
-                        valueClass: 'text-white font-bold'
+                        valueHtml: `<span class="inline-flex items-center gap-2"><span class="line-through text-gray-400 font-normal">${mealsRegularSum.toLocaleString()} ₴</span><span class="text-priceYellow font-bold">${mealsSum.toLocaleString()} ₴</span></span>`
                     });
                 }
 
@@ -1955,7 +1953,7 @@
                 sortedRowsContainer.innerHTML = items.map(item => `
                     <div class="flex justify-between items-center text-white">
                         <span>${item.label}</span>
-                        <span class="${item.valueClass}">${item.valueText}</span>
+                        ${item.valueHtml}
                     </div>
                 `).join('');
             }
@@ -1975,10 +1973,11 @@
                     const shortStaySum = pricing.shortStaySurchargeTotal;
                     const stayBeforeUbd = roomSum + shortStaySum;
 
-                    const ubdDiscount = isUbd ? Math.round(stayBeforeUbd * 0.10) : 0;
+                    const ubdDiscount = isUbd ? Math.round(roomSum * 0.10) : 0;
                     const prepaySum = pricing.prepayRate;
-                    const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0 };
+                    const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0, regularTotal: 0 };
                     const mealsSum = mealCalc.total;
+                    const mealsRegularSum = mealCalc.regularTotal;
                     const totalSum = stayBeforeUbd - ubdDiscount + mealsSum;
 
                     btnLabel.textContent = `${checkIn.toLocaleDateString('uk-UA', opts)} - ${checkOut.toLocaleDateString('uk-UA', opts)}`;
@@ -1988,6 +1987,7 @@
                         ubdDiscount,
                         prepaySum,
                         mealsSum,
+                        mealsRegularSum,
                         roomSum,
                         shortStaySum,
                         hasMeals,
@@ -1999,14 +1999,14 @@
                     btnLabel.textContent = `Заїзд: ${checkIn.toLocaleDateString('uk-UA', opts)} (оберіть виїзд)`;
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, mealsRegularSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 } else {
                     btnLabel.textContent = 'Обрати дати заїзду та виїзду';
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, mealsRegularSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 }
@@ -2137,7 +2137,7 @@
                     const shortStaySum = pricing.shortStaySurchargeTotal;
                     const stayBeforeUbd = roomSum + shortStaySum;
 
-                    const ubdDiscount = hasUbd ? Math.round(stayBeforeUbd * 0.10) : 0;
+                    const ubdDiscount = hasUbd ? Math.round(roomSum * 0.10) : 0;
                     const prepaySum = pricing.prepayRate;
                     const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0 };
                     const mealsSum = mealCalc.total;
