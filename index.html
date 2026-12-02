@@ -1149,9 +1149,14 @@
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Зв'яжіться з нами</h2>
                 <p class="text-white mb-2">Адміністратор: <strong class="text-white">Тамара Василівна</strong></p>
                 <p class="text-white mb-8">Готові уточнити деталі або є запитання щодо ціни? Телефонуйте нам у будь-який час!</p>
-                <button type="button" onclick="openCallAdminModal()" class="inline-flex items-center px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-cyan-500/20 mb-6 cursor-pointer">
-                    <i class="fa-solid fa-phone mr-3 text-xl"></i> +38 (093) 575-46-68
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <button type="button" onclick="openCallAdminModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-cyan-500/20 cursor-pointer">
+                        <i class="fa-solid fa-phone mr-3 text-xl"></i> +38 (093) 575-46-68
+                    </button>
+                    <a href="https://maps.app.goo.gl/sPsaWiAy6LrcCcQU7" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-xl bg-cardBg hover:bg-gray-800 text-white border border-cyan-500/40 font-bold text-base transition-all shadow-lg">
+                        <i class="fa-solid fa-diamond-turn-right mr-2.5 text-accentCyan text-lg"></i> Відкрити у Google Картах
+                    </a>
+                </div>
                 <div class="space-y-2 mt-4">
                     <p class="text-sm text-white font-semibold">
                         <i class="fa-solid fa-location-dot text-accentCyan mr-1.5"></i> Адреса: вул. Курортна, с. Приморське, Одеська область, 68350
@@ -1161,7 +1166,7 @@
 
             <div class="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl h-96 w-full photo-frame">
                 <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.0!2d29.6471141!3d45.5294168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDMxJzQ1LjkiTiAyOcKwMzgnNDkuNiJF!5e0!3m2!1suk!2sua!4v1710000000000!5m2!1suk!2sua" 
+                    src="https://maps.google.com/maps?q=45.529609,29.647002%20(%D0%91%D0%B0%D0%B7%D0%B0%20%D0%B2%D1%96%D0%B4%D0%BF%D0%BE%D1%87%D0%B8%D0%BD%D0%BA%D1%83%20%D0%9C%D0%B0%D1%8F%D0%BA)&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
                     width="100%" 
                     height="100%" 
                     style="border:0;" 
