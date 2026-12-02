@@ -125,8 +125,8 @@
         window.scrollTo(0, 0);
     </script>
 
-    <!-- НАВІГАЦІЯ (ШАПКА) -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-darkBg/95 backdrop-blur-md border-b border-gray-800">
+    <!-- НАВІГАЦІЯ (ШАПКА — ТІЛЬКИ НА ПЛАНШЕТАХ ТА ПК) -->
+    <header class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-darkBg/95 backdrop-blur-md border-b border-gray-800">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between w-full">
             <div class="flex items-center space-x-2 sm:space-x-3">
                 <a href="#" class="flex items-center space-x-3">
@@ -153,36 +153,12 @@
                 <button type="button" onclick="openCallAdminModal()" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-xs hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
                     <i class="fa-solid fa-phone mr-2"></i>Подзвонити
                 </button>
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" type="button" class="text-white hover:text-accentCyan focus:outline-none p-2 transition-transform duration-300">
-                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
-                    </button>
-                </div>
             </div>
-        </div>
-
-        <div id="mobile-menu" class="max-h-0 overflow-hidden md:hidden bg-cardBg border-b border-gray-800 transition-all duration-300 ease-in-out px-4 space-y-2">
-            <div class="py-2.5 px-3 bg-darkBg/60 rounded-xl border border-gray-800 mt-2 flex justify-between items-center text-xs">
-                <span class="text-white">Адміністратор:</span>
-                <span class="text-accentCyan font-bold">Тамара Василівна</span>
-            </div>
-            <a href="#about" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="about">Про нас</a>
-            <a href="#rooms" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="rooms">Номери</a>
-            <a href="#promotions" class="mobile-link block py-3 text-priceYellow font-semibold border-b border-gray-800/50" data-target="promotions"><i class="fa-solid fa-tag mr-1"></i>Пропозиції</a>
-            <a href="#booking-section" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="booking-section">Бронювання</a>
-            <a href="#services" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="services">Послуги</a>
-            <a href="#advantages" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="advantages">Переваги</a>
-            <a href="#faq" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="faq">FAQ (Питання)</a>
-            <a href="#reviews" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="reviews">Відгуки</a>
-            <a href="#contacts" class="mobile-link nav-link block py-3 text-white border-b border-gray-800/50" data-target="contacts"><i class="fa-solid fa-map-location-dot mr-1"></i>Контакти та Карта</a>
-            <button type="button" onclick="openCallAdminModal()" class="w-full block text-center my-4 py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold shadow-lg shadow-cyan-500/20 cursor-pointer">
-                <i class="fa-solid fa-phone mr-2"></i>Подзвонити
-            </button>
         </div>
     </header>
 
     <!-- ГОЛОВНИЙ ЕКРАН (HERO) -->
-    <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-28 pb-16 px-4 overflow-hidden hero-dots bg-darkBg">
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-10 md:pt-28 pb-16 px-4 overflow-hidden hero-dots bg-darkBg">
         <img src="Улица 2.jpg" alt="База відпочинку Маяк Приморське" class="hidden md:block absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
         <div class="hidden md:block absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg z-0"></div>
         
@@ -633,7 +609,7 @@
             </div>
 
             <div class="max-w-4xl mx-auto">
-                <div id="calculator" class="bg-cardBg rounded-3xl p-6 sm:p-10 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
+                <div id="calculator" class="bg-gradient-to-br from-[#0c162b] via-[#0e1a33] to-[#091122] rounded-3xl p-6 sm:p-10 border border-accentCyan/40 shadow-[0_20px_50px_rgba(6,182,212,0.14)] relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Бронювання
                     </div>
@@ -649,9 +625,9 @@
                             <input type="hidden" id="calcRoomType" value="2-х місний номер" data-label="2-х місний номер" data-base-price="800">
                             
                             <button type="button" id="roomDropdownBtn" class="w-full bg-darkBg border border-cyan-500/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
-                                <span class="flex items-center space-x-2.5 overflow-hidden">
+                                <span class="flex items-center space-x-2.5 min-w-0">
                                     <i class="fa-solid fa-bed text-accentCyan text-base flex-shrink-0"></i>
-                                    <span id="roomDropdownLabel" class="text-white font-bold text-sm truncate">2-х місний номер</span>
+                                    <span id="roomDropdownLabel" class="text-white font-bold text-sm break-words">2-х місний номер</span>
                                 </span>
                                 <i id="roomDropdownChevron" class="fa-solid fa-chevron-down text-accentCyan text-sm transition-transform duration-300 ml-2 flex-shrink-0"></i>
                             </button>
@@ -699,9 +675,9 @@
                             <input type="hidden" id="calcGuestCount" value="2">
                             
                             <button type="button" id="guestDropdownBtn" class="w-full bg-darkBg border border-cyan-500/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
-                                <span class="flex items-center space-x-2.5 overflow-hidden">
+                                <span class="flex items-center space-x-2.5 min-w-0">
                                     <i class="fa-solid fa-users text-accentCyan text-base flex-shrink-0"></i>
-                                    <span id="guestDropdownLabel" class="text-white font-bold text-sm truncate">2 гостей</span>
+                                    <span id="guestDropdownLabel" class="text-white font-bold text-sm break-words">2 гостей</span>
                                 </span>
                                 <i id="guestDropdownChevron" class="fa-solid fa-chevron-down text-accentCyan text-sm transition-transform duration-300 ml-2 flex-shrink-0"></i>
                             </button>
@@ -717,9 +693,9 @@
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-white uppercase mb-1.5">Дати заїзду / виїзду:</label>
                         <button type="button" id="calendarToggleBtn" class="w-full bg-darkBg border border-cyan-500/50 hover:border-accentCyan rounded-xl px-4 py-3.5 flex items-center justify-between text-left transition-all shadow-md cursor-pointer">
-                            <span class="flex items-center space-x-2.5 overflow-hidden">
+                            <span class="flex items-center space-x-2.5 min-w-0">
                                 <i class="fa-regular fa-calendar-days text-accentCyan text-lg flex-shrink-0"></i>
-                                <span id="calendarBtnLabel" class="text-white font-bold text-sm truncate">Обрати дати заїзду та виїзду</span>
+                                <span id="calendarBtnLabel" class="text-white font-bold text-sm break-words">Обрати дати заїзду та виїзду</span>
                             </span>
                             <i id="calendarChevron" class="fa-solid fa-chevron-down text-accentCyan text-sm transition-transform duration-300 ml-2 flex-shrink-0"></i>
                         </button>
