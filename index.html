@@ -455,7 +455,7 @@
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Пропозиції від нас</h2>
             </div>
 
-            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 <!-- 1. ХАРЧУВАННЯ -->
                 <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
@@ -559,42 +559,6 @@
 
                     <button type="button" onclick="openCallAdminModal()" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
                         <i class="fa-solid fa-phone mr-2"></i>Подзвонити нам
-                    </button>
-                </div>
-
-                <!-- 3. РАННІЙ ВИЇЗД ДЛЯ ВСІХ ГОСТЕЙ -->
-                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
-                        Умови виїзду
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Ранній виїзд для всіх гостей</h3>
-                        
-                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-white">
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div>Якщо виїжджаєте раніше, гроші за прожиті ночі та за 2 останні ночі одразу не повертаємо, а за решту невикористаних ночей - повертаємо.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div>Сума за ці 2 ночі не згорає - ви можете використати її в рахунок наступного заїзду <strong class="text-priceYellow font-extrabold">у цьому ж сезоні</strong>.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div>Умова діє для всіх гостей та всіх номерів на базі відпочинку.</div>
-                            </div>
-                        </div>
-
-                        <p class="text-xs text-white mb-4">
-                            Деталі щодо перенесення коштів на наступний заїзд у поточному сезоні уточнюйте в адміністратора.
-                        </p>
-                    </div>
-
-                    <button type="button" onclick="openCallAdminModal()" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20 cursor-pointer">
-                        <i class="fa-solid fa-phone mr-2"></i>Уточнити деталі
                     </button>
                 </div>
             </div>
@@ -1237,10 +1201,10 @@
 
     <!-- МОДАЛЬНОЕ ОКНО УПРАВЛЕНИЯ БРОНЬЮ -->
     <div id="adminBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div id="adminBookingModalBox" class="bg-cardBg border-2 border-cyan-500/50 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
+        <div id="adminBookingModalBox" class="bg-cardBg border border-gray-700/90 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
-                    <div id="bookingModalIconWrap" class="w-12 h-12 rounded-2xl bg-cyan-950/90 border border-cyan-500/40 flex items-center justify-center text-accentCyan text-2xl">
+                    <div id="bookingModalIconWrap" class="w-12 h-12 rounded-2xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-200 text-2xl">
                         <i class="fa-solid fa-address-card"></i>
                     </div>
                     <div>
@@ -2300,14 +2264,14 @@
             function getBookingOptionBadgesHtml(b) {
                 const badges = [];
                 if (isBookingMeals(b)) {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-cyan-950/90 border border-cyan-400 text-accentCyan text-xs font-extrabold px-2.5 py-1 rounded-lg">🍽️ Комплексная еда: ДА</span>`);
+                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-emerald-700/50 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🍽️ Комплексная еда: ДА</span>`);
                 } else {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-700 text-white/80 text-xs font-semibold px-2.5 py-1 rounded-lg">Комплексная еда: нет</span>`);
+                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-800 text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-lg">Комплексная еда: нет</span>`);
                 }
                 if (isBookingUbd(b)) {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-amber-950/90 border border-amber-400 text-priceYellow text-xs font-extrabold px-2.5 py-1 rounded-lg">🛡️ УБД (-10%): ДА</span>`);
+                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-amber-700/50 text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🛡️ УБД (-10%): ДА</span>`);
                 } else {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-700 text-white/80 text-xs font-semibold px-2.5 py-1 rounded-lg">УБД: нет</span>`);
+                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-800 text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-lg">УБД: нет</span>`);
                 }
                 return `<div class="flex flex-wrap gap-2 mb-2.5">${badges.join('')}</div>`;
             }
@@ -2350,10 +2314,8 @@
                         type: 'checkout',
                         label: 'ВЫЕЗД СЕГОДНЯ (до 10:00)',
                         timeHint: 'Освобождают номер сегодня до 10:00 утра',
-                        cardClass: 'border-y border-r border-sky-500/40 border-l-8 border-l-sky-400 bg-[#0c1e38]',
-                        badgeClass: 'bg-sky-600 text-white',
-                        modalBorderClass: 'border-sky-400 bg-[#0c1e38]',
-                        iconWrapClass: 'bg-sky-950 border-sky-400/50 text-sky-300'
+                        cardClass: 'bg-cardBg border border-sky-800/60 border-l-4 border-l-sky-400',
+                        badgeClass: 'bg-sky-950/70 text-sky-300 border border-sky-800/60'
                     };
                 }
                 if (isCheckinToday || isLivingToday) {
@@ -2365,10 +2327,8 @@
                         type: 'living',
                         label: isCheckinToday ? 'ЗАЕЗД СЕГОДНЯ (с 12:00)' : 'ПРОЖИВАЮТ СЕЙЧАС',
                         timeHint: timeHint,
-                        cardClass: 'border-y border-r border-emerald-500/40 border-l-8 border-l-emerald-500 bg-[#062419]',
-                        badgeClass: 'bg-emerald-600 text-white',
-                        modalBorderClass: 'border-emerald-500 bg-[#062419]',
-                        iconWrapClass: 'bg-emerald-950 border-emerald-500/50 text-emerald-400'
+                        cardClass: 'bg-cardBg border border-emerald-800/50 border-l-4 border-l-emerald-500',
+                        badgeClass: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'
                     };
                 }
                 if (isFuture) {
@@ -2380,20 +2340,16 @@
                         type: 'booked',
                         label: 'ЗАБРОНИРОВАНО',
                         timeHint: timeHint,
-                        cardClass: 'border-y border-r border-amber-500/40 border-l-8 border-l-amber-500 bg-[#261a08]',
-                        badgeClass: 'bg-amber-500 text-darkBg',
-                        modalBorderClass: 'border-amber-500 bg-[#261a08]',
-                        iconWrapClass: 'bg-amber-950 border-amber-500/50 text-amber-400'
+                        cardClass: 'bg-cardBg border border-amber-800/50 border-l-4 border-l-amber-400',
+                        badgeClass: 'bg-amber-950/70 text-amber-200 border border-amber-800/60'
                     };
                 }
                 return {
                     type: 'past',
                     label: 'УЖЕ ВЫЕХАЛИ',
                     timeHint: 'Бронь завершена',
-                    cardClass: 'border-y border-r border-gray-700 border-l-8 border-l-gray-600 bg-darkBg/60 opacity-80',
-                    badgeClass: 'bg-gray-700 text-white',
-                    modalBorderClass: 'border-gray-600 bg-cardBg',
-                    iconWrapClass: 'bg-gray-800 border-gray-600 text-white'
+                    cardClass: 'bg-cardBg/80 border border-gray-800 border-l-4 border-l-gray-600 opacity-80',
+                    badgeClass: 'bg-gray-800 text-gray-300 border border-gray-700'
                 };
             }
 
@@ -2623,19 +2579,19 @@
                                 const currMealText = isBookingMeals(b) ? '🍽️ Комплексная еда: ДА' : 'Комплексная еда: нет';
                                 const currUbdText = isBookingUbd(b) ? '🛡️ УБД: ДА' : 'УБД: нет';
                                 turnaroundTag = `
-                                    <div class="mt-3 p-4 rounded-xl bg-white text-darkBg border border-gray-300 space-y-2 shadow-md">
-                                        <div class="flex items-center gap-2 font-black text-base">
-                                            <span class="px-2 py-0.5 rounded bg-darkBg text-white font-black text-xs">↑/↓</span>
+                                    <div class="mt-3 p-4 rounded-xl bg-darkBg/90 text-white border border-gray-700 space-y-2">
+                                        <div class="flex items-center gap-2 font-bold text-sm text-gray-200">
+                                            <span class="px-2 py-0.5 rounded bg-gray-800 text-white font-bold text-xs border border-gray-600">↑/↓</span>
                                             <span>Смена гостей в день выезда:</span>
                                         </div>
-                                        <div class="text-xs font-semibold">Выезжает: <strong>${b.guest_name}</strong> (${currMealText}, ${currUbdText})</div>
-                                        <div class="text-sm font-bold border-t border-gray-300 pt-1.5">
-                                            Заезжает: <strong>${nextBooking.guest_name}</strong> (${nextMealText}, ${nextUbdText}) • ${formatDateUa(nextBooking.start_date)} - ${formatDateUa(nextBooking.end_date)}
+                                        <div class="text-xs text-gray-300">Выезжает: <strong class="text-white">${b.guest_name}</strong> (${currMealText}, ${currUbdText})</div>
+                                        <div class="text-xs text-gray-200 border-t border-gray-800 pt-1.5">
+                                            Заезжает: <strong class="text-white">${nextBooking.guest_name}</strong> (${nextMealText}, ${nextUbdText}) • ${formatDateUa(nextBooking.start_date)} - ${formatDateUa(nextBooking.end_date)}
                                         </div>
                                     </div>
                                 `;
                             } else if (todayIso === b.end_date) {
-                                turnaroundTag = `<div class="mt-2 text-sm font-bold text-white bg-sky-700 px-3.5 py-2.5 rounded-xl border border-sky-400 inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Выезд (уборка номера)</div>`;
+                                turnaroundTag = `<div class="mt-2 text-xs font-bold text-sky-300 bg-sky-950/70 px-3 py-2 rounded-xl border border-sky-800/60 inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Выезд (уборка номера)</div>`;
                             }
 
                             const bDataAttr = encodeBookingDataAttr(b);
@@ -2644,7 +2600,7 @@
                                 <div class="p-5 rounded-2xl ${statusInfo.cardClass} shadow-xl relative">
                                     <div class="flex justify-between items-start gap-2 mb-2">
                                         <div>
-                                            <span class="text-xs font-black ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block mb-1.5">${statusInfo.label}</span>
+                                            <span class="text-xs font-bold ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block mb-1.5">${statusInfo.label}</span>
                                             <h4 class="text-2xl font-extrabold text-white leading-snug">${b.guest_name}</h4>
                                         </div>
                                         <div class="text-right flex-shrink-0">
@@ -2654,22 +2610,22 @@
 
                                     ${optionBadgesHtml}
 
-                                    <div class="text-base text-cyan-200 font-bold mb-2">
+                                    <div class="text-base text-gray-200 font-bold mb-2">
                                         🏨 ${b.room_type} • Номер №${b.room_number} ${guestsCountText ? '• ' + guestsCountText : ''}
                                     </div>
 
-                                    <div class="bg-black/40 p-4 rounded-xl border border-white/10 space-y-2 mb-3 text-base">
-                                        <div class="text-white font-semibold"><i class="fa-regular fa-calendar mr-2 text-accentCyan"></i>${formatDateUa(b.start_date)} - ${formatDateUa(b.end_date)}</div>
-                                        <div class="text-cyan-300 font-bold"><i class="fa-regular fa-clock mr-2 text-accentCyan"></i>${statusInfo.timeHint}</div>
+                                    <div class="bg-darkBg/80 p-4 rounded-xl border border-gray-800 space-y-2 mb-3 text-base">
+                                        <div class="text-white font-semibold"><i class="fa-regular fa-calendar mr-2 text-gray-400"></i>${formatDateUa(b.start_date)} - ${formatDateUa(b.end_date)}</div>
+                                        <div class="text-gray-300 font-semibold"><i class="fa-regular fa-clock mr-2 text-gray-400"></i>${statusInfo.timeHint}</div>
                                     </div>
 
                                     ${turnaroundTag}
 
-                                    <div class="flex gap-3 mt-4 pt-3 border-t border-white/10">
-                                        <a href="tel:${b.guest_phone}" onclick="event.stopPropagation()" class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-base shadow-md transition-all flex items-center justify-center gap-2">
+                                    <div class="flex gap-3 mt-4 pt-3 border-t border-gray-800">
+                                        <a href="tel:${b.guest_phone}" onclick="event.stopPropagation()" class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-center text-base transition-all flex items-center justify-center gap-2">
                                             <i class="fa-solid fa-phone text-lg"></i> Позвонить гостю
                                         </a>
-                                        <button type="button" ${bDataAttr} class="booking-details-btn py-3.5 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-base border border-gray-600 transition-all cursor-pointer">
+                                        <button type="button" ${bDataAttr} class="booking-details-btn py-3.5 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-base border border-gray-700 transition-all cursor-pointer">
                                             Детали
                                         </button>
                                     </div>
@@ -2712,9 +2668,34 @@
                     });
                 }
 
-                bookingModalBox.className = `border-2 ${statusInfo.modalBorderClass} rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto`;
-                bookingModalIconWrap.className = `w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl ${statusInfo.iconWrapClass}`;
-                bookingModalStatusPill.className = `inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded mt-1 ${statusInfo.badgeClass}`;
+                const softStatusMap = {
+                    living: {
+                        border: 'border-gray-700/90',
+                        iconWrap: 'bg-darkBg border-gray-700 text-emerald-400',
+                        pill: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'
+                    },
+                    checkout: {
+                        border: 'border-gray-700/90',
+                        iconWrap: 'bg-darkBg border-gray-700 text-sky-300',
+                        pill: 'bg-sky-950/70 text-sky-300 border border-sky-800/60'
+                    },
+                    booked: {
+                        border: 'border-gray-700/90',
+                        iconWrap: 'bg-darkBg border-gray-700 text-amber-300',
+                        pill: 'bg-amber-950/60 text-amber-200 border border-amber-800/60'
+                    },
+                    past: {
+                        border: 'border-gray-800',
+                        iconWrap: 'bg-darkBg border-gray-800 text-gray-400',
+                        pill: 'bg-gray-800 text-gray-300 border border-gray-700'
+                    }
+                };
+
+                const softStyle = softStatusMap[statusInfo.type] || softStatusMap.booked;
+
+                bookingModalBox.className = `bg-cardBg border ${softStyle.border} rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto`;
+                bookingModalIconWrap.className = `w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl ${softStyle.iconWrap}`;
+                bookingModalStatusPill.className = `inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 ${softStyle.pill}`;
                 bookingModalStatusPill.textContent = statusInfo.label;
 
                 const total = Number(bookingObj.total_price || 0);
@@ -2730,19 +2711,15 @@
 
                 const optionBanners = [];
                 optionBanners.push(`
-                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasMeals ? 'border-cyan-400/60' : 'border-gray-700'} flex items-center gap-3 text-white">
-                        <span class="text-xl">${hasMeals ? '🍽️' : '-'}</span>
-                        <div>
-                            <div class="font-extrabold ${hasMeals ? 'text-accentCyan' : 'text-white/80'} text-sm">Комплексная еда: ${hasMeals ? 'ДА' : 'нет'}</div>
-                        </div>
+                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasMeals ? 'border-emerald-700/50' : 'border-gray-800'} flex items-center gap-3 text-white">
+                        <span class="text-lg">${hasMeals ? '🍽️' : '—'}</span>
+                        <div class="font-semibold ${hasMeals ? 'text-emerald-300' : 'text-gray-300'} text-sm">Комплексная еда: ${hasMeals ? 'ДА' : 'нет'}</div>
                     </div>
                 `);
                 optionBanners.push(`
-                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasUbd ? 'border-amber-400/60' : 'border-gray-700'} flex items-center gap-3 text-white">
-                        <span class="text-xl">${hasUbd ? '🛡️' : '-'}</span>
-                        <div>
-                            <div class="font-extrabold ${hasUbd ? 'text-priceYellow' : 'text-white/80'} text-sm">УБД (скидка -10%): ${hasUbd ? 'ДА' : 'нет'}</div>
-                        </div>
+                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasUbd ? 'border-amber-700/50' : 'border-gray-800'} flex items-center gap-3 text-white">
+                        <span class="text-lg">${hasUbd ? '🛡️' : '—'}</span>
+                        <div class="font-semibold ${hasUbd ? 'text-amber-300' : 'text-gray-300'} text-sm">УБД (скидка -10%): ${hasUbd ? 'ДА' : 'нет'}</div>
                     </div>
                 `);
                 const optionsModalHtml = `<div class="space-y-2">${optionBanners.join('')}</div>`;
@@ -2753,21 +2730,21 @@
                     const nextMealBadge = isBookingMeals(matchedNext) ? '🍽️ Еда: ДА' : 'Еда: нет';
                     const nextUbdBadge = isBookingUbd(matchedNext) ? '🛡️ УБД: ДА' : '';
                     immediateCheckinHtml = `
-                        <div class="p-4 rounded-2xl bg-white text-darkBg border border-gray-300 text-sm sm:text-base font-semibold mt-3 space-y-2 shadow-lg">
-                            <div class="flex items-center space-x-2 font-black">
-                                <span class="px-2 py-0.5 rounded bg-darkBg text-white font-black text-xs">↑/↓</span>
-                                <span>Смена гостей в один день (сразу заезжает другая семья):</span>
+                        <div class="p-4 rounded-2xl bg-darkBg/90 text-white border border-gray-700 text-sm sm:text-base font-semibold mt-3 space-y-2">
+                            <div class="flex items-center space-x-2 font-bold text-gray-200">
+                                <span class="px-2 py-0.5 rounded bg-gray-800 text-white font-bold text-xs border border-gray-600">↑/↓</span>
+                                <span>Смена гостей в один день:</span>
                             </div>
-                            <button type="button" ${nextDataAttr} class="booking-details-btn w-full text-left bg-cardBg hover:bg-gray-900 border border-gray-700 p-3.5 rounded-xl text-white transition-all flex flex-col gap-2 cursor-pointer shadow-md">
+                            <button type="button" ${nextDataAttr} class="booking-details-btn w-full text-left bg-cardBg hover:bg-gray-800/80 border border-gray-700 p-3.5 rounded-xl text-white transition-all flex flex-col gap-2 cursor-pointer">
                                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                                    <span class="text-base sm:text-lg font-bold text-white flex items-center"><i class="fa-solid fa-user mr-2 text-accentCyan"></i>${matchedNext.guest_name}</span>
+                                    <span class="text-base font-bold text-white flex items-center"><i class="fa-solid fa-user mr-2 text-gray-400"></i>${matchedNext.guest_name}</span>
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-darkBg text-accentCyan border border-sky-500/30">${nextMealBadge}</span>
-                                        ${nextUbdBadge ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-darkBg text-priceYellow border border-amber-500/30">${nextUbdBadge}</span>` : ''}
+                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-darkBg text-gray-200 border border-gray-700">${nextMealBadge}</span>
+                                        ${nextUbdBadge ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-darkBg text-amber-300 border border-amber-800/60">${nextUbdBadge}</span>` : ''}
                                     </div>
                                 </div>
-                                <div class="text-sm sm:text-base text-cyan-200 font-bold flex items-center bg-darkBg/60 px-3 py-2 rounded-lg border border-white/10">
-                                    <i class="fa-regular fa-calendar mr-2 text-accentCyan"></i>Заезд: ${formatDateUa(matchedNext.start_date)} - Выезд: ${formatDateUa(matchedNext.end_date)}
+                                <div class="text-sm text-gray-300 font-medium flex items-center bg-darkBg/70 px-3 py-2 rounded-lg border border-gray-800">
+                                    <i class="fa-regular fa-calendar mr-2 text-gray-400"></i>Заезд: ${formatDateUa(matchedNext.start_date)} — Выезд: ${formatDateUa(matchedNext.end_date)}
                                 </div>
                             </button>
                         </div>
@@ -2775,49 +2752,49 @@
                 }
 
                 detailsContent.innerHTML = `
-                    <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 text-center">
-                        <div class="text-xs text-white/75 uppercase tracking-wider mb-0.5">Текущий статус</div>
-                        <div class="text-base sm:text-lg font-extrabold text-white">${statusInfo.timeHint}</div>
+                    <div class="p-3.5 rounded-xl bg-darkBg/90 border border-gray-800 text-center">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">Текущий статус</div>
+                        <div class="text-base font-bold text-white">${statusInfo.timeHint}</div>
                     </div>
 
                     ${optionsModalHtml}
 
-                    <div class="space-y-2.5 pt-1 text-base">
-                        <div class="flex justify-between"><span class="text-white/75">Гость:</span> <span class="text-white font-bold">${bookingObj.guest_name}</span></div>
-                        <div class="flex justify-between"><span class="text-white/75">Телефон:</span> <a href="tel:${bookingObj.guest_phone}" class="text-accentCyan font-bold underline">${bookingObj.guest_phone}</a></div>
-                        <div class="flex justify-between"><span class="text-white/75">Номер:</span> <span class="text-white font-semibold text-right">${bookingObj.room_type} (№${bookingObj.room_number})</span></div>
-                        <div class="flex justify-between"><span class="text-white/75">Количество гостей:</span> <span class="text-white font-bold">${guestsText}</span></div>
+                    <div class="space-y-2.5 pt-1 text-sm sm:text-base">
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Гость:</span> <span class="text-white font-semibold text-right">${bookingObj.guest_name}</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Телефон:</span> <a href="tel:${bookingObj.guest_phone}" class="text-gray-200 hover:text-white font-semibold underline">${bookingObj.guest_phone}</a></div>
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold text-right">${bookingObj.room_type} (№${bookingObj.room_number})</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Количество гостей:</span> <span class="text-white font-semibold">${guestsText}</span></div>
                     </div>
 
-                    <div class="border-t border-gray-800 pt-3 space-y-2 text-base">
-                        <div class="flex justify-between"><span class="text-white/75">Заезд (с 12:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.start_date)}</span></div>
-                        <div class="flex justify-between"><span class="text-white/75">Выезд (до 10:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.end_date)}</span></div>
-                        <div class="flex justify-between"><span class="text-white/75">Всего ночей:</span> <span class="text-white font-bold">${totalNights}</span></div>
+                    <div class="border-t border-gray-800 pt-3 space-y-2 text-sm sm:text-base">
+                        <div class="flex justify-between"><span class="text-gray-400">Заезд (с 12:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.start_date)}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Выезд (до 10:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.end_date)}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Всего ночей:</span> <span class="text-white font-semibold">${totalNights}</span></div>
                     </div>
 
                     ${immediateCheckinHtml}
 
-                    <div class="border-t border-gray-800 pt-3.5 space-y-2.5 bg-black/25 p-4 rounded-xl text-base">
+                    <div class="border-t border-gray-800 pt-3.5 space-y-2.5 bg-darkBg/90 p-4 rounded-xl border border-gray-800 text-sm sm:text-base">
                         <div class="flex justify-between items-center">
-                            <span class="text-white">Проживание (${totalNights} ночей${hasUbd ? ', с УБД -10%' : ''}):</span>
+                            <span class="text-gray-300">Проживание (${totalNights} ночей${hasUbd ? ', с УБД -10%' : ''}):</span>
                             <span class="text-white font-semibold">${roomSum.toLocaleString()} ₴</span>
                         </div>
                         ${hasMeals ? `
                         <div class="flex justify-between items-center">
-                            <span class="text-white">Питание:</span>
-                            <span class="text-accentCyan font-semibold">${mealsSum.toLocaleString()} ₴</span>
+                            <span class="text-gray-300">Питание:</span>
+                            <span class="text-white font-semibold">${mealsSum.toLocaleString()} ₴</span>
                         </div>` : ''}
-                        <div class="flex justify-between items-center border-t border-gray-700/80 pt-2.5 mt-1">
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
                             <span class="text-white font-bold">Общая сумма:</span>
                             <span class="text-white font-bold text-lg">${total.toLocaleString()} ₴</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-white">Предоплата (бронь):</span>
-                            <span class="text-accentCyan font-bold text-lg">${prepay.toLocaleString()} ₴</span>
+                            <span class="text-gray-300">Предоплата (бронь):</span>
+                            <span class="text-white font-semibold text-base">${prepay.toLocaleString()} ₴</span>
                         </div>
-                        <div class="flex justify-between items-center border-t border-gray-700/80 pt-2.5 mt-1">
-                            <span class="text-priceYellow font-extrabold">К оплате при заезде:</span>
-                            <span class="text-priceYellow font-black text-2xl">${dueOnArrival.toLocaleString()} ₴</span>
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
+                            <span class="text-amber-300 font-bold">К оплате при заезде:</span>
+                            <span class="text-amber-300 font-extrabold text-xl">${dueOnArrival.toLocaleString()} ₴</span>
                         </div>
                     </div>
                 `;
