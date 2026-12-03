@@ -869,7 +869,7 @@
                 <div class="p-6 rounded-2xl bg-cardBg border border-gray-800">
                     <div class="text-accentCyan text-2xl mb-4"><i class="fa-solid fa-location-dot"></i></div>
                     <h3 class="text-lg font-bold text-white mb-2">Зручне розташування біля моря</h3>
-                    <p class="text-white text-sm">Всього 3 хвилини спокійної ходьби до чистого пляжу та узбережя.</p>
+                    <p class="text-white text-sm">Всього 3 хвилини спокійної ходьби до чистого пляжу та узбережжя.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-cardBg border border-gray-800">
                     <div class="text-accentCyan text-2xl mb-4"><i class="fa-solid fa-tree"></i></div>
@@ -2224,7 +2224,7 @@
                     if (hasUbd) tags.push('+ УБД');
                     const roomTypeWithTags = tags.length > 0 ? `${selectedRoomName} (${tags.join(', ')})` : selectedRoomName;
 
-                    const payloadWithGuests = {
+                    const payload = {
                         room_type: roomTypeWithTags,
                         room_number: assignedRoomNumber,
                         start_date: newStart,
@@ -2232,16 +2232,20 @@
                         guest_name: guestName.value.trim(),
                         guest_phone: guestPhone.value.trim(),
                         guest_count: guestCount,
+                        room_price: stayBeforeUbd - ubdDiscount,
+                        meals_price: mealsSum,
+                        has_meals: hasMeals,
+                        has_ubd: hasUbd,
                         total_price: totalSum,
                         prepay_price: prepaySum,
                         status: 'new'
                     };
 
                     bookBtn.textContent = 'Зберігаємо бронювання...';
-                    let { error: insertError } = await supabaseClient.from('bookings').insert([payloadWithGuests]);
+                    let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
 
-                    if (insertError && (insertError.message && insertError.message.includes('guest_count') || insertError.code === '42703' || insertError.code === 'PGRST204')) {
-                        const { guest_count, ...fallbackPayload } = payloadWithGuests;
+                    if (insertError && (insertError.code === '42703' || insertError.code === 'PGRST204')) {
+                        const { guest_count, room_price, meals_price, has_meals, has_ubd, ...fallbackPayload } = payload;
                         const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
                         insertError = retry.error;
                     }
@@ -2329,7 +2333,6 @@
             closeBookingModalBtn.addEventListener('click', hideBookingModal);
             if (closeBookingTopX) closeBookingTopX.addEventListener('click', hideBookingModal);
 
-            // Шаг 1: показываем запрос подтверждения отмены брони
             deleteBookingBtn.addEventListener('click', () => {
                 if (!currentBookingToDelete) return;
                 if (deleteConfirmGuestHint) {
@@ -2339,12 +2342,10 @@
                 deleteConfirmPanel.classList.remove('hidden');
             });
 
-            // Отмена подтверждения (возврат к обычным кнопкам)
             if (cancelDeleteConfirmBtn) {
                 cancelDeleteConfirmBtn.addEventListener('click', resetDeleteConfirmationState);
             }
 
-            // Шаг 2: окончательное удаление брони после подтверждения
             if (confirmDeleteBookingBtn) {
                 confirmDeleteBookingBtn.addEventListener('click', async () => {
                     if (!currentBookingToDelete) return;
@@ -2393,11 +2394,15 @@
             ];
 
             function isBookingUbd(b) {
-                return Boolean(b && b.room_type && b.room_type.toUpperCase().includes('УБД'));
+                if (!b) return false;
+                if (typeof b.has_ubd === 'boolean') return b.has_ubd;
+                return Boolean(b.room_type && b.room_type.toUpperCase().includes('УБД'));
             }
 
             function isBookingMeals(b) {
-                return Boolean(b && b.room_type && b.room_type.toLowerCase().includes('харчування'));
+                if (!b) return false;
+                if (typeof b.has_meals === 'boolean') return b.has_meals;
+                return Boolean(b.room_type && b.room_type.toLowerCase().includes('харчування'));
             }
 
             function getBookingOptionShortTag(b) {
@@ -2860,12 +2865,21 @@
                 const prepay = Number(bookingObj.prepay_price || 0);
                 const dueOnArrival = Math.max(0, total - prepay);
                 const totalNights = getDaysDiff(bookingObj.start_date, bookingObj.end_date);
-                const guestCount = bookingObj.guest_count || 2;
-                const guestsText = bookingObj.guest_count ? `${bookingObj.guest_count} гостей` : 'Не указано';
 
-                const mealCalc = hasMeals ? calculateMealsTotal(totalNights, guestCount) : { total: 0 };
-                const mealsSum = mealCalc.total;
-                const roomSum = Math.max(0, total - mealsSum);
+                const parsedGuestsFromTag = bookingObj.room_type && bookingObj.room_type.match(/\((\d+)\s*ос\./);
+                const guestCount = Number(bookingObj.guest_count) || (parsedGuestsFromTag ? Number(parsedGuestsFromTag[1]) : 2);
+                const guestsText = bookingObj.guest_count || parsedGuestsFromTag ? `${guestCount} гостей` : 'Не указано';
+
+                const hasStoredMealsPrice = bookingObj.meals_price !== undefined && bookingObj.meals_price !== null && Number(bookingObj.meals_price) > 0;
+                const hasStoredRoomPrice = bookingObj.room_price !== undefined && bookingObj.room_price !== null && Number(bookingObj.room_price) > 0;
+
+                const mealsSum = hasStoredMealsPrice
+                    ? Number(bookingObj.meals_price)
+                    : (hasMeals ? calculateMealsTotal(totalNights, guestCount).total : 0);
+
+                const roomSum = hasStoredRoomPrice
+                    ? Number(bookingObj.room_price)
+                    : Math.max(0, total - mealsSum);
 
                 const optionBanners = [];
                 optionBanners.push(`
@@ -3022,6 +3036,8 @@
                 recalcAdminCreatePrice();
             }
 
+            let adminCalculatedBreakdown = { roomSum: 0, mealsSum: 0, total: 0 };
+
             function recalcAdminCreatePrice() {
                 const sVal = adminStartDateEl.value;
                 const eVal = adminEndDateEl.value;
@@ -3029,6 +3045,7 @@
                     adminCalcNightsEl.textContent = '0';
                     adminCalcTotalTextEl.textContent = '0 ₴';
                     adminTotalPriceInputEl.value = '0';
+                    adminCalculatedBreakdown = { roomSum: 0, mealsSum: 0, total: 0 };
                     return;
                 }
 
@@ -3046,9 +3063,11 @@
                 const roomSum = pricing.roomStaySum;
                 const shortStaySum = pricing.shortStaySurchargeTotal;
                 const ubdDiscount = hasUbd ? Math.round(roomSum * 0.10) : 0;
+                const finalRoomSum = roomSum + shortStaySum - ubdDiscount;
                 const mealsSum = hasMeals ? calculateMealsTotal(pricing.nights, guestCount).total : 0;
-                const total = roomSum + shortStaySum - ubdDiscount + mealsSum;
+                const total = finalRoomSum + mealsSum;
 
+                adminCalculatedBreakdown = { roomSum: finalRoomSum, mealsSum, total };
                 adminCalcNightsEl.textContent = String(pricing.nights);
                 adminCalcTotalTextEl.textContent = `${total.toLocaleString()} ₴`;
                 adminTotalPriceInputEl.value = String(total);
@@ -3198,6 +3217,11 @@
                         if (hasUbd) tags.push('+ УБД');
                         const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')})` : roomName;
 
+                        const savedMealsPrice = hasMeals ? adminCalculatedBreakdown.mealsSum : 0;
+                        const savedRoomPrice = hasMeals
+                            ? Math.max(0, totalPrice - savedMealsPrice)
+                            : totalPrice;
+
                         const payload = {
                             room_type: roomTypeWithTags,
                             room_number: assignedRoom,
@@ -3206,14 +3230,18 @@
                             guest_name: gName,
                             guest_phone: gPhone,
                             guest_count: guestCount,
+                            room_price: savedRoomPrice,
+                            meals_price: savedMealsPrice,
+                            has_meals: hasMeals,
+                            has_ubd: hasUbd,
                             total_price: totalPrice,
                             prepay_price: prepayPrice,
                             status: 'new'
                         };
 
                         let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
-                        if (insertError && (insertError.message && insertError.message.includes('guest_count') || insertError.code === '42703' || insertError.code === 'PGRST204')) {
-                            const { guest_count, ...fallbackPayload } = payload;
+                        if (insertError && (insertError.code === '42703' || insertError.code === 'PGRST204')) {
+                            const { guest_count, room_price, meals_price, has_meals, has_ubd, ...fallbackPayload } = payload;
                             const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
                             insertError = retry.error;
                         }
