@@ -764,10 +764,16 @@
                     <p class="block md:hidden text-white text-xs">Сверху - сетка занятости по дням, снизу - карточки всех броней.</p>
                 </div>
                 
-                <div class="flex items-center space-x-3 bg-darkBg px-4 py-2 rounded-xl border border-gray-800">
-                    <button type="button" id="matrixPrevMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
-                    <span id="matrixMonthTitle" class="text-white font-bold text-sm uppercase tracking-wider">Июль 2026</span>
-                    <button type="button" id="matrixNextMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="openAdminCreateModalBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Добавить бронь
+                    </button>
+
+                    <div class="flex items-center space-x-3 bg-darkBg px-4 py-2 rounded-xl border border-gray-800">
+                        <button type="button" id="matrixPrevMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="matrixMonthTitle" class="text-white font-bold text-sm uppercase tracking-wider">Июль 2026</span>
+                        <button type="button" id="matrixNextMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
                 </div>
             </div>
 
@@ -863,7 +869,7 @@
                 <div class="p-6 rounded-2xl bg-cardBg border border-gray-800">
                     <div class="text-accentCyan text-2xl mb-4"><i class="fa-solid fa-location-dot"></i></div>
                     <h3 class="text-lg font-bold text-white mb-2">Зручне розташування біля моря</h3>
-                    <p class="text-white text-sm">Всього 3 хвилини спокійної ходьби до чистого пляжу та узбережжя.</p>
+                    <p class="text-white text-sm">Всього 3 хвилини спокійної ходьби до чистого пляжу та узбережя.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-cardBg border border-gray-800">
                     <div class="text-accentCyan text-2xl mb-4"><i class="fa-solid fa-tree"></i></div>
@@ -1199,7 +1205,7 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО УПРАВЛЕНИЯ БРОНЬЮ -->
+    <!-- МОДАЛЬНОЕ ОКНО УПРАВЛЕНИЯ БРОНЬЮ (С ПОДТВЕРЖДЕНИЕМ ОТМЕНЫ) -->
     <div id="adminBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
         <div id="adminBookingModalBox" class="bg-cardBg border border-gray-700/90 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
             <div class="flex items-center justify-between mb-4">
@@ -1220,12 +1226,134 @@
             <div id="bookingDetailsContent" class="space-y-3 mb-6 text-sm sm:text-base text-white bg-darkBg/80 p-5 rounded-2xl border border-gray-800">
             </div>
 
-            <div class="flex gap-3">
+            <!-- Блок подтверждения отмены -->
+            <div id="deleteConfirmPanel" class="hidden mb-4 p-4 rounded-2xl bg-rose-950/60 border border-rose-500/50 text-center space-y-3">
+                <div class="text-rose-200 font-bold text-sm sm:text-base">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i>Подтвердить отмену брони?
+                </div>
+                <p id="deleteConfirmGuestHint" class="text-xs text-rose-200/85">Запись будет удалена из базы, а номер снова станет свободным.</p>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" id="cancelDeleteConfirmBtn" class="w-1/2 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                        Не отменять
+                    </button>
+                    <button type="button" id="confirmDeleteBookingBtn" class="w-1/2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-600/25 transition-all cursor-pointer">
+                        Да, точно отменить
+                    </button>
+                </div>
+            </div>
+
+            <div id="bookingMainActions" class="flex gap-3">
                 <button type="button" id="closeBookingModalBtn" class="w-1/2 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm transition-all cursor-pointer">
                     Закрыть
                 </button>
                 <button type="button" id="deleteBookingBtn" class="w-1/2 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition-all cursor-pointer">
                     <i class="fa-solid fa-trash-can mr-1.5"></i>Отменить бронь
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО РУЧНОГО ДОБАВЛЕНИЯ БРОНИ АДМИНИСТРАТОРОМ -->
+    <div id="adminCreateBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardBg border border-gray-700/90 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-darkBg border border-gray-700 flex items-center justify-center text-emerald-400 text-xl">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Новая бронь (админ)</h3>
+                        <p class="text-xs text-gray-400">Добавление по звонку или на месте (можно без предоплаты)</p>
+                    </div>
+                </div>
+                <button type="button" id="closeAdminCreateTopX" class="text-white/75 hover:text-white text-xl p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Категория номера:</label>
+                        <select id="adminRoomType" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                            <option value="2-х місний номер" data-price="800" data-max="2">2-х місний номер (800 ₴)</option>
+                            <option value="3-х місний номер" data-price="1050" data-max="3">3-х місний номер (1 050 ₴)</option>
+                            <option value="4-х місний номер" data-price="1400" data-max="4">4-х місний номер (1 400 ₴)</option>
+                            <option value="Номер «Люкс»" data-price="1500" data-max="4">Номер «Люкс» (1 500 ₴)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Номер комнаты:</label>
+                        <select id="adminRoomNumber" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                            <option value="auto">Авто (любой свободный)</option>
+                            <option value="1">№1</option>
+                            <option value="2">№2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Дата заезда:</label>
+                        <input type="date" id="adminStartDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Дата выезда:</label>
+                        <input type="date" id="adminEndDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Гостей:</label>
+                        <input type="number" id="adminGuestCount" min="1" max="4" value="2" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Имя гостя:</label>
+                        <input type="text" id="adminGuestName" placeholder="Например: Иван Петренко" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Телефон гостя:</label>
+                    <input type="tel" id="adminGuestPhone" placeholder="+380..." class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <label class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
+                        <input type="checkbox" id="adminIncludeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
+                        <span class="text-xs text-white font-semibold">🍽️ Комплексная еда</span>
+                    </label>
+                    <label id="adminUbdWrap" class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
+                        <input type="checkbox" id="adminIncludeUbd" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
+                        <span class="text-xs text-white font-semibold">🛡️ УБД (-10%)</span>
+                    </label>
+                </div>
+
+                <div class="bg-darkBg/90 border border-gray-800 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-center text-xs text-gray-300">
+                        <span>Ночей: <strong id="adminCalcNights" class="text-white">0</strong></span>
+                        <span>Расчётная сумма: <strong id="adminCalcTotalText" class="text-priceYellow text-base">0 ₴</strong></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-1 border-t border-gray-800">
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Общая сумма (₴):</label>
+                            <input type="number" id="adminTotalPriceInput" min="0" value="0" class="w-full bg-cardBg border border-gray-700 focus:border-accentCyan rounded-lg px-3 py-1.5 text-white font-bold text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Предоплата (0 = без предоплаты):</label>
+                            <input type="number" id="adminPrepayPriceInput" min="0" value="0" class="w-full bg-cardBg border border-gray-700 focus:border-accentCyan rounded-lg px-3 py-1.5 text-emerald-300 font-bold text-sm outline-none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-6">
+                <button type="button" id="cancelAdminCreateBtn" class="w-1/2 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm transition-all cursor-pointer">
+                    Отмена
+                </button>
+                <button type="button" id="saveAdminBookingBtn" class="w-1/2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
+                    <i class="fa-solid fa-check mr-1.5"></i>Сохранить бронь
                 </button>
             </div>
         </div>
@@ -2157,7 +2285,6 @@
         document.addEventListener("DOMContentLoaded", async function() {
             const desktopContainer = document.getElementById('desktopMatrixTableContainer');
             const mobileContainer = document.getElementById('mobileMatrixTableContainer');
-            const mobileMatrixWrapper = document.getElementById('mobileMatrixWrapper');
             const mobileListContainer = document.getElementById('adminMobileBookingsList');
             if (!desktopContainer && !mobileContainer) return;
 
@@ -2173,6 +2300,11 @@
             const closeBookingModalBtn = document.getElementById('closeBookingModalBtn');
             const closeBookingTopX = document.getElementById('closeBookingTopX');
             const deleteBookingBtn = document.getElementById('deleteBookingBtn');
+            const bookingMainActions = document.getElementById('bookingMainActions');
+            const deleteConfirmPanel = document.getElementById('deleteConfirmPanel');
+            const deleteConfirmGuestHint = document.getElementById('deleteConfirmGuestHint');
+            const cancelDeleteConfirmBtn = document.getElementById('cancelDeleteConfirmBtn');
+            const confirmDeleteBookingBtn = document.getElementById('confirmDeleteBookingBtn');
 
             let currentBookingToDelete = null;
 
@@ -2183,7 +2315,13 @@
                 return `data-booking="${safeJson}"`;
             }
 
+            function resetDeleteConfirmationState() {
+                if (deleteConfirmPanel) deleteConfirmPanel.classList.add('hidden');
+                if (bookingMainActions) bookingMainActions.classList.remove('hidden');
+            }
+
             function hideBookingModal() {
+                resetDeleteConfirmationState();
                 bookingModal.classList.add('hidden');
                 bookingModal.classList.remove('flex');
             }
@@ -2191,34 +2329,53 @@
             closeBookingModalBtn.addEventListener('click', hideBookingModal);
             if (closeBookingTopX) closeBookingTopX.addEventListener('click', hideBookingModal);
 
-            deleteBookingBtn.addEventListener('click', async () => {
+            // Шаг 1: показываем запрос подтверждения отмены брони
+            deleteBookingBtn.addEventListener('click', () => {
                 if (!currentBookingToDelete) return;
-
-                hideBookingModal();
-
-                try {
-                    const { error } = await supabaseClient
-                        .from('bookings')
-                        .delete()
-                        .eq('id', currentBookingToDelete.id);
-
-                    if (error) throw error;
-
-                    loadMatrixData();
-                    showCustomNotice({
-                        title: 'Бронь отменена',
-                        message: 'Бронирование успешно удалено из базы, номер снова свободен.',
-                        type: 'success'
-                    });
-                } catch (err) {
-                    console.error('Delete error:', err);
-                    showCustomNotice({
-                        title: 'Ошибка удаления',
-                        message: 'Не удалось удалить бронь. Проверьте политики безопасности в Supabase.',
-                        type: 'error'
-                    });
+                if (deleteConfirmGuestHint) {
+                    deleteConfirmGuestHint.textContent = `Гость: ${currentBookingToDelete.guest_name} (${formatDateUa(currentBookingToDelete.start_date)} — ${formatDateUa(currentBookingToDelete.end_date)}). Запись будет удалена, а номер снова станет свободным.`;
                 }
+                bookingMainActions.classList.add('hidden');
+                deleteConfirmPanel.classList.remove('hidden');
             });
+
+            // Отмена подтверждения (возврат к обычным кнопкам)
+            if (cancelDeleteConfirmBtn) {
+                cancelDeleteConfirmBtn.addEventListener('click', resetDeleteConfirmationState);
+            }
+
+            // Шаг 2: окончательное удаление брони после подтверждения
+            if (confirmDeleteBookingBtn) {
+                confirmDeleteBookingBtn.addEventListener('click', async () => {
+                    if (!currentBookingToDelete) return;
+                    const bookingId = currentBookingToDelete.id;
+
+                    hideBookingModal();
+
+                    try {
+                        const { error } = await supabaseClient
+                            .from('bookings')
+                            .delete()
+                            .eq('id', bookingId);
+
+                        if (error) throw error;
+
+                        loadMatrixData();
+                        showCustomNotice({
+                            title: 'Бронь отменена',
+                            message: 'Бронирование успешно удалено из базы, номер снова свободен.',
+                            type: 'success'
+                        });
+                    } catch (err) {
+                        console.error('Delete error:', err);
+                        showCustomNotice({
+                            title: 'Ошибка удаления',
+                            message: 'Не удалось удалить бронь. Проверьте политики безопасности в Supabase.',
+                            type: 'error'
+                        });
+                    }
+                });
+            }
 
             let currentViewDate = new Date();
             currentViewDate.setDate(1);
@@ -2652,6 +2809,7 @@
             window.openBookingModal = function(bookingObj) {
                 if (typeof bookingObj === 'string') bookingObj = JSON.parse(bookingObj);
                 currentBookingToDelete = bookingObj;
+                resetDeleteConfirmationState();
 
                 const todayIso = getTodayIsoString();
                 const statusInfo = getBookingStatusInfo(bookingObj, todayIso);
@@ -2802,6 +2960,286 @@
                 bookingModal.classList.remove('hidden');
                 bookingModal.classList.add('flex');
             };
+
+            // === ЛОГИКА РУЧНОГО СОЗДАНИЯ БРОНИ АДМИНИСТРАТОРОМ ===
+            const openAdminCreateModalBtn = document.getElementById('openAdminCreateModalBtn');
+            const adminCreateModal = document.getElementById('adminCreateBookingModal');
+            const closeAdminCreateTopX = document.getElementById('closeAdminCreateTopX');
+            const cancelAdminCreateBtn = document.getElementById('cancelAdminCreateBtn');
+            const saveAdminBookingBtn = document.getElementById('saveAdminBookingBtn');
+
+            const adminRoomTypeEl = document.getElementById('adminRoomType');
+            const adminRoomNumberEl = document.getElementById('adminRoomNumber');
+            const adminStartDateEl = document.getElementById('adminStartDate');
+            const adminEndDateEl = document.getElementById('adminEndDate');
+            const adminGuestCountEl = document.getElementById('adminGuestCount');
+            const adminGuestNameEl = document.getElementById('adminGuestName');
+            const adminGuestPhoneEl = document.getElementById('adminGuestPhone');
+            const adminIncludeMealsEl = document.getElementById('adminIncludeMeals');
+            const adminIncludeUbdEl = document.getElementById('adminIncludeUbd');
+            const adminUbdWrapEl = document.getElementById('adminUbdWrap');
+            const adminCalcNightsEl = document.getElementById('adminCalcNights');
+            const adminCalcTotalTextEl = document.getElementById('adminCalcTotalText');
+            const adminTotalPriceInputEl = document.getElementById('adminTotalPriceInput');
+            const adminPrepayPriceInputEl = document.getElementById('adminPrepayPriceInput');
+
+            const ADMIN_ROOM_COUNTS = {
+                '2-х місний номер': 2,
+                '3-х місний номер': 6,
+                '4-х місний номер': 6,
+                'номер люкс': 4
+            };
+
+            function syncAdminRoomOptions() {
+                const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
+                const roomName = adminRoomTypeEl.value;
+                const normCat = normalizeRoomCategory(roomName);
+                const count = ADMIN_ROOM_COUNTS[normCat] || 2;
+                const maxGuests = parseInt(selectedOpt.getAttribute('data-max') || '4', 10);
+
+                adminRoomNumberEl.innerHTML = '<option value="auto">Авто (любой свободный)</option>';
+                for (let i = 1; i <= count; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = String(i);
+                    opt.textContent = `№${i}`;
+                    adminRoomNumberEl.appendChild(opt);
+                }
+
+                adminGuestCountEl.max = String(maxGuests);
+                if (parseInt(adminGuestCountEl.value, 10) > maxGuests) {
+                    adminGuestCountEl.value = String(maxGuests);
+                }
+
+                if (normCat === 'номер люкс') {
+                    adminIncludeUbdEl.checked = false;
+                    adminIncludeUbdEl.disabled = true;
+                    adminUbdWrapEl.classList.add('opacity-45', 'cursor-not-allowed');
+                } else {
+                    adminIncludeUbdEl.disabled = false;
+                    adminUbdWrapEl.classList.remove('opacity-45', 'cursor-not-allowed');
+                }
+
+                recalcAdminCreatePrice();
+            }
+
+            function recalcAdminCreatePrice() {
+                const sVal = adminStartDateEl.value;
+                const eVal = adminEndDateEl.value;
+                if (!sVal || !eVal || eVal <= sVal) {
+                    adminCalcNightsEl.textContent = '0';
+                    adminCalcTotalTextEl.textContent = '0 ₴';
+                    adminTotalPriceInputEl.value = '0';
+                    return;
+                }
+
+                const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
+                const baseRate = parseInt(selectedOpt.getAttribute('data-price') || '800', 10);
+                const roomName = adminRoomTypeEl.value;
+                const guestCount = Math.max(1, parseInt(adminGuestCountEl.value || '2', 10));
+                const hasMeals = adminIncludeMealsEl.checked;
+                const hasUbd = adminIncludeUbdEl.checked && normalizeRoomCategory(roomName) !== 'номер люкс';
+
+                const startObj = new Date(sVal + 'T00:00:00');
+                const endObj = new Date(eVal + 'T00:00:00');
+                const pricing = calculateStayPricing(startObj, endObj, baseRate, roomName, guestCount);
+
+                const roomSum = pricing.roomStaySum;
+                const shortStaySum = pricing.shortStaySurchargeTotal;
+                const ubdDiscount = hasUbd ? Math.round(roomSum * 0.10) : 0;
+                const mealsSum = hasMeals ? calculateMealsTotal(pricing.nights, guestCount).total : 0;
+                const total = roomSum + shortStaySum - ubdDiscount + mealsSum;
+
+                adminCalcNightsEl.textContent = String(pricing.nights);
+                adminCalcTotalTextEl.textContent = `${total.toLocaleString()} ₴`;
+                adminTotalPriceInputEl.value = String(total);
+            }
+
+            function openAdminCreateModal() {
+                const today = new Date();
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+
+                const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+                adminStartDateEl.value = toIso(today);
+                adminEndDateEl.value = toIso(tomorrow);
+                adminGuestNameEl.value = '';
+                adminGuestPhoneEl.value = '';
+                adminIncludeMealsEl.checked = false;
+                adminIncludeUbdEl.checked = false;
+                adminPrepayPriceInputEl.value = '0';
+
+                syncAdminRoomOptions();
+                adminCreateModal.classList.remove('hidden');
+                adminCreateModal.classList.add('flex');
+            }
+
+            function closeAdminCreateModal() {
+                adminCreateModal.classList.add('hidden');
+                adminCreateModal.classList.remove('flex');
+            }
+
+            if (openAdminCreateModalBtn) openAdminCreateModalBtn.addEventListener('click', openAdminCreateModal);
+            if (closeAdminCreateTopX) closeAdminCreateTopX.addEventListener('click', closeAdminCreateModal);
+            if (cancelAdminCreateBtn) cancelAdminCreateBtn.addEventListener('click', closeAdminCreateModal);
+
+            if (adminRoomTypeEl) adminRoomTypeEl.addEventListener('change', syncAdminRoomOptions);
+            if (adminStartDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
+            if (adminEndDateEl) adminEndDateEl.addEventListener('change', recalcAdminCreatePrice);
+            if (adminGuestCountEl) adminGuestCountEl.addEventListener('input', recalcAdminCreatePrice);
+            if (adminIncludeMealsEl) adminIncludeMealsEl.addEventListener('change', recalcAdminCreatePrice);
+            if (adminIncludeUbdEl) adminIncludeUbdEl.addEventListener('change', recalcAdminCreatePrice);
+
+            function isSpecificRoomFree(roomCategory, roomNum, startIso, endIso, existingBookings) {
+                const targetCat = normalizeRoomCategory(roomCategory);
+                let cursor = new Date(startIso + 'T00:00:00');
+                const endMs = new Date(endIso + 'T00:00:00').getTime();
+
+                while (cursor.getTime() < endMs) {
+                    const y = cursor.getFullYear();
+                    const m = String(cursor.getMonth() + 1).padStart(2, '0');
+                    const d = String(cursor.getDate()).padStart(2, '0');
+                    const dayStr = `${y}-${m}-${d}`;
+
+                    const busy = existingBookings.some(b => {
+                        return normalizeRoomCategory(b.room_type) === targetCat &&
+                               String(b.room_number) === String(roomNum) &&
+                               dayStr >= b.start_date && dayStr < b.end_date;
+                    });
+                    if (busy) return false;
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+                return true;
+            }
+
+            if (saveAdminBookingBtn) {
+                saveAdminBookingBtn.addEventListener('click', async () => {
+                    const roomName = adminRoomTypeEl.value;
+                    const normCat = normalizeRoomCategory(roomName);
+                    const chosenRoom = adminRoomNumberEl.value;
+                    const startIso = adminStartDateEl.value;
+                    const endIso = adminEndDateEl.value;
+                    const guestCount = Math.max(1, parseInt(adminGuestCountEl.value || '2', 10));
+                    const gName = adminGuestNameEl.value.trim();
+                    const gPhone = adminGuestPhoneEl.value.trim() || 'Не указан';
+                    const hasMeals = adminIncludeMealsEl.checked;
+                    const hasUbd = adminIncludeUbdEl.checked && normCat !== 'номер люкс';
+                    const totalPrice = Math.max(0, parseInt(adminTotalPriceInputEl.value || '0', 10));
+                    const prepayPrice = Math.max(0, parseInt(adminPrepayPriceInputEl.value || '0', 10));
+
+                    if (!startIso || !endIso || endIso <= startIso) {
+                        showCustomNotice({
+                            title: 'Проверьте даты',
+                            message: 'Дата выезда должна быть позже даты заезда.',
+                            type: 'warning'
+                        });
+                        return;
+                    }
+                    if (!gName) {
+                        showCustomNotice({
+                            title: 'Укажите имя гостя',
+                            message: 'Введите имя или пометку для бронирования.',
+                            type: 'warning'
+                        });
+                        return;
+                    }
+
+                    saveAdminBookingBtn.disabled = true;
+                    saveAdminBookingBtn.textContent = 'Сохранение...';
+
+                    try {
+                        if (!supabaseClient) throw new Error('Supabase client not initialized');
+
+                        const { data: existingBookings, error: fetchError } = await supabaseClient
+                            .from('bookings')
+                            .select('room_number, start_date, end_date, status, room_type');
+
+                        if (fetchError) throw fetchError;
+                        const activeBookings = (existingBookings || []).filter(b => b.status !== 'cancelled');
+
+                        const maxRooms = ADMIN_ROOM_COUNTS[normCat] || 2;
+                        let assignedRoom = null;
+
+                        if (chosenRoom === 'auto') {
+                            for (let r = 1; r <= maxRooms; r++) {
+                                if (isSpecificRoomFree(roomName, r, startIso, endIso, activeBookings)) {
+                                    assignedRoom = r;
+                                    break;
+                                }
+                            }
+                            if (!assignedRoom) {
+                                showCustomNotice({
+                                    title: 'Нет свободных номеров',
+                                    message: `Все номера категории «${roomName}» заняты на выбранные даты.`,
+                                    type: 'error'
+                                });
+                                return;
+                            }
+                        } else {
+                            const rNum = parseInt(chosenRoom, 10);
+                            if (!isSpecificRoomFree(roomName, rNum, startIso, endIso, activeBookings)) {
+                                showCustomNotice({
+                                    title: `Номер №${rNum} занят`,
+                                    message: `В категории «${roomName}» номер №${rNum} уже занят на эти даты. Выберите другой номер или «Авто».`,
+                                    type: 'error'
+                                });
+                                return;
+                            }
+                            assignedRoom = rNum;
+                        }
+
+                        const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
+                        const baseRate = parseInt(selectedOpt.getAttribute('data-price') || '800', 10);
+                        const pricing = calculateStayPricing(new Date(startIso + 'T00:00:00'), new Date(endIso + 'T00:00:00'), baseRate, roomName, guestCount);
+
+                        const tags = [];
+                        if (pricing.isShortStay && pricing.shortStaySurchargeTotal > 0) tags.push('короткий заїзд');
+                        if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
+                        if (hasUbd) tags.push('+ УБД');
+                        const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')})` : roomName;
+
+                        const payload = {
+                            room_type: roomTypeWithTags,
+                            room_number: assignedRoom,
+                            start_date: startIso,
+                            end_date: endIso,
+                            guest_name: gName,
+                            guest_phone: gPhone,
+                            guest_count: guestCount,
+                            total_price: totalPrice,
+                            prepay_price: prepayPrice,
+                            status: 'new'
+                        };
+
+                        let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
+                        if (insertError && (insertError.message && insertError.message.includes('guest_count') || insertError.code === '42703' || insertError.code === 'PGRST204')) {
+                            const { guest_count, ...fallbackPayload } = payload;
+                            const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
+                            insertError = retry.error;
+                        }
+
+                        if (insertError) throw insertError;
+
+                        closeAdminCreateModal();
+                        loadMatrixData();
+                        showCustomNotice({
+                            title: 'Бронь добавлена',
+                            message: `Гость ${gName} записан в ${roomName} (№${assignedRoom}). Предоплата: ${prepayPrice.toLocaleString()} ₴.`,
+                            type: 'success'
+                        });
+                    } catch (err) {
+                        console.error('Admin booking save error:', err);
+                        showCustomNotice({
+                            title: 'Ошибка сохранения',
+                            message: 'Не удалось добавить бронь в базу данных.',
+                            type: 'error'
+                        });
+                    } finally {
+                        saveAdminBookingBtn.disabled = false;
+                        saveAdminBookingBtn.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i>Сохранить бронь';
+                    }
+                });
+            }
 
             prevBtn.addEventListener('click', () => {
                 currentViewDate.setMonth(currentViewDate.getMonth() - 1);
