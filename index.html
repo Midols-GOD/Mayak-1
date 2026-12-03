@@ -572,7 +572,7 @@
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
             </div>
 
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-4xl mx-auto space-y-6">
                 <div id="calculator" class="bg-cardBg rounded-3xl p-6 sm:p-10 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Бронювання
@@ -749,6 +749,27 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- ПЕРЕВІРКА СВОГО БРОНЮВАННЯ КЛІЄНТОМ -->
+                <div id="guestLookupBox" class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">
+                                <i class="fa-solid fa-magnifying-glass text-accentCyan mr-2"></i>Перевірити своє бронювання
+                            </h3>
+                            <p class="text-xs sm:text-sm text-gray-300 mt-0.5">Введіть номер телефону, який вказували при бронюванні, щоб побачити деталі поїздки.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="tel" id="lookupPhoneInput" placeholder="Введіть номер телефону (+380...)" class="flex-1 bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-4 py-3 text-sm text-white outline-none transition-all">
+                        <button type="button" id="lookupBookingBtn" class="px-6 py-3 rounded-xl bg-darkBg hover:bg-cyan-950/60 text-accentCyan border border-cyan-500/50 font-bold text-sm transition-all cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-ticket mr-1.5"></i>Знайти бронювання
+                        </button>
+                    </div>
+
+                    <div id="guestLookupResults" class="mt-4 space-y-3"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -776,6 +797,9 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Сводка источников бронирования за месяц (для статистики) -->
+            <div id="adminSourceStatsBar" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-xs"></div>
 
             <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 text-xs text-white bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
                 <div class="flex items-center space-x-1.5">
@@ -1215,7 +1239,10 @@
                     </div>
                     <div>
                         <h3 class="text-xl font-bold text-white leading-tight">Детали бронирования</h3>
-                        <span id="bookingModalStatusPill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1">Статус</span>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span id="bookingModalStatusPill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded">Статус</span>
+                            <span id="bookingModalSourcePill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded bg-cyan-950/70 text-cyan-300 border border-cyan-800/60">Источник</span>
+                        </div>
                     </div>
                 </div>
                 <button type="button" id="closeBookingTopX" class="text-white/75 hover:text-white text-xl p-1 cursor-pointer">
@@ -1262,8 +1289,8 @@
                         <i class="fa-solid fa-calendar-plus"></i>
                     </div>
                     <div>
-                        <h3 class="text-xl font-bold text-white leading-tight">Новая бронь (админ)</h3>
-                        <p class="text-xs text-gray-400">Добавление по звонку или на месте (можно без предоплаты)</p>
+                        <h3 class="text-xl font-bold text-white leading-tight">Админское бронирование</h3>
+                        <p class="text-xs text-gray-400">Ручной ввод по звонку или на месте (отмечается как «Админское бронирование»)</p>
                     </div>
                 </div>
                 <button type="button" id="closeAdminCreateTopX" class="text-white/75 hover:text-white text-xl p-1 cursor-pointer">
@@ -1389,6 +1416,22 @@
                 .toLowerCase();
             if (cleaned === 'люкс' || cleaned === 'номер люкс') return 'номер люкс';
             return cleaned;
+        }
+
+        function isAdminSourceBooking(b) {
+            if (!b) return false;
+            if (b.booking_source === 'admin') return true;
+            if (b.booking_source === 'website') return false;
+            return Boolean(b.room_type && b.room_type.includes('[Админское бронирование]'));
+        }
+
+        function getBookingSourceLabel(b) {
+            return isAdminSourceBooking(b) ? 'Админское бронирование' : 'Клиент (сайт)';
+        }
+
+        function stripSourceMarkerFromRoomType(rawType) {
+            if (!rawType) return '';
+            return rawType.replace(/\s*\[Админское бронирование\]/g, '').trim();
         }
 
         function openCallAdminModal() {
@@ -1581,36 +1624,6 @@
             });
         });
 
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        let isMenuOpen = false;
-
-        if (menuBtn) {
-            menuBtn.addEventListener('click', () => {
-                isMenuOpen = !isMenuOpen;
-                if (isMenuOpen) {
-                    mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
-                    menuIcon.classList.remove('fa-bars');
-                    menuIcon.classList.add('fa-xmark');
-                } else {
-                    mobileMenu.style.maxHeight = "0px";
-                    menuIcon.classList.remove('fa-xmark');
-                    menuIcon.classList.add('fa-bars');
-                }
-            });
-        }
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                isMenuOpen = false;
-                mobileMenu.style.maxHeight = "0px";
-                menuIcon.classList.remove('fa-xmark');
-                menuIcon.classList.add('fa-bars');
-            });
-        });
-
         const aboutImages = ['Улица 2.jpg', 'Улица снизу.jpg', 'Улица.jpg'];
         const improvedImages = ['1 номер Н.jpg', '2номер Н.jpg', '3 номер Н.jpg', '3номер Н.jpg'];
         const standardImages = ['3 номер.jpg', '8 номер.jpg', '12 номер.jpg'];
@@ -1693,6 +1706,89 @@
 
         function nextModalSlide(event) { changeModalSlide(1, event); }
         function prevModalSlide(event) { changeModalSlide(-1, event); }
+
+        // === ПОИСК БРОНИРОВАНИЯ КЛИЕНТОМ НА САЙТЕ ===
+        (function initGuestBookingLookup() {
+            const lookupInput = document.getElementById('lookupPhoneInput');
+            const lookupBtn = document.getElementById('lookupBookingBtn');
+            const resultsBox = document.getElementById('guestLookupResults');
+            if (!lookupInput || !lookupBtn || !resultsBox) return;
+
+            function normalizePhoneDigits(val) {
+                const digits = (val || '').replace(/\D/g, '');
+                if (digits.startsWith('380') && digits.length === 12) return digits.slice(2);
+                if (digits.startsWith('80') && digits.length === 11) return digits.slice(1);
+                if (digits.startsWith('0') && digits.length === 10) return digits;
+                return digits;
+            }
+
+            function formatDateUk(isoStr) {
+                if (!isoStr) return '';
+                const p = isoStr.split('-');
+                return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : isoStr;
+            }
+
+            lookupBtn.addEventListener('click', async () => {
+                const queryNorm = normalizePhoneDigits(lookupInput.value);
+                if (queryNorm.length < 7) {
+                    resultsBox.innerHTML = `<div class="p-3.5 rounded-xl bg-amber-950/50 border border-amber-700/50 text-amber-200 text-xs sm:text-sm">Введіть коректний номер телефону (наприклад, 0935754668).</div>`;
+                    return;
+                }
+
+                lookupBtn.disabled = true;
+                lookupBtn.textContent = 'Пошук...';
+                resultsBox.innerHTML = '';
+
+                try {
+                    if (!supabaseClient) throw new Error('Supabase client not initialized');
+                    const { data, error } = await supabaseClient
+                        .from('bookings')
+                        .select('*')
+                        .neq('status', 'cancelled')
+                        .order('start_date', { ascending: true });
+
+                    if (error) throw error;
+
+                    const matches = (data || []).filter(b => {
+                        const bNorm = normalizePhoneDigits(b.guest_phone || '');
+                        return bNorm && (bNorm.includes(queryNorm) || queryNorm.includes(bNorm));
+                    });
+
+                    if (matches.length === 0) {
+                        resultsBox.innerHTML = `<div class="p-4 rounded-2xl bg-darkBg/80 border border-gray-800 text-gray-300 text-sm">За номером <strong class="text-white">${lookupInput.value.trim()}</strong> активних бронювань не знайдено. Якщо бронювали телефоном — зателефонуйте адміністратору: <strong class="text-accentCyan">+38 (093) 575-46-68</strong>.</div>`;
+                        return;
+                    }
+
+                    resultsBox.innerHTML = matches.map(b => {
+                        const cleanRoom = stripSourceMarkerFromRoomType(b.room_type);
+                        const total = Number(b.total_price || 0);
+                        const prepay = Number(b.prepay_price || 0);
+                        const due = Math.max(0, total - prepay);
+                        return `
+                            <div class="p-4 rounded-2xl bg-darkBg/90 border border-cyan-500/35 space-y-2 text-xs sm:text-sm">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-bold text-white text-sm sm:text-base"><i class="fa-solid fa-user-check text-accentCyan mr-1.5"></i>${b.guest_name}</span>
+                                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 font-bold text-xs">Підтверджено • Номер №${b.room_number}</span>
+                                </div>
+                                <div class="text-gray-200 font-semibold">${cleanRoom}</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-gray-300 pt-1 border-t border-gray-800">
+                                    <div><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>Заїзд: <strong class="text-white">${formatDateUk(b.start_date)}</strong> (з 12:00)</div>
+                                    <div><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>Виїзд: <strong class="text-white">${formatDateUk(b.end_date)}</strong> (до 10:00)</div>
+                                    <div>Разом: <strong class="text-priceYellow">${total.toLocaleString()} ₴</strong></div>
+                                    <div>Передоплата: <strong class="text-white">${prepay.toLocaleString()} ₴</strong> • При заїзді: <strong class="text-amber-300">${due.toLocaleString()} ₴</strong></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } catch (err) {
+                    console.error('Lookup error:', err);
+                    resultsBox.innerHTML = `<div class="p-3.5 rounded-xl bg-rose-950/50 border border-rose-700/50 text-rose-200 text-xs sm:text-sm">Не вдалося виконати пошук. Спробуйте ще раз або зателефонуйте +38 (093) 575-46-68.</div>`;
+                } finally {
+                    lookupBtn.disabled = false;
+                    lookupBtn.innerHTML = '<i class="fa-solid fa-ticket mr-1.5"></i>Знайти бронювання';
+                }
+            });
+        })();
 
         (function initBookingCalendar() {
             const roomBtn = document.getElementById('roomDropdownBtn');
@@ -2236,6 +2332,7 @@
                         meals_price: mealsSum,
                         has_meals: hasMeals,
                         has_ubd: hasUbd,
+                        booking_source: 'website',
                         total_price: totalSum,
                         prepay_price: prepaySum,
                         status: 'new'
@@ -2245,7 +2342,7 @@
                     let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
 
                     if (insertError && (insertError.code === '42703' || insertError.code === 'PGRST204')) {
-                        const { guest_count, room_price, meals_price, has_meals, has_ubd, ...fallbackPayload } = payload;
+                        const { guest_count, room_price, meals_price, has_meals, has_ubd, booking_source, ...fallbackPayload } = payload;
                         const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
                         insertError = retry.error;
                     }
@@ -2290,6 +2387,7 @@
             const desktopContainer = document.getElementById('desktopMatrixTableContainer');
             const mobileContainer = document.getElementById('mobileMatrixTableContainer');
             const mobileListContainer = document.getElementById('adminMobileBookingsList');
+            const sourceStatsBar = document.getElementById('adminSourceStatsBar');
             if (!desktopContainer && !mobileContainer) return;
 
             const titleEl = document.getElementById('matrixMonthTitle');
@@ -2300,6 +2398,7 @@
             const bookingModalBox = document.getElementById('adminBookingModalBox');
             const bookingModalIconWrap = document.getElementById('bookingModalIconWrap');
             const bookingModalStatusPill = document.getElementById('bookingModalStatusPill');
+            const bookingModalSourcePill = document.getElementById('bookingModalSourcePill');
             const detailsContent = document.getElementById('bookingDetailsContent');
             const closeBookingModalBtn = document.getElementById('closeBookingModalBtn');
             const closeBookingTopX = document.getElementById('closeBookingTopX');
@@ -2517,6 +2616,44 @@
 
             let globalBookingsCache = [];
 
+            function renderSourceStats(bookings, monthStrPrefix) {
+                if (!sourceStatsBar) return;
+                const monthBookings = bookings.filter(b =>
+                    (b.start_date && b.start_date.startsWith(monthStrPrefix)) ||
+                    (b.end_date && b.end_date.startsWith(monthStrPrefix))
+                );
+                const webList = monthBookings.filter(b => !isAdminSourceBooking(b));
+                const adminList = monthBookings.filter(b => isAdminSourceBooking(b));
+
+                const webSum = webList.reduce((acc, b) => acc + Number(b.total_price || 0), 0);
+                const adminSum = adminList.reduce((acc, b) => acc + Number(b.total_price || 0), 0);
+                const allSum = webSum + adminSum;
+
+                sourceStatsBar.innerHTML = `
+                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-gray-400">Клиент (сайт)</div>
+                            <div class="text-white font-bold text-sm">${webList.length} броней • ${webSum.toLocaleString()} ₴</div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-cyan-950/80 text-accentCyan font-bold">Сайт</span>
+                    </div>
+                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-gray-400">Админское бронирование</div>
+                            <div class="text-white font-bold text-sm">${adminList.length} броней • ${adminSum.toLocaleString()} ₴</div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-amber-950/80 text-amber-300 font-bold">Админ</span>
+                    </div>
+                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-gray-400">Всего за месяц</div>
+                            <div class="text-priceYellow font-extrabold text-sm">${monthBookings.length} броней • ${allSum.toLocaleString()} ₴</div>
+                        </div>
+                        <span class="px-2 py-1 rounded bg-emerald-950/80 text-emerald-300 font-bold">Итого</span>
+                    </div>
+                `;
+            }
+
             function getCellState(bookings, groupCategory, rNum, cellDateIso, todayIso) {
                 const isTodayCell = (cellDateIso === todayIso);
                 const isPastCell = (cellDateIso < todayIso);
@@ -2547,7 +2684,7 @@
                 let cellInner = "";
 
                 const formatOptSummary = (b) => {
-                    const parts = [];
+                    const parts = [getBookingSourceLabel(b)];
                     parts.push(isBookingMeals(b) ? 'Еда: ДА' : 'Еда: нет');
                     parts.push(isBookingUbd(b) ? 'УБД: ДА' : 'УБД: нет');
                     return parts.join(', ');
@@ -2612,6 +2749,7 @@
 
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
                 const todayIso = getTodayIsoString();
+                const monthStrPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
 
                 let bookings = [];
                 try {
@@ -2629,6 +2767,7 @@
                     console.warn('Ошибка загрузки шахматки:', e);
                 }
                 globalBookingsCache = bookings;
+                renderSourceStats(bookings, monthStrPrefix);
 
                 if (desktopContainer) {
                     let dHtml = `<table class="w-full border-collapse text-[11px]"><thead><tr class="border-b border-gray-800">`;
@@ -2710,7 +2849,6 @@
                 }
 
                 if (mobileListContainer) {
-                    const monthStrPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
                     const currentMonthBookings = bookings.filter(b => {
                         return (b.start_date && b.start_date.startsWith(monthStrPrefix)) || 
                                (b.end_date && b.end_date.startsWith(monthStrPrefix));
@@ -2726,6 +2864,8 @@
                             const statusInfo = getBookingStatusInfo(b, todayIso);
                             const guestsCountText = b.guest_count ? `👥 ${b.guest_count} гостей` : '';
                             const optionBadgesHtml = getBookingOptionBadgesHtml(b);
+                            const sourceBadgeText = getBookingSourceLabel(b);
+                            const cleanRoomTitle = stripSourceMarkerFromRoomType(b.room_type);
                             
                             const nextBooking = bookings.find(other => 
                                 other.id !== b.id &&
@@ -2762,7 +2902,10 @@
                                 <div class="p-5 rounded-2xl ${statusInfo.cardClass} shadow-xl relative">
                                     <div class="flex justify-between items-start gap-2 mb-2">
                                         <div>
-                                            <span class="text-xs font-bold ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block mb-1.5">${statusInfo.label}</span>
+                                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                                <span class="text-xs font-bold ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block">${statusInfo.label}</span>
+                                                <span class="text-xs font-bold bg-darkBg text-cyan-300 border border-cyan-800/60 px-2.5 py-1 rounded-lg inline-block">${sourceBadgeText}</span>
+                                            </div>
                                             <h4 class="text-2xl font-extrabold text-white leading-snug">${b.guest_name}</h4>
                                         </div>
                                         <div class="text-right flex-shrink-0">
@@ -2773,7 +2916,7 @@
                                     ${optionBadgesHtml}
 
                                     <div class="text-base text-gray-200 font-bold mb-2">
-                                        🏨 ${b.room_type} • Номер №${b.room_number} ${guestsCountText ? '• ' + guestsCountText : ''}
+                                        🏨 ${cleanRoomTitle} • Номер №${b.room_number} ${guestsCountText ? '• ' + guestsCountText : ''}
                                     </div>
 
                                     <div class="bg-darkBg/80 p-4 rounded-xl border border-gray-800 space-y-2 mb-3 text-base">
@@ -2820,6 +2963,8 @@
                 const statusInfo = getBookingStatusInfo(bookingObj, todayIso);
                 const hasUbd = isBookingUbd(bookingObj);
                 const hasMeals = isBookingMeals(bookingObj);
+                const isAdminBooking = isAdminSourceBooking(bookingObj);
+                const cleanRoomTitle = stripSourceMarkerFromRoomType(bookingObj.room_type);
 
                 let matchedNext = null;
                 if (globalBookingsCache && globalBookingsCache.length > 0) {
@@ -2861,14 +3006,25 @@
                 bookingModalStatusPill.className = `inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 ${softStyle.pill}`;
                 bookingModalStatusPill.textContent = statusInfo.label;
 
+                if (bookingModalSourcePill) {
+                    bookingModalSourcePill.className = isAdminBooking
+                        ? 'inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 bg-amber-950/70 text-amber-300 border border-amber-800/60'
+                        : 'inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 bg-cyan-950/70 text-cyan-300 border border-cyan-800/60';
+                    bookingModalSourcePill.textContent = isAdminBooking ? 'Админское бронирование' : 'Клиент (сайт)';
+                }
+
                 const total = Number(bookingObj.total_price || 0);
                 const prepay = Number(bookingObj.prepay_price || 0);
                 const dueOnArrival = Math.max(0, total - prepay);
                 const totalNights = getDaysDiff(bookingObj.start_date, bookingObj.end_date);
 
-                const parsedGuestsFromTag = bookingObj.room_type && bookingObj.room_type.match(/\((\d+)\s*ос\./);
+                const parsedGuestsFromTag = cleanRoomTitle && cleanRoomTitle.match(/\((\d+)\s*ос\./);
                 const guestCount = Number(bookingObj.guest_count) || (parsedGuestsFromTag ? Number(parsedGuestsFromTag[1]) : 2);
                 const guestsText = bookingObj.guest_count || parsedGuestsFromTag ? `${guestCount} гостей` : 'Не указано';
+
+                const isShortStay = totalNights > 0 && totalNights < LONG_STAY_NIGHTS_THRESHOLD;
+                const shortStayPerNight = isShortStay ? getShortStayNightSurcharge(cleanRoomTitle) : 0;
+                const shortStayTotal = shortStayPerNight * totalNights;
 
                 const hasStoredMealsPrice = bookingObj.meals_price !== undefined && bookingObj.meals_price !== null && Number(bookingObj.meals_price) > 0;
                 const hasStoredRoomPrice = bookingObj.room_price !== undefined && bookingObj.room_price !== null && Number(bookingObj.room_price) > 0;
@@ -2880,6 +3036,9 @@
                 const roomSum = hasStoredRoomPrice
                     ? Number(bookingObj.room_price)
                     : Math.max(0, total - mealsSum);
+
+                const baseStayWithoutShortStay = Math.max(0, roomSum - shortStayTotal);
+                const ubdDiscountShown = hasUbd ? Math.round(baseStayWithoutShortStay * 0.10) : 0;
 
                 const optionBanners = [];
                 optionBanners.push(`
@@ -2932,9 +3091,10 @@
                     ${optionsModalHtml}
 
                     <div class="space-y-2.5 pt-1 text-sm sm:text-base">
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Тип записи:</span> <span class="text-white font-semibold text-right">${isAdminBooking ? 'Админское бронирование' : 'Клиент (сайт)'}</span></div>
                         <div class="flex justify-between gap-4"><span class="text-gray-400">Гость:</span> <span class="text-white font-semibold text-right">${bookingObj.guest_name}</span></div>
                         <div class="flex justify-between gap-4"><span class="text-gray-400">Телефон:</span> <a href="tel:${bookingObj.guest_phone}" class="text-gray-200 hover:text-white font-semibold underline">${bookingObj.guest_phone}</a></div>
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold text-right">${bookingObj.room_type} (№${bookingObj.room_number})</span></div>
+                        <div class="flex justify-between gap-4"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold text-right">${cleanRoomTitle} (№${bookingObj.room_number})</span></div>
                         <div class="flex justify-between gap-4"><span class="text-gray-400">Количество гостей:</span> <span class="text-white font-semibold">${guestsText}</span></div>
                     </div>
 
@@ -2948,20 +3108,28 @@
 
                     <div class="border-t border-gray-800 pt-3.5 space-y-2.5 bg-darkBg/90 p-4 rounded-xl border border-gray-800 text-sm sm:text-base">
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Проживание (${totalNights} ночей${hasUbd ? ', с УБД -10%' : ''}):</span>
+                            <span class="text-gray-300">Проживание (${totalNights} ночей):</span>
                             <span class="text-white font-semibold">${roomSum.toLocaleString()} ₴</span>
                         </div>
-                        ${hasMeals ? `
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Питание:</span>
-                            <span class="text-white font-semibold">${mealsSum.toLocaleString()} ₴</span>
+                            <span class="text-gray-300">Короткий заїзд (${isShortStay ? `+${shortStayPerNight} ₴ × ${totalNights} н.` : 'от 4 ночей без доплаты'}):</span>
+                            <span class="${shortStayTotal > 0 ? 'text-priceYellow font-bold' : 'text-gray-400 font-semibold'}">${shortStayTotal > 0 ? '+' : ''}${shortStayTotal.toLocaleString()} ₴</span>
+                        </div>
+                        ${hasUbd ? `
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Скидка УБД (-10%):</span>
+                            <span class="text-amber-300 font-semibold">-${ubdDiscountShown.toLocaleString()} ₴</span>
                         </div>` : ''}
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Харчування (еда):</span>
+                            <span class="${hasMeals ? 'text-emerald-300 font-semibold' : 'text-gray-400 font-semibold'}">${mealsSum.toLocaleString()} ₴</span>
+                        </div>
                         <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
                             <span class="text-white font-bold">Общая сумма:</span>
                             <span class="text-white font-bold text-lg">${total.toLocaleString()} ₴</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Предоплата (бронь):</span>
+                            <span class="text-gray-300">Предоплата:</span>
                             <span class="text-white font-semibold text-base">${prepay.toLocaleString()} ₴</span>
                         </div>
                         <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
@@ -3215,7 +3383,7 @@
                         if (pricing.isShortStay && pricing.shortStaySurchargeTotal > 0) tags.push('короткий заїзд');
                         if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
                         if (hasUbd) tags.push('+ УБД');
-                        const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')})` : roomName;
+                        const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')}) [Админское бронирование]` : `${roomName} [Админское бронирование]`;
 
                         const savedMealsPrice = hasMeals ? adminCalculatedBreakdown.mealsSum : 0;
                         const savedRoomPrice = hasMeals
@@ -3234,6 +3402,7 @@
                             meals_price: savedMealsPrice,
                             has_meals: hasMeals,
                             has_ubd: hasUbd,
+                            booking_source: 'admin',
                             total_price: totalPrice,
                             prepay_price: prepayPrice,
                             status: 'new'
@@ -3241,7 +3410,7 @@
 
                         let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
                         if (insertError && (insertError.code === '42703' || insertError.code === 'PGRST204')) {
-                            const { guest_count, room_price, meals_price, has_meals, has_ubd, ...fallbackPayload } = payload;
+                            const { guest_count, room_price, meals_price, has_meals, has_ubd, booking_source, ...fallbackPayload } = payload;
                             const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
                             insertError = retry.error;
                         }
@@ -3252,7 +3421,7 @@
                         loadMatrixData();
                         showCustomNotice({
                             title: 'Бронь добавлена',
-                            message: `Гость ${gName} записан в ${roomName} (№${assignedRoom}). Предоплата: ${prepayPrice.toLocaleString()} ₴.`,
+                            message: `Гость ${gName} записан в ${roomName} (№${assignedRoom}) как «Админское бронирование». Предоплата: ${prepayPrice.toLocaleString()} ₴.`,
                             type: 'success'
                         });
                     } catch (err) {
