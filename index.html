@@ -243,7 +243,7 @@
                     </button>
 
                     <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-1 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
-                        <span id="about-current">1</span> / <span id="about-total">3</span>
+                        <span id="about-current">1</span> / <span id="about-total">5</span>
                     </div>
                 </div>
             </div>
@@ -1624,7 +1624,13 @@
             });
         });
 
-        const aboutImages = ['Улица 2.jpg', 'Улица снизу.jpg', 'Улица.jpg'];
+        const aboutImages = [
+            'Улица 2.jpg',
+            'Улица снизу.jpg',
+            'Улица.jpg',
+            'IMG_20261126_162917.jpg',
+            'file_00000000e7f4621f9b41fd51ff98dfd3.png'
+        ];
         const improvedImages = ['1 номер Н.jpg', '2номер Н.jpg', '3 номер Н.jpg', '3номер Н.jpg'];
         const standardImages = ['3 номер.jpg', '8 номер.jpg', '12 номер.jpg'];
         const doubleImages = ['2 (1).png', '2 (1).jpg'];
@@ -3272,7 +3278,7 @@
 
             if (adminRoomTypeEl) adminRoomTypeEl.addEventListener('change', syncAdminRoomOptions);
             if (adminStartDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
-            if (adminEndDateEl) adminEndDateEl.addEventListener('change', recalcAdminCreatePrice);
+            if (adminEndDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
             if (adminGuestCountEl) adminGuestCountEl.addEventListener('input', recalcAdminCreatePrice);
             if (adminIncludeMealsEl) adminIncludeMealsEl.addEventListener('change', recalcAdminCreatePrice);
             if (adminIncludeUbdEl) adminIncludeUbdEl.addEventListener('change', recalcAdminCreatePrice);
