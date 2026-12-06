@@ -140,7 +140,7 @@
             <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
                 <a href="#about" class="nav-link text-white hover:text-accentCyan transition-colors" data-target="about">Про нас</a>
                 <a href="#rooms" class="nav-link text-white hover:text-accentCyan transition-colors" data-target="rooms">Номери</a>
-                <a href="#promotions" class="text-priceYellow font-semibold hover:opacity-80 transition-opacity" data-target="promotions"><i class="fa-solid fa-tag mr-1"></i>Пропозиції</a>
+                <a href="#promotions" class="text-priceYellow font-semibold hover:opacity-80 transition-opacity" data-target="promotions"><i class="fa-solid fa-tag mr-1"></i>Харчування та УБД</a>
                 <a href="#booking-section" class="nav-link text-white hover:text-accentCyan transition-colors" data-target="booking-section">Бронювання</a>
                 <a href="#services" class="nav-link text-white hover:text-accentCyan transition-colors" data-target="services">Послуги</a>
                 <a href="#advantages" class="nav-link text-white hover:text-accentCyan transition-colors" data-target="advantages">Переваги</a>
@@ -448,11 +448,11 @@
         </div>
     </section>
 
-    <!-- 2. ПРОПОЗИЦІЇ -->
+    <!-- 2. ХАРЧУВАННЯ ТА УМОВИ ДЛЯ УБД -->
     <section id="promotions" class="py-20 px-4 bg-[#0d1322] border-t border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Пропозиції від нас</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Харчування та умови для УБД</h2>
             </div>
 
             <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
@@ -479,7 +479,7 @@
                         </div>
 
                         <div class="bg-darkBg/50 rounded-xl p-3 mb-4 border border-gray-800/80 text-xs text-white space-y-1">
-                            <div class="font-bold text-accentCyan uppercase tracking-wider mb-1">Графік та звичайна вартість:</div>
+                            <div class="font-bold text-accentCyan uppercase tracking-wider mb-1">Графік та вартість:</div>
                             <div class="flex justify-between"><span>• Сніданок (з 9:00 до 13:00)</span><span class="font-semibold text-white">150 ₴</span></div>
                             <div class="flex justify-between"><span>• Обід (з 13:00 до 16:00)</span><span class="font-semibold text-white">250 ₴</span></div>
                             <div class="flex justify-between"><span>• Вечеря (з 16:00 до 20:00)</span><span class="font-semibold text-white">200 ₴</span></div>
@@ -503,16 +503,12 @@
                         </div>
                         
                         <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
-                            <div class="flex justify-between items-center text-sm text-white">
-                                <span>Звичайна ціна (150 + 250 + 200):</span>
-                                <span class="line-through text-gray-400">600 ₴ / ніч</span>
-                            </div>
-                            <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
-                                <span class="text-white">Спеціальна пропозиція:</span>
-                                <span class="text-priceYellow text-lg font-black">350 ₴ <span class="text-xs text-white font-normal">/ ніч за особу</span></span>
+                            <div class="flex justify-between items-center text-sm font-bold">
+                                <span class="text-white">Комплексне харчування (150 + 250 + 200):</span>
+                                <span class="text-priceYellow text-lg font-black">600 ₴ <span class="text-xs text-white font-normal">/ ніч за особу</span></span>
                             </div>
                             <div class="text-xs text-white pt-1.5 border-t border-gray-800/40">
-                                У день виїзду (до 10:00) сніданок - 100 ₴ за особу.
+                                У день виїзду (до 10:00) сніданок - 150 ₴ за особу.
                             </div>
                         </div>
                     </div>
@@ -707,7 +703,7 @@
                             <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
                                 <span class="text-white font-bold block">Харчування</span>
-                                <span class="text-priceYellow font-bold whitespace-nowrap">350 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 100 ₴</span>
+                                <span class="text-priceYellow font-bold whitespace-nowrap">600 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 150 ₴</span>
                             </span>
                         </label>
 
@@ -979,7 +975,7 @@
                         Який час заїзду та виїзду?
                     </h3>
                     <p class="text-white text-sm pl-7 leading-relaxed">
-                        Заїзд гостей здійснюється з 12:00 (сніданок з 9:00 до 13:00), а виїзд - до 10:00 годин ранку.
+                        Заїзд гостей здійснюється з 10:20 (сніданок з 9:00 до 13:00), а виїзд - до 10:00 годин ранку.
                     </p>
                 </div>
 
@@ -1349,7 +1345,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <label class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
                         <input type="checkbox" id="adminIncludeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
-                        <span class="text-xs text-white font-semibold">🍽️ Комплексная еда</span>
+                        <span class="text-xs text-white font-semibold">🍽️ Комплексная еда (600 ₴/ніч)</span>
                     </label>
                     <label id="adminUbdWrap" class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
                         <input type="checkbox" id="adminIncludeUbd" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
@@ -1482,9 +1478,8 @@
             });
         }
 
-        const FULL_MEAL_NIGHT_RATE = 350;
-        const FULL_MEAL_REGULAR_NIGHT_RATE = 600;
-        const EXIT_BREAKFAST_RATE = 100;
+        const FULL_MEAL_NIGHT_RATE = 600;
+        const EXIT_BREAKFAST_RATE = 150;
         const LONG_STAY_NIGHTS_THRESHOLD = 4;
         const LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE = 500;
 
@@ -1532,13 +1527,11 @@
 
         function calculateMealsTotal(nights, guestCount) {
             const guests = Math.max(1, parseInt(guestCount, 10) || 1);
-            if (nights <= 0) return { total: 0, regularTotal: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
+            if (nights <= 0) return { total: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
             const nightsSum = nights * guests * FULL_MEAL_NIGHT_RATE;
-            const regularNightsSum = nights * guests * FULL_MEAL_REGULAR_NIGHT_RATE;
             const exitBreakfastSum = guests * EXIT_BREAKFAST_RATE;
             return {
                 total: nightsSum + exitBreakfastSum,
-                regularTotal: regularNightsSum + exitBreakfastSum,
                 nights,
                 guests,
                 nightsSum,
@@ -1707,7 +1700,7 @@
         function nextModalSlide(event) { changeModalSlide(1, event); }
         function prevModalSlide(event) { changeModalSlide(-1, event); }
 
-        // === ПОИСК БРОНИРОВАНИЯ КЛИЕНТОМ НА САЙТЕ ===
+        // === ПОИСК БРОНИРОВАНИЯ КЛІЄНТОМ НА САЙТІ ===
         (function initGuestBookingLookup() {
             const lookupInput = document.getElementById('lookupPhoneInput');
             const lookupBtn = document.getElementById('lookupBookingBtn');
@@ -1772,7 +1765,7 @@
                                 </div>
                                 <div class="text-gray-200 font-semibold">${cleanRoom}</div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-gray-300 pt-1 border-t border-gray-800">
-                                    <div><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>Заїзд: <strong class="text-white">${formatDateUk(b.start_date)}</strong> (з 12:00)</div>
+                                    <div><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>Заїзд: <strong class="text-white">${formatDateUk(b.start_date)}</strong> (з 10:20)</div>
                                     <div><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>Виїзд: <strong class="text-white">${formatDateUk(b.end_date)}</strong> (до 10:00)</div>
                                     <div>Разом: <strong class="text-priceYellow">${total.toLocaleString()} ₴</strong></div>
                                     <div>Передоплата: <strong class="text-white">${prepay.toLocaleString()} ₴</strong> • При заїзді: <strong class="text-amber-300">${due.toLocaleString()} ₴</strong></div>
@@ -2074,7 +2067,7 @@
                 renderAll();
             }
 
-            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, mealsRegularSum = 0, roomSum = 0, shortStaySum = 0, hasMeals = false, hasUbd = false }) {
+            function renderSortedSummaryRows({ ubdDiscount = 0, prepaySum = 0, mealsSum = 0, roomSum = 0, shortStaySum = 0, hasMeals = false, hasUbd = false }) {
                 if (!sortedRowsContainer) return;
 
                 const items = [
@@ -2115,7 +2108,7 @@
                         key: 'meals',
                         label: 'Харчування:',
                         amount: mealsSum,
-                        valueHtml: `<span class="inline-flex items-center gap-2"><span class="line-through text-gray-400 font-normal">${mealsRegularSum.toLocaleString()} ₴</span><span class="text-priceYellow font-bold">${mealsSum.toLocaleString()} ₴</span></span>`
+                        valueHtml: `<span class="text-priceYellow font-bold">${mealsSum.toLocaleString()} ₴</span>`
                     });
                 }
 
@@ -2146,9 +2139,8 @@
 
                     const ubdDiscount = isUbd ? Math.round(roomSum * 0.10) : 0;
                     const prepaySum = pricing.prepayRate;
-                    const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0, regularTotal: 0 };
+                    const mealCalc = hasMeals ? calculateMealsTotal(nights, guestCount) : { total: 0 };
                     const mealsSum = mealCalc.total;
-                    const mealsRegularSum = mealCalc.regularTotal;
                     const totalSum = stayBeforeUbd - ubdDiscount + mealsSum;
 
                     btnLabel.textContent = `${checkIn.toLocaleDateString('uk-UA', opts)} - ${checkOut.toLocaleDateString('uk-UA', opts)}`;
@@ -2158,7 +2150,6 @@
                         ubdDiscount,
                         prepaySum,
                         mealsSum,
-                        mealsRegularSum,
                         roomSum,
                         shortStaySum,
                         hasMeals,
@@ -2170,14 +2161,14 @@
                     btnLabel.textContent = `Заїзд: ${checkIn.toLocaleDateString('uk-UA', opts)} (оберіть виїзд)`;
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, mealsRegularSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 } else {
                     btnLabel.textContent = 'Обрати дати заїзду та виїзду';
                     nightsDisplay.textContent = `0 ночей`;
                     renderSortedSummaryRows({
-                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, mealsRegularSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
+                        ubdDiscount: 0, prepaySum: 0, mealsSum: 0, roomSum: 0, shortStaySum: 0, hasMeals, hasUbd: isUbd
                     });
                     totalDisplay.textContent = '0 ₴';
                 }
@@ -2586,7 +2577,7 @@
                         : `Осталось жить: ${daysLeft} ${pluralDaysRu(daysLeft)}`;
                     return {
                         type: 'living',
-                        label: isCheckinToday ? 'ЗАЕЗД СЕГОДНЯ (с 12:00)' : 'ПРОЖИВАЮТ СЕЙЧАС',
+                        label: isCheckinToday ? 'ЗАЕЗД СЕГОДНЯ (с 10:20)' : 'ПРОЖИВАЮТ СЕЙЧАС',
                         timeHint: timeHint,
                         cardClass: 'bg-cardBg border border-emerald-800/50 border-l-4 border-l-emerald-500',
                         badgeClass: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'
@@ -2595,7 +2586,7 @@
                 if (isFuture) {
                     const daysUntil = getDaysDiff(todayIso, b.start_date);
                     const timeHint = daysUntil === 1 
-                        ? 'Заезд уже завтра с 12:00' 
+                        ? 'Заезд уже завтра с 10:20' 
                         : `Заезд через ${daysUntil} ${pluralDaysRu(daysUntil)}`;
                     return {
                         type: 'booked',
@@ -3099,7 +3090,7 @@
                     </div>
 
                     <div class="border-t border-gray-800 pt-3 space-y-2 text-sm sm:text-base">
-                        <div class="flex justify-between"><span class="text-gray-400">Заезд (с 12:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.start_date)}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Заезд (с 10:20):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.start_date)}</span></div>
                         <div class="flex justify-between"><span class="text-gray-400">Выезд (до 10:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.end_date)}</span></div>
                         <div class="flex justify-between"><span class="text-gray-400">Всего ночей:</span> <span class="text-white font-semibold">${totalNights}</span></div>
                     </div>
