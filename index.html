@@ -1624,13 +1624,7 @@
             });
         });
 
-        const aboutImages = [
-            'Улица 2.jpg',
-            'Улица снизу.jpg',
-            'Улица.jpg',
-            'IMG_20261126_162917.jpg',
-            'file_00000000e7f4621f9b41fd51ff98dfd3.png'
-        ];
+        const aboutImages = ['Улица 2.jpg', 'Улица снизу.jpg', 'Улица.jpg', 'Улица 3.jpg', 'Улица 4.png'];
         const improvedImages = ['1 номер Н.jpg', '2номер Н.jpg', '3 номер Н.jpg', '3номер Н.jpg'];
         const standardImages = ['3 номер.jpg', '8 номер.jpg', '12 номер.jpg'];
         const doubleImages = ['2 (1).png', '2 (1).jpg'];
@@ -3278,7 +3272,7 @@
 
             if (adminRoomTypeEl) adminRoomTypeEl.addEventListener('change', syncAdminRoomOptions);
             if (adminStartDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
-            if (adminEndDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
+            if (adminEndDateEl) adminEndDateEl.addEventListener('change', recalcAdminCreatePrice);
             if (adminGuestCountEl) adminGuestCountEl.addEventListener('input', recalcAdminCreatePrice);
             if (adminIncludeMealsEl) adminIncludeMealsEl.addEventListener('change', recalcAdminCreatePrice);
             if (adminIncludeUbdEl) adminIncludeUbdEl.addEventListener('change', recalcAdminCreatePrice);
