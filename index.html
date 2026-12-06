@@ -172,7 +172,7 @@
             </h1>
             
             <p class="text-base sm:text-xl text-white mb-10 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-md">
-                Сімейний відпочинок на Чорному морі у Приморське Одеська область. Комфортні номери, зелена територія, власне кафе та 3 хвилини до пляжу. Працюємо щодня з 07:00 до 22:00.
+                Сімейний відпочинок на Чорному морі у Приморське Одеська область. Комфортні номери, зелена територія, власне кафе та 3 хвилини до пляжу. Приймаємо гостей з 07:00 до 22:00.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -191,7 +191,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
             <div>
                 <p class="text-white mb-4 leading-relaxed">
-                    <strong>Наша база відпочинку Маяк</strong> розташована у тихому курортному місці селі Приморське — ідеальному місці для спокійного сімейного відпочинку на узбережжі Чорного моря. Сезон роботи: <strong>травень — жовтень</strong>, щодня <strong>з 07:00 до 22:00</strong>.
+                    <strong>Наша база відпочинку Маяк</strong> розташована у тихому курортному місці селі Приморське — ідеальному місці для спокійного сімейного відпочинку на узбережжі Чорного моря. Сезон роботи: <strong>травень — жовтень</strong>, приймаємо гостей <strong>з 07:00 до 22:00</strong>.
                 </p>
                 <p class="text-white mb-4 leading-relaxed">
                     <strong>Усе для вашого комфорту на одній території:</strong>
@@ -215,18 +215,22 @@
                     </li>
                 </ul>
 
-                <div class="grid grid-cols-3 gap-4 pt-2">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
                     <div class="p-4 rounded-2xl bg-cardBg border border-gray-800 text-center">
-                        <div class="text-xl sm:text-2xl font-extrabold text-accentCyan mb-1">24 роки</div>
-                        <div class="text-xs sm:text-sm text-white">Приймаємо гостей • 07:00–22:00</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-accentCyan mb-1">24 роки</div>
+                        <div class="text-xs text-white">Приймаємо гостей</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-cardBg border border-gray-800 text-center">
-                        <div class="text-xl sm:text-2xl font-extrabold text-accentCyan mb-1">Травень — жовтень</div>
-                        <div class="text-xs sm:text-sm text-white">Сезон роботи</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-accentCyan mb-1">Травень — жовтень</div>
+                        <div class="text-xs text-white">Сезон роботи</div>
                     </div>
                     <div class="p-4 rounded-2xl bg-cardBg border border-gray-800 text-center">
-                        <div class="text-xl sm:text-2xl font-extrabold text-accentCyan mb-1">3 хвилини</div>
-                        <div class="text-xs sm:text-sm text-white">До пляжу</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-accentCyan mb-1">3 хвилини</div>
+                        <div class="text-xs text-white">До пляжу</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cardBg border border-gray-800 text-center">
+                        <div class="text-lg sm:text-xl font-extrabold text-accentCyan mb-1">07:00 – 22:00</div>
+                        <div class="text-xs text-white">Прийом гостей</div>
                     </div>
                 </div>
             </div>
@@ -566,7 +570,7 @@
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
-                <p class="text-sm text-gray-300">Сезон: <strong class="text-accentCyan">травень — жовтень</strong> • Години роботи: <strong class="text-white">07:00 – 22:00</strong>.</p>
+                <p class="text-sm text-gray-300">Сезон: <strong class="text-accentCyan">травень — жовтень</strong> • Прийом гостей: <strong class="text-white">07:00 – 22:00</strong>.</p>
             </div>
 
             <div class="max-w-4xl mx-auto space-y-6">
@@ -771,76 +775,6 @@
         </div>
     </section>
 
-    <div id="adminMatrixSection" class="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-12 hidden">
-        <div class="bg-cardBg rounded-3xl p-4 sm:p-8 border border-gray-800 shadow-2xl">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">
-                        <i class="fa-solid fa-table-cells text-accentCyan mr-2"></i>Шахматная доска занятости
-                    </h3>
-                    <p class="hidden md:block text-white text-sm">Визуальная матрица занятости номеров. Нажмите на цветную ячейку для просмотра или отмены брони.</p>
-                    <p class="block md:hidden text-white text-xs">Сверху - сетка занятости по дням, снизу - карточки всех броней.</p>
-                </div>
-                
-                <div class="flex flex-wrap items-center gap-3">
-                    <button type="button" id="openAdminCreateModalBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer flex items-center gap-2">
-                        <i class="fa-solid fa-plus"></i> Добавить бронь
-                    </button>
-
-                    <div class="flex items-center space-x-3 bg-darkBg px-4 py-2 rounded-xl border border-gray-800">
-                        <button type="button" id="matrixPrevMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
-                        <span id="matrixMonthTitle" class="text-white font-bold text-sm uppercase tracking-wider">Июль 2026</span>
-                        <button type="button" id="matrixNextMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Сводка источников бронирования за месяц (для статистики) -->
-            <div id="adminSourceStatsBar" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-xs"></div>
-
-            <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 text-xs text-white bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
-                <div class="flex items-center space-x-1.5">
-                    <div class="w-4 h-4 rounded bg-emerald-950/50 border border-emerald-700/50"></div>
-                    <span>Свободно</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <div class="w-4 h-4 rounded bg-amber-600/85 border border-amber-500/70"></div>
-                    <span>Бронь</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <div class="w-4 h-4 rounded bg-emerald-600/90 border border-emerald-400"></div>
-                    <span>Проживает сегодня</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <div class="w-4 h-4 rounded bg-sky-600/85 border border-sky-400"></div>
-                    <span>Выезд (до 10:00)</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-white text-darkBg font-black text-[10px] leading-none border border-gray-300">↑/↓</span>
-                    <span>Выезд + заезд в 1 день</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <span>🍽️</span>
-                    <span>Еда (1 день)</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <span>🛡️</span>
-                    <span>УБД (-10%)</span>
-                </div>
-                <div class="flex items-center space-x-1.5">
-                    <span class="text-white/75 font-bold">-</span>
-                    <span>Без доп. опций</span>
-                </div>
-            </div>
-
-            <div id="desktopMatrixTableContainer" class="hidden md:block overflow-x-auto pb-2"></div>
-            <div id="mobileMatrixWrapper" class="block md:hidden overflow-x-auto pb-2 mb-6 border border-gray-800/70 rounded-2xl bg-darkBg/40">
-                <div id="mobileMatrixTableContainer" class="min-w-[780px]"></div>
-            </div>
-            <div id="adminMobileBookingsList" class="block md:hidden space-y-4"></div>
-        </div>
-    </div>
-
     <!-- ПОСЛУГИ -->
     <section id="services" class="py-20 px-4 bg-[#0c101c] border-t border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
@@ -874,7 +808,7 @@
                         <i class="fa-solid fa-fish"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Графік роботи та риболовля</h3>
-                    <p class="text-white text-sm leading-relaxed">Сезон: <strong>травень — жовтень</strong>, щодня <strong>з 07:00 до 22:00</strong>. Можна приїхати на риболовлю, спокійно відпочити біля води та переночувати в номерах.</p>
+                    <p class="text-white text-sm leading-relaxed">Сезон: <strong>травень — жовтень</strong>, приймаємо гостей <strong>з 07:00 до 22:00</strong>. Можна приїхати на риболовлю, спокійно відпочити біля води та переночувати в номерах.</p>
                 </div>
             </div>
         </div>
@@ -986,7 +920,7 @@
                         Який сезон та години роботи бази відпочинку?
                     </h3>
                     <p class="text-white text-sm pl-7 leading-relaxed">
-                        Сезон роботи — травень — жовтень, щодня з 07:00 до 22:00.
+                        Сезон роботи — травень — жовтень, приймаємо гостей з 07:00 до 22:00.
                     </p>
                 </div>
 
@@ -1059,86 +993,6 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="p-8 rounded-2xl bg-cardBg border border-gray-800 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-center space-x-1 text-priceYellow mb-6 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-white text-base mb-8 leading-relaxed font-normal">«Маленька затишна база, найостанніша на вулиці. Пляж у цьому місці зазвичай багатолюдний, є стоянка для машин. Неподалік можна знайти менш людне місце. Адміністрація порядча, хороші люди.»</p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">В</div>
-                        <div>
-                            <div class="text-white font-semibold text-sm">Володимир Рабченюк</div>
-                            <div class="text-xs text-white/75">7 років тому</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-8 rounded-2xl bg-cardBg border border-gray-800 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-center space-x-1 text-priceYellow mb-6 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-white text-base mb-8 leading-relaxed font-normal">«Персонал привітний, номери за таку ціну чудові, до моря хвилини 3, вид із вікна чудовий.»</p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">V</div>
-                        <div>
-                            <div class="text-white font-semibold text-sm">Vlados</div>
-                            <div class="text-xs text-white/75">2 роки тому</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-8 rounded-2xl bg-cardBg border border-gray-800 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-center space-x-1 text-priceYellow mb-6 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-white text-base mb-8 leading-relaxed font-normal">«Це нереально круто! Атмосфера домашня та приємна. Обов'язково повернемося і не раз)))»</p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">А</div>
-                        <div>
-                            <div class="text-white font-semibold text-sm">Анастасія</div>
-                            <div class="text-xs text-white/75">нещодавно</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-8 rounded-2xl bg-cardBg border border-gray-800 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-center space-x-1 text-priceYellow mb-6 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-white text-base mb-8 leading-relaxed font-normal">«Номер «Люкс» - просто чудний вибір! Кондиціонер рятує у спеку, ліжко неймовірно зручне, а власний санвузол додає максимального комфорту. Дуже задоволені відпочинком!»</p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">Г</div>
-                        <div>
-                            <div class="text-white font-semibold text-sm">Ганна</div>
-                            <div class="text-xs text-white/75">нещодавно</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-8 rounded-2xl bg-cardBg border border-gray-800 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <div class="flex items-center space-x-1 text-priceYellow mb-6 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-white text-base mb-8 leading-relaxed font-normal">«Приїжджали на сімейний відпочинок у 4-місний номер. Місця вистачило всім, чисто, затишно. Особливо сподобалась зелена територія та близькість до моря. Обов'язково повернемось!»</p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">О</div>
-                        <div>
-                            <div class="text-white font-semibold text-sm">Олександр</div>
-                            <div class="text-xs text-white/75">2 місяці тому</div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -1149,7 +1003,7 @@
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Зв'яжіться з нами</h2>
                 <p class="text-white mb-2">Адміністратор: <strong class="text-white">Тамара Василівна</strong></p>
-                <p class="text-white mb-2">Сезон: <strong class="text-accentCyan">травень — жовтень</strong> • Години роботи: <strong class="text-white">07:00 – 22:00</strong></p>
+                <p class="text-white mb-2">Сезон: <strong class="text-accentCyan">травень — жовтень</strong> • Прийом гостей: <strong class="text-white">07:00 – 22:00</strong></p>
                 <p class="text-white mb-8">Готові уточнити деталі або є запитання щодо ціни? Телефонуйте нам у робочі години!</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
                     <button type="button" onclick="openCallAdminModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-cyan-500/20 cursor-pointer">
@@ -1237,163 +1091,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО УПРАВЛЕНИЯ БРОНЬЮ (С ПОДТВЕРЖДЕНИЕМ ОТМЕНЫ) -->
-    <div id="adminBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div id="adminBookingModalBox" class="bg-cardBg border border-gray-700/90 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-3">
-                    <div id="bookingModalIconWrap" class="w-12 h-12 rounded-2xl bg-darkBg border border-gray-700 flex items-center justify-center text-gray-200 text-2xl">
-                        <i class="fa-solid fa-address-card"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-white leading-tight">Детали бронирования</h3>
-                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                            <span id="bookingModalStatusPill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded">Статус</span>
-                            <span id="bookingModalSourcePill" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded bg-cyan-950/70 text-cyan-300 border border-cyan-800/60">Источник</span>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" id="closeBookingTopX" class="text-white/75 hover:text-white text-xl p-1 cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            
-            <div id="bookingDetailsContent" class="space-y-3 mb-6 text-sm sm:text-base text-white bg-darkBg/80 p-5 rounded-2xl border border-gray-800">
-            </div>
-
-            <!-- Блок подтверждения отмены -->
-            <div id="deleteConfirmPanel" class="hidden mb-4 p-4 rounded-2xl bg-rose-950/60 border border-rose-500/50 text-center space-y-3">
-                <div class="text-rose-200 font-bold text-sm sm:text-base">
-                    <i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1.5"></i>Подтвердить отмену брони?
-                </div>
-                <p id="deleteConfirmGuestHint" class="text-xs text-rose-200/85">Запись будет удалена из базы, а номер снова станет свободным.</p>
-                <div class="flex gap-2.5 pt-1">
-                    <button type="button" id="cancelDeleteConfirmBtn" class="w-1/2 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
-                        Не отменять
-                    </button>
-                    <button type="button" id="confirmDeleteBookingBtn" class="w-1/2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-600/25 transition-all cursor-pointer">
-                        Да, точно отменить
-                    </button>
-                </div>
-            </div>
-
-            <div id="bookingMainActions" class="flex gap-3">
-                <button type="button" id="closeBookingModalBtn" class="w-1/2 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm transition-all cursor-pointer">
-                    Закрыть
-                </button>
-                <button type="button" id="deleteBookingBtn" class="w-1/2 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition-all cursor-pointer">
-                    <i class="fa-solid fa-trash-can mr-1.5"></i>Отменить бронь
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНОЕ ОКНО РУЧНОГО ДОБАВЛЕНИЯ БРОНИ АДМИНИСТРАТОРОМ -->
-    <div id="adminCreateBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardBg border border-gray-700/90 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-5">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-darkBg border border-gray-700 flex items-center justify-center text-emerald-400 text-xl">
-                        <i class="fa-solid fa-calendar-plus"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-white leading-tight">Админское бронирование</h3>
-                        <p class="text-xs text-gray-400">Ручной ввод по звонку или на месте (отмечается как «Админское бронирование»)</p>
-                    </div>
-                </div>
-                <button type="button" id="closeAdminCreateTopX" class="text-white/75 hover:text-white text-xl p-1 cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="space-y-3.5 text-sm">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Категория номера:</label>
-                        <select id="adminRoomType" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                            <option value="2-х місний номер" data-price="800" data-max="2">2-х місний номер (800 ₴)</option>
-                            <option value="3-х місний номер" data-price="1050" data-max="3">3-х місний номер (1 050 ₴)</option>
-                            <option value="4-х місний номер" data-price="1400" data-max="4">4-х місний номер (1 400 ₴)</option>
-                            <option value="Номер «Люкс»" data-price="1500" data-max="4">Номер «Люкс» (1 500 ₴)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Номер комнаты:</label>
-                        <select id="adminRoomNumber" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                            <option value="auto">Авто (любой свободный)</option>
-                            <option value="1">№1</option>
-                            <option value="2">№2</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Дата заезда:</label>
-                        <input type="date" id="adminStartDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Дата выезда:</label>
-                        <input type="date" id="adminEndDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Гостей:</label>
-                        <input type="number" id="adminGuestCount" min="1" max="4" value="2" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Имя гостя:</label>
-                        <input type="text" id="adminGuestName" placeholder="Например: Иван Петренко" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Телефон гостя:</label>
-                    <input type="tel" id="adminGuestPhone" placeholder="+380..." class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white outline-none">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <label class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
-                        <input type="checkbox" id="adminIncludeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
-                        <span class="text-xs text-white font-semibold">🍽️ Еда на 1 день (600 ₴/ос.)</span>
-                    </label>
-                    <label id="adminUbdWrap" class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
-                        <input type="checkbox" id="adminIncludeUbd" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
-                        <span class="text-xs text-white font-semibold">🛡️ УБД (-10%)</span>
-                    </label>
-                </div>
-
-                <div class="bg-darkBg/90 border border-gray-800 rounded-2xl p-4 space-y-2.5">
-                    <div class="flex justify-between items-center text-xs text-gray-300">
-                        <span>Ночей: <strong id="adminCalcNights" class="text-white">0</strong></span>
-                        <span>Расчётная сумма: <strong id="adminCalcTotalText" class="text-priceYellow text-base">0 ₴</strong></span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 pt-1 border-t border-gray-800">
-                        <div>
-                            <label class="block text-[11px] text-gray-400 mb-1">Общая сумма (₴):</label>
-                            <input type="number" id="adminTotalPriceInput" min="0" value="0" class="w-full bg-cardBg border border-gray-700 focus:border-accentCyan rounded-lg px-3 py-1.5 text-white font-bold text-sm outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-gray-400 mb-1">Предоплата (0 = без предоплаты):</label>
-                            <input type="number" id="adminPrepayPriceInput" min="0" value="0" class="w-full bg-cardBg border border-gray-700 focus:border-accentCyan rounded-lg px-3 py-1.5 text-emerald-300 font-bold text-sm outline-none">
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex gap-3 mt-6">
-                <button type="button" id="cancelAdminCreateBtn" class="w-1/2 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm transition-all cursor-pointer">
-                    Отмена
-                </button>
-                <button type="button" id="saveAdminBookingBtn" class="w-1/2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer">
-                    <i class="fa-solid fa-check mr-1.5"></i>Сохранить бронь
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- ФІРМОВЕ МОДАЛЬНЕ ВІКНО -->
     <div id="customNoticeModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
         <div id="customNoticeBox" class="bg-cardBg border border-cyan-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center modal-animate">
@@ -1412,7 +1109,6 @@
         </div>
     </div>
 
-    <!-- ВСІ СКРИПТИ -->
     <script>
         function normalizeRoomCategory(rawType) {
             if (!rawType) return '';
@@ -1424,17 +1120,6 @@
                 .toLowerCase();
             if (cleaned === 'люкс' || cleaned === 'номер люкс') return 'номер люкс';
             return cleaned;
-        }
-
-        function isAdminSourceBooking(b) {
-            if (!b) return false;
-            if (b.booking_source === 'admin') return true;
-            if (b.booking_source === 'website') return false;
-            return Boolean(b.room_type && b.room_type.includes('[Админское бронирование]'));
-        }
-
-        function getBookingSourceLabel(b) {
-            return isAdminSourceBooking(b) ? 'Админское бронирование' : 'Клиент (сайт)';
         }
 
         function stripSourceMarkerFromRoomType(rawType) {
@@ -1510,7 +1195,6 @@
             let nights = 0;
             let cursor = new Date(startDate);
             cursor.setHours(0, 0, 0, 0);
-
             const endMs = new Date(endDate).setHours(0, 0, 0, 0);
 
             while (cursor.getTime() < endMs) {
@@ -1539,12 +1223,7 @@
         function calculateMealsTotal(nights, guestCount) {
             const guests = Math.max(1, parseInt(guestCount, 10) || 1);
             if (nights <= 0) return { total: 0, days: 0, guests };
-            const total = guests * FULL_MEAL_ONE_DAY_PER_GUEST;
-            return {
-                total,
-                days: 1,
-                guests
-            };
+            return { total: guests * FULL_MEAL_ONE_DAY_PER_GUEST, days: 1, guests };
         }
 
         const SUPABASE_URL = 'https://ayemtrpizbzfpylzefhh.supabase.co';
@@ -1556,12 +1235,6 @@
             }
         } catch (e) {
             console.warn('Supabase init warning:', e);
-        }
-
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('admin') === '1') {
-            const adminSection = document.getElementById('adminMatrixSection');
-            if (adminSection) adminSection.classList.remove('hidden');
         }
 
         function showCustomNotice({ title, message, badgeText = '', type = 'info' }) {
@@ -1601,28 +1274,6 @@
             const modal = document.getElementById('customNoticeModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-        });
-
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        window.addEventListener('scroll', () => {
-            let currentScroll = window.scrollY + 150;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                
-                if (currentScroll >= sectionTop && currentScroll < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        if (link.getAttribute('data-target') === sectionId) {
-                            link.classList.add('active-nav');
-                        } else {
-                            link.classList.remove('active-nav');
-                        }
-                    });
-                }
-            });
         });
 
         const aboutImages = ['Улица 2.jpg', 'Улица снизу.jpg', 'Улица 3.jpg', 'Улица 4.png'];
@@ -1941,12 +1592,8 @@
                 });
             });
 
-            if (includeMealsCheckbox) {
-                includeMealsCheckbox.addEventListener('change', recalculate);
-            }
-            if (includeUbdCheckbox) {
-                includeUbdCheckbox.addEventListener('change', recalculate);
-            }
+            if (includeMealsCheckbox) includeMealsCheckbox.addEventListener('change', recalculate);
+            if (includeUbdCheckbox) includeUbdCheckbox.addEventListener('change', recalculate);
 
             updateGuestDropdown(1, 2, 2);
             updateUbdAvailability();
@@ -2154,13 +1801,7 @@
                     nightsDisplay.textContent = `${nights} ${pluralNights(nights)}`;
 
                     renderSortedSummaryRows({
-                        ubdDiscount,
-                        prepaySum,
-                        mealsSum,
-                        roomSum,
-                        shortStaySum,
-                        hasMeals,
-                        hasUbd: isUbd
+                        ubdDiscount, prepaySum, mealsSum, roomSum, shortStaySum, hasMeals, hasUbd: isUbd
                     });
 
                     totalDisplay.textContent = `${totalSum.toLocaleString()} ₴`;
@@ -2202,16 +1843,14 @@
                             return sameCategory && sameRoom && overlaps;
                         });
 
-                        if (isRoomFree && isOccupied) {
+                        if (isOccupied) {
                             isRoomFree = false;
                             break;
                         }
                         cursor.setDate(cursor.getDate() + 1);
                     }
 
-                    if (isRoomFree) {
-                        return rNum;
-                    }
+                    if (isRoomFree) return rNum;
                 }
                 return null;
             }
@@ -2282,7 +1921,6 @@
                     if (fetchError) throw fetchError;
 
                     const activeBookings = (existingBookings || []).filter(b => b.status !== 'cancelled');
-                    
                     const assignedRoomNumber = findAvailableRoomNumber(selectedRoomName, checkIn, checkOut, activeBookings, maxRooms);
 
                     if (!assignedRoomNumber) {
@@ -2380,1091 +2018,6 @@
             recalculate();
             renderAll();
         })();
-
-        document.addEventListener("DOMContentLoaded", async function() {
-            const desktopContainer = document.getElementById('desktopMatrixTableContainer');
-            const mobileContainer = document.getElementById('mobileMatrixTableContainer');
-            const mobileListContainer = document.getElementById('adminMobileBookingsList');
-            const sourceStatsBar = document.getElementById('adminSourceStatsBar');
-            if (!desktopContainer && !mobileContainer) return;
-
-            const titleEl = document.getElementById('matrixMonthTitle');
-            const prevBtn = document.getElementById('matrixPrevMonth');
-            const nextBtn = document.getElementById('matrixNextMonth');
-
-            const bookingModal = document.getElementById('adminBookingModal');
-            const bookingModalBox = document.getElementById('adminBookingModalBox');
-            const bookingModalIconWrap = document.getElementById('bookingModalIconWrap');
-            const bookingModalStatusPill = document.getElementById('bookingModalStatusPill');
-            const bookingModalSourcePill = document.getElementById('bookingModalSourcePill');
-            const detailsContent = document.getElementById('bookingDetailsContent');
-            const closeBookingModalBtn = document.getElementById('closeBookingModalBtn');
-            const closeBookingTopX = document.getElementById('closeBookingTopX');
-            const deleteBookingBtn = document.getElementById('deleteBookingBtn');
-            const bookingMainActions = document.getElementById('bookingMainActions');
-            const deleteConfirmPanel = document.getElementById('deleteConfirmPanel');
-            const deleteConfirmGuestHint = document.getElementById('deleteConfirmGuestHint');
-            const cancelDeleteConfirmBtn = document.getElementById('cancelDeleteConfirmBtn');
-            const confirmDeleteBookingBtn = document.getElementById('confirmDeleteBookingBtn');
-
-            let currentBookingToDelete = null;
-
-            function encodeBookingDataAttr(bookingObj) {
-                const safeJson = JSON.stringify(bookingObj)
-                    .replace(/&/g, '&amp;')
-                    .replace(/"/g, '&quot;');
-                return `data-booking="${safeJson}"`;
-            }
-
-            function resetDeleteConfirmationState() {
-                if (deleteConfirmPanel) deleteConfirmPanel.classList.add('hidden');
-                if (bookingMainActions) bookingMainActions.classList.remove('hidden');
-            }
-
-            function hideBookingModal() {
-                resetDeleteConfirmationState();
-                bookingModal.classList.add('hidden');
-                bookingModal.classList.remove('flex');
-            }
-
-            closeBookingModalBtn.addEventListener('click', hideBookingModal);
-            if (closeBookingTopX) closeBookingTopX.addEventListener('click', hideBookingModal);
-
-            deleteBookingBtn.addEventListener('click', () => {
-                if (!currentBookingToDelete) return;
-                if (deleteConfirmGuestHint) {
-                    deleteConfirmGuestHint.textContent = `Гость: ${currentBookingToDelete.guest_name} (${formatDateUa(currentBookingToDelete.start_date)} — ${formatDateUa(currentBookingToDelete.end_date)}). Запись будет удалена, а номер снова станет свободным.`;
-                }
-                bookingMainActions.classList.add('hidden');
-                deleteConfirmPanel.classList.remove('hidden');
-            });
-
-            if (cancelDeleteConfirmBtn) {
-                cancelDeleteConfirmBtn.addEventListener('click', resetDeleteConfirmationState);
-            }
-
-            if (confirmDeleteBookingBtn) {
-                confirmDeleteBookingBtn.addEventListener('click', async () => {
-                    if (!currentBookingToDelete) return;
-                    const bookingId = currentBookingToDelete.id;
-
-                    hideBookingModal();
-
-                    try {
-                        const { error } = await supabaseClient
-                            .from('bookings')
-                            .delete()
-                            .eq('id', bookingId);
-
-                        if (error) throw error;
-
-                        loadMatrixData();
-                        showCustomNotice({
-                            title: 'Бронь отменена',
-                            message: 'Бронирование успешно удалено из базы, номер снова свободен.',
-                            type: 'success'
-                        });
-                    } catch (err) {
-                        console.error('Delete error:', err);
-                        showCustomNotice({
-                            title: 'Ошибка удаления',
-                            message: 'Не удалось удалить бронь. Проверьте политики безопасности в Supabase.',
-                            type: 'error'
-                        });
-                    }
-                });
-            }
-
-            let currentViewDate = new Date();
-            currentViewDate.setDate(1);
-
-            const monthNames = [
-                "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
-                "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
-            ];
-
-            const roomsStructure = [
-                { category: "Номер Люкс", count: 4 },
-                { category: "4-х місний номер", count: 6 },
-                { category: "3-х місний номер", count: 6 },
-                { category: "2-х місний номер", count: 2 }
-            ];
-
-            function isBookingUbd(b) {
-                if (!b) return false;
-                if (typeof b.has_ubd === 'boolean') return b.has_ubd;
-                return Boolean(b.room_type && b.room_type.toUpperCase().includes('УБД'));
-            }
-
-            function isBookingMeals(b) {
-                if (!b) return false;
-                if (typeof b.has_meals === 'boolean') return b.has_meals;
-                return Boolean(b.room_type && b.room_type.toLowerCase().includes('харчування'));
-            }
-
-            function getBookingOptionShortTag(b) {
-                const meals = isBookingMeals(b);
-                const ubd = isBookingUbd(b);
-                if (meals && ubd) return '🍽️🛡️';
-                if (meals) return '🍽️';
-                if (ubd) return '🛡️';
-                return '';
-            }
-
-            function getBookingOptionCompactLabel(b) {
-                const meals = isBookingMeals(b);
-                const ubd = isBookingUbd(b);
-                if (meals && ubd) return '🍽️+🛡️';
-                if (meals) return '🍽️';
-                if (ubd) return '🛡️';
-                return '-';
-            }
-
-            function getBookingOptionBadgesHtml(b) {
-                const badges = [];
-                if (isBookingMeals(b)) {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-emerald-700/50 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🍽️ Еда (1 день): ДА</span>`);
-                } else {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-800 text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-lg">Комплексная еда: нет</span>`);
-                }
-                if (isBookingUbd(b)) {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-amber-700/50 text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🛡️ УБД (-10%): ДА</span>`);
-                } else {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-800 text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-lg">УБД: нет</span>`);
-                }
-                return `<div class="flex flex-wrap gap-2 mb-2.5">${badges.join('')}</div>`;
-            }
-
-            function formatDateUa(isoStr) {
-                if (!isoStr) return '';
-                const parts = isoStr.split('-');
-                if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
-                return isoStr;
-            }
-
-            function getTodayIsoString() {
-                const now = new Date();
-                const y = now.getFullYear();
-                const m = String(now.getMonth() + 1).padStart(2, '0');
-                const d = String(now.getDate()).padStart(2, '0');
-                return `${y}-${m}-${d}`;
-            }
-
-            function getDaysDiff(isoFrom, isoTo) {
-                const d1 = new Date(isoFrom + 'T00:00:00');
-                const d2 = new Date(isoTo + 'T00:00:00');
-                return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
-            }
-
-            function pluralDaysRu(n) {
-                const forms = ['день', 'дня', 'дней'];
-                const idx = (n % 100 > 4 && n % 100 < 20) ? 2 : [2, 0, 1, 1, 1, 2][Math.min(n % 10, 5)];
-                return forms[idx];
-            }
-
-            function getBookingStatusInfo(b, todayIso) {
-                const isCheckoutToday = (todayIso === b.end_date);
-                const isCheckinToday = (todayIso === b.start_date);
-                const isLivingToday = (todayIso > b.start_date && todayIso < b.end_date);
-                const isFuture = (todayIso < b.start_date);
-
-                if (isCheckoutToday) {
-                    return {
-                        type: 'checkout',
-                        label: 'ВЫЕЗД СЕГОДНЯ (до 10:00)',
-                        timeHint: 'Освобождают номер сегодня до 10:00 утра',
-                        cardClass: 'bg-cardBg border border-sky-800/60 border-l-4 border-l-sky-400',
-                        badgeClass: 'bg-sky-950/70 text-sky-300 border border-sky-800/60'
-                    };
-                }
-                if (isCheckinToday || isLivingToday) {
-                    const daysLeft = getDaysDiff(todayIso, b.end_date);
-                    const timeHint = daysLeft === 1 
-                        ? 'Выезд завтра до 10:00' 
-                        : `Осталось жить: ${daysLeft} ${pluralDaysRu(daysLeft)}`;
-                    return {
-                        type: 'living',
-                        label: isCheckinToday ? 'ЗАЕЗД СЕГОДНЯ (с 10:20)' : 'ПРОЖИВАЮТ СЕЙЧАС',
-                        timeHint: timeHint,
-                        cardClass: 'bg-cardBg border border-emerald-800/50 border-l-4 border-l-emerald-500',
-                        badgeClass: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'
-                    };
-                }
-                if (isFuture) {
-                    const daysUntil = getDaysDiff(todayIso, b.start_date);
-                    const timeHint = daysUntil === 1 
-                        ? 'Заезд уже завтра с 10:20' 
-                        : `Заезд через ${daysUntil} ${pluralDaysRu(daysUntil)}`;
-                    return {
-                        type: 'booked',
-                        label: 'ЗАБРОНИРОВАНО',
-                        timeHint: timeHint,
-                        cardClass: 'bg-cardBg border border-amber-800/50 border-l-4 border-l-amber-400',
-                        badgeClass: 'bg-amber-950/70 text-amber-200 border border-amber-800/60'
-                    };
-                }
-                return {
-                    type: 'past',
-                    label: 'УЖЕ ВЫЕХАЛИ',
-                    timeHint: 'Бронь завершена',
-                    cardClass: 'bg-cardBg/80 border border-gray-800 border-l-4 border-l-gray-600 opacity-80',
-                    badgeClass: 'bg-gray-800 text-gray-300 border border-gray-700'
-                };
-            }
-
-            let globalBookingsCache = [];
-
-            function renderSourceStats(bookings, monthStrPrefix) {
-                if (!sourceStatsBar) return;
-                const monthBookings = bookings.filter(b =>
-                    (b.start_date && b.start_date.startsWith(monthStrPrefix)) ||
-                    (b.end_date && b.end_date.startsWith(monthStrPrefix))
-                );
-                const webList = monthBookings.filter(b => !isAdminSourceBooking(b));
-                const adminList = monthBookings.filter(b => isAdminSourceBooking(b));
-
-                const webSum = webList.reduce((acc, b) => acc + Number(b.total_price || 0), 0);
-                const adminSum = adminList.reduce((acc, b) => acc + Number(b.total_price || 0), 0);
-                const allSum = webSum + adminSum;
-
-                sourceStatsBar.innerHTML = `
-                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
-                        <div>
-                            <div class="text-gray-400">Клиент (сайт)</div>
-                            <div class="text-white font-bold text-sm">${webList.length} броней • ${webSum.toLocaleString()} ₴</div>
-                        </div>
-                        <span class="px-2 py-1 rounded bg-cyan-950/80 text-accentCyan font-bold">Сайт</span>
-                    </div>
-                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
-                        <div>
-                            <div class="text-gray-400">Админское бронирование</div>
-                            <div class="text-white font-bold text-sm">${adminList.length} броней • ${adminSum.toLocaleString()} ₴</div>
-                        </div>
-                        <span class="px-2 py-1 rounded bg-amber-950/80 text-amber-300 font-bold">Админ</span>
-                    </div>
-                    <div class="bg-darkBg/80 border border-gray-800 rounded-xl p-3 flex items-center justify-between">
-                        <div>
-                            <div class="text-gray-400">Всего за месяц</div>
-                            <div class="text-priceYellow font-extrabold text-sm">${monthBookings.length} броней • ${allSum.toLocaleString()} ₴</div>
-                        </div>
-                        <span class="px-2 py-1 rounded bg-emerald-950/80 text-emerald-300 font-bold">Итого</span>
-                    </div>
-                `;
-            }
-
-            function getCellState(bookings, groupCategory, rNum, cellDateIso, todayIso) {
-                const isTodayCell = (cellDateIso === todayIso);
-                const isPastCell = (cellDateIso < todayIso);
-                const targetCategory = normalizeRoomCategory(groupCategory);
-
-                let activeBooking = null;
-                let checkoutBooking = null;
-                let checkinBooking = null;
-
-                for (let b of bookings) {
-                    const bTypeClean = normalizeRoomCategory(b.room_type);
-                    if (bTypeClean === targetCategory && String(b.room_number) === String(rNum)) {
-                        if (cellDateIso > b.start_date && cellDateIso < b.end_date) {
-                            activeBooking = b;
-                        }
-                        if (cellDateIso === b.start_date) {
-                            checkinBooking = b;
-                        }
-                        if (cellDateIso === b.end_date) {
-                            checkoutBooking = b;
-                        }
-                    }
-                }
-
-                let bgClass = "bg-emerald-950/35 text-emerald-300/60 border-emerald-800/40";
-                let titleText = "Свободно";
-                let dataAttr = "";
-                let cellInner = "";
-
-                const formatOptSummary = (b) => {
-                    const parts = [getBookingSourceLabel(b)];
-                    parts.push(isBookingMeals(b) ? 'Еда (1 д.): ДА' : 'Еда: нет');
-                    parts.push(isBookingUbd(b) ? 'УБД: ДА' : 'УБД: нет');
-                    return parts.join(', ');
-                };
-
-                if (isPastCell) {
-                    if (activeBooking || checkinBooking || checkoutBooking) {
-                        const pastB = activeBooking || checkinBooking || checkoutBooking;
-                        bgClass = "bg-gray-800/80 text-white border-gray-700 opacity-85";
-                        titleText = `Проживали: ${pastB.guest_name} (${formatOptSummary(pastB)})`;
-                        dataAttr = encodeBookingDataAttr(pastB);
-                    } else {
-                        bgClass = "bg-gray-900/60 text-white/40 border-gray-800/40 opacity-40";
-                        titleText = "Прошедший день";
-                    }
-                } else if (checkoutBooking && checkinBooking) {
-                    bgClass = "bg-white text-darkBg border-gray-200 font-black shadow-md";
-                    const outOpt = formatOptSummary(checkoutBooking);
-                    const inOpt = formatOptSummary(checkinBooking);
-                    const outCompact = getBookingOptionCompactLabel(checkoutBooking);
-                    const inCompact = getBookingOptionCompactLabel(checkinBooking);
-
-                    titleText = `Смена в 1 день: выезд ${checkoutBooking.guest_name} [${outOpt}] -> заезд ${checkinBooking.guest_name} [${inOpt}]`;
-                    dataAttr = encodeBookingDataAttr(checkinBooking);
-
-                    cellInner = `
-                        <div class="flex flex-col items-center justify-center leading-none text-[8px] font-black text-darkBg w-full">
-                            <span class="text-sky-800 whitespace-nowrap">↑${outCompact}</span>
-                            <span class="text-emerald-800 whitespace-nowrap">↓${inCompact}</span>
-                        </div>
-                    `;
-                } else if (isTodayCell && (activeBooking || checkinBooking)) {
-                    const currentB = activeBooking || checkinBooking;
-                    bgClass = "bg-emerald-600 text-white border-emerald-400 font-bold shadow-sm";
-                    titleText = `Проживает сегодня: ${currentB.guest_name} [${formatOptSummary(currentB)}]`;
-                    dataAttr = encodeBookingDataAttr(currentB);
-                    cellInner = getBookingOptionShortTag(currentB);
-                } else if (checkinBooking) {
-                    bgClass = "bg-amber-600/85 text-white border-amber-500/70 font-bold border-l-2 border-l-white";
-                    titleText = `Заезд: ${checkinBooking.guest_name} [${formatOptSummary(checkinBooking)}]`;
-                    dataAttr = encodeBookingDataAttr(checkinBooking);
-                    cellInner = getBookingOptionShortTag(checkinBooking);
-                } else if (activeBooking) {
-                    bgClass = "bg-amber-600/85 text-white border-amber-500/70 font-bold";
-                    titleText = `Гость: ${activeBooking.guest_name} [${formatOptSummary(activeBooking)}]`;
-                    dataAttr = encodeBookingDataAttr(activeBooking);
-                    cellInner = getBookingOptionShortTag(activeBooking);
-                } else if (checkoutBooking) {
-                    bgClass = "bg-sky-600/85 text-white border-sky-400 font-semibold";
-                    titleText = `Выезд до 10:00: ${checkoutBooking.guest_name} [${formatOptSummary(checkoutBooking)}]`;
-                    dataAttr = encodeBookingDataAttr(checkoutBooking);
-                    cellInner = getBookingOptionShortTag(checkoutBooking);
-                }
-
-                return { bgClass, titleText, dataAttr, cellInner };
-            }
-
-            async function loadMatrixData() {
-                const year = currentViewDate.getFullYear();
-                const month = currentViewDate.getMonth();
-                titleEl.textContent = `${monthNames[month]} ${year}`;
-
-                const daysInMonth = new Date(year, month + 1, 0).getDate();
-                const todayIso = getTodayIsoString();
-                const monthStrPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-
-                let bookings = [];
-                try {
-                    if (supabaseClient) {
-                        const { data, error } = await supabaseClient
-                            .from('bookings')
-                            .select('*')
-                            .neq('status', 'cancelled');
-
-                        if (!error && data) {
-                            bookings = data;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Ошибка загрузки шахматки:', e);
-                }
-                globalBookingsCache = bookings;
-                renderSourceStats(bookings, monthStrPrefix);
-
-                if (desktopContainer) {
-                    let dHtml = `<table class="w-full border-collapse text-[11px]"><thead><tr class="border-b border-gray-800">`;
-                    dHtml += `<th class="p-1.5 text-left text-white font-semibold w-28">Номер</th>`;
-
-                    for (let d = 1; d <= daysInMonth; d++) {
-                        const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                        const isTodayCol = (colIso === todayIso);
-                        const thClass = isTodayCol 
-                            ? "p-1 text-center text-emerald-400 font-extrabold min-w-[28px] bg-emerald-950/40 rounded-t" 
-                            : "p-1 text-center text-white font-medium min-w-[28px]";
-                        dHtml += `<th class="${thClass}">${d}</th>`;
-                    }
-                    dHtml += `</tr></thead><tbody>`;
-
-                    roomsStructure.forEach(group => {
-                        dHtml += `<tr class="bg-darkBg/60"><td colspan="${daysInMonth + 1}" class="px-2 py-1 font-bold text-accentCyan text-[10px] uppercase tracking-wider border-t border-gray-800">${group.category}</td></tr>`;
-
-                        for (let rNum = 1; rNum <= group.count; rNum++) {
-                            dHtml += `<tr class="border-b border-gray-800/40 hover:bg-gray-800/20">`;
-                            dHtml += `<td class="px-1.5 py-1 text-white font-semibold whitespace-nowrap">№${rNum}</td>`;
-
-                            for (let d = 1; d <= daysInMonth; d++) {
-                                const cellDateIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                                const state = getCellState(bookings, group.category, rNum, cellDateIso, todayIso);
-                                dHtml += `<td class="p-0.5 text-center"><div ${state.dataAttr} class="matrix-cell h-7 min-w-[26px] rounded border ${state.bgClass} flex items-center justify-center cursor-pointer hover:scale-105 transition-transform text-[9px] font-bold" title="${state.titleText}">${state.cellInner}</div></td>`;
-                            }
-                            dHtml += `</tr>`;
-                        }
-                    });
-
-                    dHtml += `</tbody></table>`;
-                    desktopContainer.innerHTML = dHtml;
-                }
-
-                if (mobileContainer) {
-                    let mTableHtml = `<table class="w-full border-collapse text-[11px]"><thead><tr class="border-b border-gray-800">`;
-                    mTableHtml += `<th class="p-1.5 text-left text-white font-semibold w-20 sticky left-0 bg-cardBg z-20 border-r border-gray-800 shadow-[2px_0_8px_rgba(0,0,0,0.4)]">Номер</th>`;
-
-                    for (let d = 1; d <= daysInMonth; d++) {
-                        const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                        const isTodayCol = (colIso === todayIso);
-                        const thId = isTodayCol ? 'id="mobileTodayMatrixCol"' : '';
-                        const thClass = isTodayCol 
-                            ? "p-1 text-center text-emerald-400 font-extrabold min-w-[30px] bg-emerald-950/40 rounded-t" 
-                            : "p-1 text-center text-white font-medium min-w-[30px]";
-                        mTableHtml += `<th ${thId} class="${thClass}">${d}</th>`;
-                    }
-                    mTableHtml += `</tr></thead><tbody>`;
-
-                    roomsStructure.forEach(group => {
-                        const shortCat = normalizeRoomCategory(group.category) === 'номер люкс'
-                            ? 'Люкс'
-                            : group.category
-                                .replace('4-х місний номер', '4-місн.')
-                                .replace('3-х місний номер', '3-місн.')
-                                .replace('2-х місний номер', '2-місн.');
-
-                        mTableHtml += `<tr class="bg-darkBg/60">
-                            <td class="px-1.5 py-1 font-bold text-accentCyan text-[10px] uppercase tracking-wider border-t border-gray-800 sticky left-0 bg-[#0d1322] z-20 border-r border-gray-800 shadow-[2px_0_8px_rgba(0,0,0,0.4)]">${shortCat}</td>
-                            <td colspan="${daysInMonth}" class="border-t border-gray-800 bg-darkBg/40"></td>
-                        </tr>`;
-
-                        for (let rNum = 1; rNum <= group.count; rNum++) {
-                            mTableHtml += `<tr class="border-b border-gray-800/40">`;
-                            mTableHtml += `<td class="px-1.5 py-1 text-white font-bold sticky left-0 bg-cardBg z-20 border-r border-gray-800 shadow-[2px_0_8px_rgba(0,0,0,0.4)]">№${rNum}</td>`;
-
-                            for (let d = 1; d <= daysInMonth; d++) {
-                                const cellDateIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                                const state = getCellState(bookings, group.category, rNum, cellDateIso, todayIso);
-                                mTableHtml += `<td class="p-0.5 text-center"><div ${state.dataAttr} class="matrix-cell h-7 min-w-[28px] rounded border ${state.bgClass} flex items-center justify-center cursor-pointer active:scale-95 transition-transform text-[9px] font-bold" title="${state.titleText}">${state.cellInner}</div></td>`;
-                            }
-                            mTableHtml += `</tr>`;
-                        }
-                    });
-
-                    mTableHtml += `</tbody></table>`;
-                    mobileContainer.innerHTML = mTableHtml;
-                }
-
-                if (mobileListContainer) {
-                    const currentMonthBookings = bookings.filter(b => {
-                        return (b.start_date && b.start_date.startsWith(monthStrPrefix)) || 
-                               (b.end_date && b.end_date.startsWith(monthStrPrefix));
-                    });
-
-                    currentMonthBookings.sort((a, b) => (a.start_date || '').localeCompare(b.start_date || ''));
-
-                    if (currentMonthBookings.length === 0) {
-                        mobileListContainer.innerHTML = `<div class="p-5 rounded-2xl bg-cardBg text-center text-white text-sm border border-gray-700">В этом месяце пока нет активных бронирований.</div>`;
-                    } else {
-                        let mHtml = `<div class="text-sm font-bold text-accentCyan uppercase tracking-wider mb-3">Бронирования за месяц (${currentMonthBookings.length}):</div>`;
-                        currentMonthBookings.forEach(b => {
-                            const statusInfo = getBookingStatusInfo(b, todayIso);
-                            const guestsCountText = b.guest_count ? `👥 ${b.guest_count} гостей` : '';
-                            const optionBadgesHtml = getBookingOptionBadgesHtml(b);
-                            const sourceBadgeText = getBookingSourceLabel(b);
-                            const cleanRoomTitle = stripSourceMarkerFromRoomType(b.room_type);
-                            
-                            const nextBooking = bookings.find(other => 
-                                other.id !== b.id &&
-                                normalizeRoomCategory(other.room_type) === normalizeRoomCategory(b.room_type) &&
-                                String(other.room_number) === String(b.room_number) &&
-                                other.start_date === b.end_date
-                            );
-
-                            let turnaroundTag = '';
-                            if (nextBooking) {
-                                const nextMealText = isBookingMeals(nextBooking) ? '🍽️ Еда (1 д.): ДА' : 'Комплексная еда: нет';
-                                const nextUbdText = isBookingUbd(nextBooking) ? '🛡️ УБД: ДА' : 'УБД: нет';
-                                const currMealText = isBookingMeals(b) ? '🍽️ Еда (1 д.): ДА' : 'Комплексная еда: нет';
-                                const currUbdText = isBookingUbd(b) ? '🛡️ УБД: ДА' : 'УБД: нет';
-                                turnaroundTag = `
-                                    <div class="mt-3 p-4 rounded-xl bg-darkBg/90 text-white border border-gray-700 space-y-2">
-                                        <div class="flex items-center gap-2 font-bold text-sm text-gray-200">
-                                            <span class="px-2 py-0.5 rounded bg-gray-800 text-white font-bold text-xs border border-gray-600">↑/↓</span>
-                                            <span>Смена гостей в день выезда:</span>
-                                        </div>
-                                        <div class="text-xs text-gray-300">Выезжает: <strong class="text-white">${b.guest_name}</strong> (${currMealText}, ${currUbdText})</div>
-                                        <div class="text-xs text-gray-200 border-t border-gray-800 pt-1.5">
-                                            Заезжает: <strong class="text-white">${nextBooking.guest_name}</strong> (${nextMealText}, ${nextUbdText}) • ${formatDateUa(nextBooking.start_date)} - ${formatDateUa(nextBooking.end_date)}
-                                        </div>
-                                    </div>
-                                `;
-                            } else if (todayIso === b.end_date) {
-                                turnaroundTag = `<div class="mt-2 text-xs font-bold text-sky-300 bg-sky-950/70 px-3 py-2 rounded-xl border border-sky-800/60 inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Выезд (уборка номера)</div>`;
-                            }
-
-                            const bDataAttr = encodeBookingDataAttr(b);
-                            
-                            mHtml += `
-                                <div class="p-5 rounded-2xl ${statusInfo.cardClass} shadow-xl relative">
-                                    <div class="flex justify-between items-start gap-2 mb-2">
-                                        <div>
-                                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                                <span class="text-xs font-bold ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block">${statusInfo.label}</span>
-                                                <span class="text-xs font-bold bg-darkBg text-cyan-300 border border-cyan-800/60 px-2.5 py-1 rounded-lg inline-block">${sourceBadgeText}</span>
-                                            </div>
-                                            <h4 class="text-2xl font-extrabold text-white leading-snug">${b.guest_name}</h4>
-                                        </div>
-                                        <div class="text-right flex-shrink-0">
-                                            <span class="text-priceYellow font-black text-2xl block">${Number(b.total_price).toLocaleString()} ₴</span>
-                                        </div>
-                                    </div>
-
-                                    ${optionBadgesHtml}
-
-                                    <div class="text-base text-gray-200 font-bold mb-2">
-                                        🏨 ${cleanRoomTitle} • Номер №${b.room_number} ${guestsCountText ? '• ' + guestsCountText : ''}
-                                    </div>
-
-                                    <div class="bg-darkBg/80 p-4 rounded-xl border border-gray-800 space-y-2 mb-3 text-base">
-                                        <div class="text-white font-semibold"><i class="fa-regular fa-calendar mr-2 text-gray-400"></i>${formatDateUa(b.start_date)} - ${formatDateUa(b.end_date)}</div>
-                                        <div class="text-gray-300 font-semibold"><i class="fa-regular fa-clock mr-2 text-gray-400"></i>${statusInfo.timeHint}</div>
-                                    </div>
-
-                                    ${turnaroundTag}
-
-                                    <div class="flex gap-3 mt-4 pt-3 border-t border-gray-800">
-                                        <a href="tel:${b.guest_phone}" onclick="event.stopPropagation()" class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-center text-base transition-all flex items-center justify-center gap-2">
-                                            <i class="fa-solid fa-phone text-lg"></i> Позвонить гостю
-                                        </a>
-                                        <button type="button" ${bDataAttr} class="booking-details-btn py-3.5 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-base border border-gray-700 transition-all cursor-pointer">
-                                            Детали
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
-                        });
-                        mobileListContainer.innerHTML = mHtml;
-                    }
-                }
-            }
-
-            document.addEventListener('click', function(e) {
-                const trigger = e.target.closest('.matrix-cell[data-booking], .booking-details-btn[data-booking]');
-                if (!trigger) return;
-                const raw = trigger.getAttribute('data-booking');
-                if (!raw) return;
-                try {
-                    window.openBookingModal(JSON.parse(raw));
-                } catch (err) {
-                    console.error('Ошибка открытия брони:', err);
-                }
-            });
-
-            window.openBookingModal = function(bookingObj) {
-                if (typeof bookingObj === 'string') bookingObj = JSON.parse(bookingObj);
-                currentBookingToDelete = bookingObj;
-                resetDeleteConfirmationState();
-
-                const todayIso = getTodayIsoString();
-                const statusInfo = getBookingStatusInfo(bookingObj, todayIso);
-                const hasUbd = isBookingUbd(bookingObj);
-                const hasMeals = isBookingMeals(bookingObj);
-                const isAdminBooking = isAdminSourceBooking(bookingObj);
-                const cleanRoomTitle = stripSourceMarkerFromRoomType(bookingObj.room_type);
-
-                let matchedNext = null;
-                if (globalBookingsCache && globalBookingsCache.length > 0) {
-                    matchedNext = globalBookingsCache.find(b => {
-                        return b.id !== bookingObj.id &&
-                               normalizeRoomCategory(b.room_type) === normalizeRoomCategory(bookingObj.room_type) &&
-                               String(b.room_number) === String(bookingObj.room_number) &&
-                               b.start_date === bookingObj.end_date;
-                    });
-                }
-
-                const softStatusMap = {
-                    living: {
-                        border: 'border-gray-700/90',
-                        iconWrap: 'bg-darkBg border-gray-700 text-emerald-400',
-                        pill: 'bg-emerald-950/70 text-emerald-300 border border-emerald-800/60'
-                    },
-                    checkout: {
-                        border: 'border-gray-700/90',
-                        iconWrap: 'bg-darkBg border-gray-700 text-sky-300',
-                        pill: 'bg-sky-950/70 text-sky-300 border border-sky-800/60'
-                    },
-                    booked: {
-                        border: 'border-gray-700/90',
-                        iconWrap: 'bg-darkBg border-gray-700 text-amber-300',
-                        pill: 'bg-amber-950/60 text-amber-200 border border-amber-800/60'
-                    },
-                    past: {
-                        border: 'border-gray-800',
-                        iconWrap: 'bg-darkBg border-gray-800 text-gray-400',
-                        pill: 'bg-gray-800 text-gray-300 border border-gray-700'
-                    }
-                };
-
-                const softStyle = softStatusMap[statusInfo.type] || softStatusMap.booked;
-
-                bookingModalBox.className = `bg-cardBg border ${softStyle.border} rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto`;
-                bookingModalIconWrap.className = `w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl ${softStyle.iconWrap}`;
-                bookingModalStatusPill.className = `inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 ${softStyle.pill}`;
-                bookingModalStatusPill.textContent = statusInfo.label;
-
-                if (bookingModalSourcePill) {
-                    bookingModalSourcePill.className = isAdminBooking
-                        ? 'inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 bg-amber-950/70 text-amber-300 border border-amber-800/60'
-                        : 'inline-block text-[11px] font-bold px-2.5 py-0.5 rounded mt-1 bg-cyan-950/70 text-cyan-300 border border-cyan-800/60';
-                    bookingModalSourcePill.textContent = isAdminBooking ? 'Админское бронирование' : 'Клиент (сайт)';
-                }
-
-                const total = Number(bookingObj.total_price || 0);
-                const prepay = Number(bookingObj.prepay_price || 0);
-                const dueOnArrival = Math.max(0, total - prepay);
-                const totalNights = getDaysDiff(bookingObj.start_date, bookingObj.end_date);
-
-                const parsedGuestsFromTag = cleanRoomTitle && cleanRoomTitle.match(/\((\d+)\s*ос\./);
-                const guestCount = Number(bookingObj.guest_count) || (parsedGuestsFromTag ? Number(parsedGuestsFromTag[1]) : 2);
-                const guestsText = bookingObj.guest_count || parsedGuestsFromTag ? `${guestCount} гостей` : 'Не указано';
-
-                const isShortStay = totalNights > 0 && totalNights < LONG_STAY_NIGHTS_THRESHOLD;
-                const shortStayPerNight = isShortStay ? getShortStayNightSurcharge(cleanRoomTitle) : 0;
-                const shortStayTotal = shortStayPerNight * totalNights;
-
-                const hasStoredMealsPrice = bookingObj.meals_price !== undefined && bookingObj.meals_price !== null && Number(bookingObj.meals_price) > 0;
-                const hasStoredRoomPrice = bookingObj.room_price !== undefined && bookingObj.room_price !== null && Number(bookingObj.room_price) > 0;
-
-                const mealsSum = hasStoredMealsPrice
-                    ? Number(bookingObj.meals_price)
-                    : (hasMeals ? calculateMealsTotal(totalNights, guestCount).total : 0);
-
-                const roomSum = hasStoredRoomPrice
-                    ? Number(bookingObj.room_price)
-                    : Math.max(0, total - mealsSum);
-
-                const baseStayWithoutShortStay = Math.max(0, roomSum - shortStayTotal);
-                const ubdDiscountShown = hasUbd ? Math.round(baseStayWithoutShortStay * 0.10) : 0;
-
-                const optionBanners = [];
-                optionBanners.push(`
-                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasMeals ? 'border-emerald-700/50' : 'border-gray-800'} flex items-center gap-3 text-white">
-                        <span class="text-lg">${hasMeals ? '🍽️' : '—'}</span>
-                        <div class="font-semibold ${hasMeals ? 'text-emerald-300' : 'text-gray-300'} text-sm">3-разовое питание (1 день, при заезде): ${hasMeals ? 'ДА' : 'нет'}</div>
-                    </div>
-                `);
-                optionBanners.push(`
-                    <div class="p-3 rounded-xl bg-darkBg/90 border ${hasUbd ? 'border-amber-700/50' : 'border-gray-800'} flex items-center gap-3 text-white">
-                        <span class="text-lg">${hasUbd ? '🛡️' : '—'}</span>
-                        <div class="font-semibold ${hasUbd ? 'text-amber-300' : 'text-gray-300'} text-sm">УБД (скидка -10%): ${hasUbd ? 'ДА' : 'нет'}</div>
-                    </div>
-                `);
-                const optionsModalHtml = `<div class="space-y-2">${optionBanners.join('')}</div>`;
-
-                let immediateCheckinHtml = '';
-                if (matchedNext) {
-                    const nextDataAttr = encodeBookingDataAttr(matchedNext);
-                    const nextMealBadge = isBookingMeals(matchedNext) ? '🍽️ Еда (1 д.): ДА' : 'Еда: нет';
-                    const nextUbdBadge = isBookingUbd(matchedNext) ? '🛡️ УБД: ДА' : '';
-                    immediateCheckinHtml = `
-                        <div class="p-4 rounded-2xl bg-darkBg/90 text-white border border-gray-700 text-sm sm:text-base font-semibold mt-3 space-y-2">
-                            <div class="flex items-center space-x-2 font-bold text-gray-200">
-                                <span class="px-2 py-0.5 rounded bg-gray-800 text-white font-bold text-xs border border-gray-600">↑/↓</span>
-                                <span>Смена гостей в один день:</span>
-                            </div>
-                            <button type="button" ${nextDataAttr} class="booking-details-btn w-full text-left bg-cardBg hover:bg-gray-800/80 border border-gray-700 p-3.5 rounded-xl text-white transition-all flex flex-col gap-2 cursor-pointer">
-                                <div class="flex items-center justify-between gap-2 flex-wrap">
-                                    <span class="text-base font-bold text-white flex items-center"><i class="fa-solid fa-user mr-2 text-gray-400"></i>${matchedNext.guest_name}</span>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-darkBg text-gray-200 border border-gray-700">${nextMealBadge}</span>
-                                        ${nextUbdBadge ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-darkBg text-amber-300 border border-amber-800/60">${nextUbdBadge}</span>` : ''}
-                                    </div>
-                                </div>
-                                <div class="text-sm text-gray-300 font-medium flex items-center bg-darkBg/70 px-3 py-2 rounded-lg border border-gray-800">
-                                    <i class="fa-regular fa-calendar mr-2 text-gray-400"></i>Заезд: ${formatDateUa(matchedNext.start_date)} — Выезд: ${formatDateUa(matchedNext.end_date)}
-                                </div>
-                            </button>
-                        </div>
-                    `;
-                }
-
-                detailsContent.innerHTML = `
-                    <div class="p-3.5 rounded-xl bg-darkBg/90 border border-gray-800 text-center">
-                        <div class="text-xs text-gray-400 uppercase tracking-wider mb-0.5">Текущий статус</div>
-                        <div class="text-base font-bold text-white">${statusInfo.timeHint}</div>
-                    </div>
-
-                    ${optionsModalHtml}
-
-                    <div class="space-y-2.5 pt-1 text-sm sm:text-base">
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Тип записи:</span> <span class="text-white font-semibold text-right">${isAdminBooking ? 'Админское бронирование' : 'Клиент (сайт)'}</span></div>
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Гость:</span> <span class="text-white font-semibold text-right">${bookingObj.guest_name}</span></div>
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Телефон:</span> <a href="tel:${bookingObj.guest_phone}" class="text-gray-200 hover:text-white font-semibold underline">${bookingObj.guest_phone}</a></div>
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold text-right">${cleanRoomTitle} (№${bookingObj.room_number})</span></div>
-                        <div class="flex justify-between gap-4"><span class="text-gray-400">Количество гостей:</span> <span class="text-white font-semibold">${guestsText}</span></div>
-                    </div>
-
-                    <div class="border-t border-gray-800 pt-3 space-y-2 text-sm sm:text-base">
-                        <div class="flex justify-between"><span class="text-gray-400">Заезд (с 10:20):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.start_date)}</span></div>
-                        <div class="flex justify-between"><span class="text-gray-400">Выезд (до 10:00):</span> <span class="text-white font-semibold">${formatDateUa(bookingObj.end_date)}</span></div>
-                        <div class="flex justify-between"><span class="text-gray-400">Всего ночей:</span> <span class="text-white font-semibold">${totalNights}</span></div>
-                    </div>
-
-                    ${immediateCheckinHtml}
-
-                    <div class="border-t border-gray-800 pt-3.5 space-y-2.5 bg-darkBg/90 p-4 rounded-xl border border-gray-800 text-sm sm:text-base">
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Проживание (${totalNights} ночей):</span>
-                            <span class="text-white font-semibold">${roomSum.toLocaleString()} ₴</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Короткий заїзд (${isShortStay ? `+${shortStayPerNight} ₴ × ${totalNights} н.` : 'от 4 ночей без доплаты'}):</span>
-                            <span class="${shortStayTotal > 0 ? 'text-priceYellow font-bold' : 'text-gray-400 font-semibold'}">${shortStayTotal > 0 ? '+' : ''}${shortStayTotal.toLocaleString()} ₴</span>
-                        </div>
-                        ${hasUbd ? `
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Скидка УБД (-10%):</span>
-                            <span class="text-amber-300 font-semibold">-${ubdDiscountShown.toLocaleString()} ₴</span>
-                        </div>` : ''}
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Еда (1 день, при заезде):</span>
-                            <span class="${hasMeals ? 'text-emerald-300 font-semibold' : 'text-gray-400 font-semibold'}">${mealsSum.toLocaleString()} ₴</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
-                            <span class="text-white font-bold">Общая сумма:</span>
-                            <span class="text-white font-bold text-lg">${total.toLocaleString()} ₴</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Предоплата:</span>
-                            <span class="text-white font-semibold text-base">${prepay.toLocaleString()} ₴</span>
-                        </div>
-                        <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
-                            <span class="text-amber-300 font-bold">К оплате при заезде:</span>
-                            <span class="text-amber-300 font-extrabold text-xl">${dueOnArrival.toLocaleString()} ₴</span>
-                        </div>
-                    </div>
-                `;
-
-                bookingModal.classList.remove('hidden');
-                bookingModal.classList.add('flex');
-            };
-
-            const openAdminCreateModalBtn = document.getElementById('openAdminCreateModalBtn');
-            const adminCreateModal = document.getElementById('adminCreateBookingModal');
-            const closeAdminCreateTopX = document.getElementById('closeAdminCreateTopX');
-            const cancelAdminCreateBtn = document.getElementById('cancelAdminCreateBtn');
-            const saveAdminBookingBtn = document.getElementById('saveAdminBookingBtn');
-
-            const adminRoomTypeEl = document.getElementById('adminRoomType');
-            const adminRoomNumberEl = document.getElementById('adminRoomNumber');
-            const adminStartDateEl = document.getElementById('adminStartDate');
-            const adminEndDateEl = document.getElementById('adminEndDate');
-            const adminGuestCountEl = document.getElementById('adminGuestCount');
-            const adminGuestNameEl = document.getElementById('adminGuestName');
-            const adminGuestPhoneEl = document.getElementById('adminGuestPhone');
-            const adminIncludeMealsEl = document.getElementById('adminIncludeMeals');
-            const adminIncludeUbdEl = document.getElementById('adminIncludeUbd');
-            const adminUbdWrapEl = document.getElementById('adminUbdWrap');
-            const adminCalcNightsEl = document.getElementById('adminCalcNights');
-            const adminCalcTotalTextEl = document.getElementById('adminCalcTotalText');
-            const adminTotalPriceInputEl = document.getElementById('adminTotalPriceInput');
-            const adminPrepayPriceInputEl = document.getElementById('adminPrepayPriceInput');
-
-            const ADMIN_ROOM_COUNTS = {
-                '2-х місний номер': 2,
-                '3-х місний номер': 6,
-                '4-х місний номер': 6,
-                'номер люкс': 4
-            };
-
-            function syncAdminRoomOptions() {
-                const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
-                const roomName = adminRoomTypeEl.value;
-                const normCat = normalizeRoomCategory(roomName);
-                const count = ADMIN_ROOM_COUNTS[normCat] || 2;
-                const maxGuests = parseInt(selectedOpt.getAttribute('data-max') || '4', 10);
-
-                adminRoomNumberEl.innerHTML = '<option value="auto">Авто (любой свободный)</option>';
-                for (let i = 1; i <= count; i++) {
-                    const opt = document.createElement('option');
-                    opt.value = String(i);
-                    opt.textContent = `№${i}`;
-                    adminRoomNumberEl.appendChild(opt);
-                }
-
-                adminGuestCountEl.max = String(maxGuests);
-                if (parseInt(adminGuestCountEl.value, 10) > maxGuests) {
-                    adminGuestCountEl.value = String(maxGuests);
-                }
-
-                if (normCat === 'номер люкс') {
-                    adminIncludeUbdEl.checked = false;
-                    adminIncludeUbdEl.disabled = true;
-                    adminUbdWrapEl.classList.add('opacity-45', 'cursor-not-allowed');
-                } else {
-                    adminIncludeUbdEl.disabled = false;
-                    adminUbdWrapEl.classList.remove('opacity-45', 'cursor-not-allowed');
-                }
-
-                recalcAdminCreatePrice();
-            }
-
-            let adminCalculatedBreakdown = { roomSum: 0, mealsSum: 0, total: 0 };
-
-            function recalcAdminCreatePrice() {
-                const sVal = adminStartDateEl.value;
-                const eVal = adminEndDateEl.value;
-                if (!sVal || !eVal || eVal <= sVal) {
-                    adminCalcNightsEl.textContent = '0';
-                    adminCalcTotalTextEl.textContent = '0 ₴';
-                    adminTotalPriceInputEl.value = '0';
-                    adminCalculatedBreakdown = { roomSum: 0, mealsSum: 0, total: 0 };
-                    return;
-                }
-
-                const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
-                const baseRate = parseInt(selectedOpt.getAttribute('data-price') || '800', 10);
-                const roomName = adminRoomTypeEl.value;
-                const guestCount = Math.max(1, parseInt(adminGuestCountEl.value || '2', 10));
-                const hasMeals = adminIncludeMealsEl.checked;
-                const hasUbd = adminIncludeUbdEl.checked && normalizeRoomCategory(roomName) !== 'номер люкс';
-
-                const startObj = new Date(sVal + 'T00:00:00');
-                const endObj = new Date(eVal + 'T00:00:00');
-                const pricing = calculateStayPricing(startObj, endObj, baseRate, roomName, guestCount);
-
-                const roomSum = pricing.roomStaySum;
-                const shortStaySum = pricing.shortStaySurchargeTotal;
-                const ubdDiscount = hasUbd ? Math.round(roomSum * 0.10) : 0;
-                const finalRoomSum = roomSum + shortStaySum - ubdDiscount;
-                const mealsSum = hasMeals ? calculateMealsTotal(pricing.nights, guestCount).total : 0;
-                const total = finalRoomSum + mealsSum;
-
-                adminCalculatedBreakdown = { roomSum: finalRoomSum, mealsSum, total };
-                adminCalcNightsEl.textContent = String(pricing.nights);
-                adminCalcTotalTextEl.textContent = `${total.toLocaleString()} ₴`;
-                adminTotalPriceInputEl.value = String(total);
-            }
-
-            function openAdminCreateModal() {
-                const today = new Date();
-                const tomorrow = new Date(today);
-                tomorrow.setDate(tomorrow.getDate() + 1);
-
-                const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-                adminStartDateEl.value = toIso(today);
-                adminEndDateEl.value = toIso(tomorrow);
-                adminGuestNameEl.value = '';
-                adminGuestPhoneEl.value = '';
-                adminIncludeMealsEl.checked = false;
-                adminIncludeUbdEl.checked = false;
-                adminPrepayPriceInputEl.value = '0';
-
-                syncAdminRoomOptions();
-                adminCreateModal.classList.remove('hidden');
-                adminCreateModal.classList.add('flex');
-            }
-
-            function closeAdminCreateModal() {
-                adminCreateModal.classList.add('hidden');
-                adminCreateModal.classList.remove('flex');
-            }
-
-            if (openAdminCreateModalBtn) openAdminCreateModalBtn.addEventListener('click', openAdminCreateModal);
-            if (closeAdminCreateTopX) closeAdminCreateTopX.addEventListener('click', closeAdminCreateModal);
-            if (cancelAdminCreateBtn) cancelAdminCreateBtn.addEventListener('click', closeAdminCreateModal);
-
-            if (adminRoomTypeEl) adminRoomTypeEl.addEventListener('change', syncAdminRoomOptions);
-            if (adminStartDateEl) adminStartDateEl.addEventListener('change', recalcAdminCreatePrice);
-            if (adminEndDateEl) adminEndDateEl.addEventListener('change', recalcAdminCreatePrice);
-            if (adminGuestCountEl) adminGuestCountEl.addEventListener('input', recalcAdminCreatePrice);
-            if (adminIncludeMealsEl) adminIncludeMealsEl.addEventListener('change', recalcAdminCreatePrice);
-            if (adminIncludeUbdEl) adminIncludeUbdEl.addEventListener('change', recalcAdminCreatePrice);
-
-            function isSpecificRoomFree(roomCategory, roomNum, startIso, endIso, existingBookings) {
-                const targetCat = normalizeRoomCategory(roomCategory);
-                let cursor = new Date(startIso + 'T00:00:00');
-                const endMs = new Date(endIso + 'T00:00:00').getTime();
-
-                while (cursor.getTime() < endMs) {
-                    const y = cursor.getFullYear();
-                    const m = String(cursor.getMonth() + 1).padStart(2, '0');
-                    const d = String(cursor.getDate()).padStart(2, '0');
-                    const dayStr = `${y}-${m}-${d}`;
-
-                    const busy = existingBookings.some(b => {
-                        return normalizeRoomCategory(b.room_type) === targetCat &&
-                               String(b.room_number) === String(roomNum) &&
-                               dayStr >= b.start_date && dayStr < b.end_date;
-                    });
-                    if (busy) return false;
-                    cursor.setDate(cursor.getDate() + 1);
-                }
-                return true;
-            }
-
-            if (saveAdminBookingBtn) {
-                saveAdminBookingBtn.addEventListener('click', async () => {
-                    const roomName = adminRoomTypeEl.value;
-                    const normCat = normalizeRoomCategory(roomName);
-                    const chosenRoom = adminRoomNumberEl.value;
-                    const startIso = adminStartDateEl.value;
-                    const endIso = adminEndDateEl.value;
-                    const guestCount = Math.max(1, parseInt(adminGuestCountEl.value || '2', 10));
-                    const gName = adminGuestNameEl.value.trim();
-                    const gPhone = adminGuestPhoneEl.value.trim() || 'Не указан';
-                    const hasMeals = adminIncludeMealsEl.checked;
-                    const hasUbd = adminIncludeUbdEl.checked && normCat !== 'номер люкс';
-                    const totalPrice = Math.max(0, parseInt(adminTotalPriceInputEl.value || '0', 10));
-                    const prepayPrice = Math.max(0, parseInt(adminPrepayPriceInputEl.value || '0', 10));
-
-                    if (!startIso || !endIso || endIso <= startIso) {
-                        showCustomNotice({
-                            title: 'Проверьте даты',
-                            message: 'Дата выезда должна быть позже даты заезда.',
-                            type: 'warning'
-                        });
-                        return;
-                    }
-                    if (!gName) {
-                        showCustomNotice({
-                            title: 'Укажите имя гостя',
-                            message: 'Введите имя или пометку для бронирования.',
-                            type: 'warning'
-                        });
-                        return;
-                    }
-
-                    saveAdminBookingBtn.disabled = true;
-                    saveAdminBookingBtn.textContent = 'Сохранение...';
-
-                    try {
-                        if (!supabaseClient) throw new Error('Supabase client not initialized');
-
-                        const { data: existingBookings, error: fetchError } = await supabaseClient
-                            .from('bookings')
-                            .select('room_number, start_date, end_date, status, room_type');
-
-                        if (fetchError) throw fetchError;
-                        const activeBookings = (existingBookings || []).filter(b => b.status !== 'cancelled');
-
-                        const maxRooms = ADMIN_ROOM_COUNTS[normCat] || 2;
-                        let assignedRoom = null;
-
-                        if (chosenRoom === 'auto') {
-                            for (let r = 1; r <= maxRooms; r++) {
-                                if (isSpecificRoomFree(roomName, r, startIso, endIso, activeBookings)) {
-                                    assignedRoom = r;
-                                    break;
-                                }
-                            }
-                            if (!assignedRoom) {
-                                showCustomNotice({
-                                    title: 'Нет свободных номеров',
-                                    message: `Все номера категории «${roomName}» заняты на выбранные даты.`,
-                                    type: 'error'
-                                });
-                                return;
-                            }
-                        } else {
-                            const rNum = parseInt(chosenRoom, 10);
-                            if (!isSpecificRoomFree(roomName, rNum, startIso, endIso, activeBookings)) {
-                                showCustomNotice({
-                                    title: `Номер №${rNum} занят`,
-                                    message: `В категории «${roomName}» номер №${rNum} уже занят на эти даты. Выберите другой номер или «Авто».`,
-                                    type: 'error'
-                                });
-                                return;
-                            }
-                            assignedRoom = rNum;
-                        }
-
-                        const selectedOpt = adminRoomTypeEl.options[adminRoomTypeEl.selectedIndex];
-                        const baseRate = parseInt(selectedOpt.getAttribute('data-price') || '800', 10);
-                        const pricing = calculateStayPricing(new Date(startIso + 'T00:00:00'), new Date(endIso + 'T00:00:00'), baseRate, roomName, guestCount);
-
-                        const tags = [];
-                        if (pricing.isShortStay && pricing.shortStaySurchargeTotal > 0) tags.push('короткий заїзд');
-                        if (hasMeals) tags.push(`+ харчування на 1 день (${guestCount} ос.)`);
-                        if (hasUbd) tags.push('+ УБД');
-                        const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')}) [Админское бронирование]` : `${roomName} [Админское бронирование]`;
-
-                        const savedMealsPrice = hasMeals ? adminCalculatedBreakdown.mealsSum : 0;
-                        const savedRoomPrice = hasMeals
-                            ? Math.max(0, totalPrice - savedMealsPrice)
-                            : totalPrice;
-
-                        const payload = {
-                            room_type: roomTypeWithTags,
-                            room_number: assignedRoom,
-                            start_date: startIso,
-                            end_date: endIso,
-                            guest_name: gName,
-                            guest_phone: gPhone,
-                            guest_count: guestCount,
-                            room_price: savedRoomPrice,
-                            meals_price: savedMealsPrice,
-                            has_meals: hasMeals,
-                            has_ubd: hasUbd,
-                            booking_source: 'admin',
-                            total_price: totalPrice,
-                            prepay_price: prepayPrice,
-                            status: 'new'
-                        };
-
-                        let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
-                        if (insertError && (insertError.code === '42703' || insertError.code === 'PGRST204')) {
-                            const { guest_count, room_price, meals_price, has_meals, has_ubd, booking_source, ...fallbackPayload } = payload;
-                            const retry = await supabaseClient.from('bookings').insert([fallbackPayload]);
-                            insertError = retry.error;
-                        }
-
-                        if (insertError) throw insertError;
-
-                        closeAdminCreateModal();
-                        loadMatrixData();
-                        showCustomNotice({
-                            title: 'Бронь добавлена',
-                            message: `Гость ${gName} записан в ${roomName} (№${assignedRoom}) как «Админское бронирование». Предоплата: ${prepayPrice.toLocaleString()} ₴.`,
-                            type: 'success'
-                        });
-                    } catch (err) {
-                        console.error('Admin booking save error:', err);
-                        showCustomNotice({
-                            title: 'Ошибка сохранения',
-                            message: 'Не удалось добавить бронь в базу данных.',
-                            type: 'error'
-                        });
-                    } finally {
-                        saveAdminBookingBtn.disabled = false;
-                        saveAdminBookingBtn.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i>Сохранить бронь';
-                    }
-                });
-            }
-
-            prevBtn.addEventListener('click', () => {
-                currentViewDate.setMonth(currentViewDate.getMonth() - 1);
-                loadMatrixData();
-            });
-
-            nextBtn.addEventListener('click', () => {
-                currentViewDate.setMonth(currentViewDate.getMonth() + 1);
-                loadMatrixData();
-            });
-
-            loadMatrixData();
-
-            if (supabaseClient) {
-                try {
-                    supabaseClient
-                        .channel('public:bookings')
-                        .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, payload => {
-                            console.log('Realtime change received:', payload);
-                            loadMatrixData();
-                        })
-                        .subscribe();
-                } catch (e) {
-                    console.warn('Realtime subscription warning:', e);
-                }
-            }
-
-            setInterval(() => {
-                loadMatrixData();
-            }, 5000);
-        });
     </script>
 
     <!-- OneSignal Web Push SDK для адміна -->
