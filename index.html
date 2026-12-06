@@ -465,9 +465,9 @@
                         <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
                             <i class="fa-solid fa-utensils"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Комплексне харчування</h3>
+                        <h3 class="text-xl font-bold text-white mb-3">Комплексне харчування (на 1 день)</h3>
                         <p class="text-white text-sm mb-4 leading-relaxed">
-                            Повноцінне триразове домашнє харчування у нашому кафе зі свіжих, домашніх продуктів.
+                            Можна взяти пакет триразового домашнього харчування <strong>на 1 день (при заїзді)</strong>, а далі обирати страви в кафе або на місці за бажанням.
                         </p>
 
                         <!-- Плашка про дітей -->
@@ -504,11 +504,11 @@
                         
                         <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
                             <div class="flex justify-between items-center text-sm font-bold">
-                                <span class="text-white">Комплексне харчування (150 + 250 + 200):</span>
-                                <span class="text-priceYellow text-lg font-black">600 ₴ <span class="text-xs text-white font-normal">/ ніч за особу</span></span>
+                                <span class="text-white">Комплекс на 1 день (150 + 250 + 200):</span>
+                                <span class="text-priceYellow text-lg font-black">600 ₴ <span class="text-xs text-white font-normal">/ 1 день за особу</span></span>
                             </div>
                             <div class="text-xs text-white pt-1.5 border-t border-gray-800/40">
-                                У день виїзду (до 10:00) сніданок - 150 ₴ за особу.
+                                Оформлюється на 1 день при заїзді (не множиться на всі ночі автоматично). Наступні дні — за бажанням у кафе.
                             </div>
                         </div>
                     </div>
@@ -698,13 +698,13 @@
                         </div>
                     </div>
 
-                    <!-- КОМПАКТНІ КНОПКИ ОПЦІЙ: ХАРЧУВАННЯ ТА УБД -->
+                    <!-- КОМПАКТНІ КНОПКИ ОПЦІЙ: ХАРЧУВАННЯ (НА 1 ДЕНЬ ПРИ ЗАЇЗДІ) ТА УБД -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 max-w-2xl mx-auto">
                         <label class="flex items-center gap-2.5 bg-darkBg border border-gray-700/90 hover:border-accentCyan/70 rounded-xl px-3.5 py-2.5 cursor-pointer transition-all">
                             <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-0 bg-cardBg cursor-pointer flex-shrink-0">
                             <span class="text-xs leading-snug select-none">
-                                <span class="text-white font-bold block">Харчування</span>
-                                <span class="text-priceYellow font-bold whitespace-nowrap">600 ₴</span> <span class="text-white">/ ніч • виїзд: сніданок 150 ₴</span>
+                                <span class="text-white font-bold block">3-разове харчування (1 день, при заїзді)</span>
+                                <span class="text-priceYellow font-bold whitespace-nowrap">600 ₴</span> <span class="text-white">/ особа • далі за бажанням на місці</span>
                             </span>
                         </label>
 
@@ -821,7 +821,7 @@
                 </div>
                 <div class="flex items-center space-x-1.5">
                     <span>🍽️</span>
-                    <span>Комплексная еда</span>
+                    <span>Еда (1 день)</span>
                 </div>
                 <div class="flex items-center space-x-1.5">
                     <span>🛡️</span>
@@ -1357,7 +1357,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <label class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
                         <input type="checkbox" id="adminIncludeMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
-                        <span class="text-xs text-white font-semibold">🍽️ Комплексная еда (600 ₴/ніч)</span>
+                        <span class="text-xs text-white font-semibold">🍽️ Еда на 1 день (600 ₴/ос.)</span>
                     </label>
                     <label id="adminUbdWrap" class="flex items-center gap-2.5 bg-darkBg border border-gray-800 rounded-xl px-3.5 py-2.5 cursor-pointer">
                         <input type="checkbox" id="adminIncludeUbd" class="w-4 h-4 rounded border-gray-600 text-accentCyan bg-cardBg">
@@ -1490,8 +1490,8 @@
             });
         }
 
-        const FULL_MEAL_NIGHT_RATE = 600;
-        const EXIT_BREAKFAST_RATE = 150;
+        // Трёхразовое комплексное питание на 1 день (при заезде): 600 ₴ за гостя разово
+        const FULL_MEAL_ONE_DAY_PER_GUEST = 600;
         const LONG_STAY_NIGHTS_THRESHOLD = 4;
         const LUXE_FOUR_GUESTS_NIGHTLY_SURCHARGE = 500;
 
@@ -1537,17 +1537,15 @@
             };
         }
 
+        // Расчёт пакета комплексного питания строго на 1 день (при заезде)
         function calculateMealsTotal(nights, guestCount) {
             const guests = Math.max(1, parseInt(guestCount, 10) || 1);
-            if (nights <= 0) return { total: 0, nights: 0, guests, nightsSum: 0, exitBreakfastSum: 0 };
-            const nightsSum = nights * guests * FULL_MEAL_NIGHT_RATE;
-            const exitBreakfastSum = guests * EXIT_BREAKFAST_RATE;
+            if (nights <= 0) return { total: 0, days: 0, guests };
+            const total = guests * FULL_MEAL_ONE_DAY_PER_GUEST;
             return {
-                total: nightsSum + exitBreakfastSum,
-                nights,
-                guests,
-                nightsSum,
-                exitBreakfastSum
+                total,
+                days: 1,
+                guests
             };
         }
 
@@ -2118,7 +2116,7 @@
                 if (hasMeals) {
                     items.push({
                         key: 'meals',
-                        label: 'Харчування:',
+                        label: '3-разове харчування (1 день, при заїзді):',
                         amount: mealsSum,
                         valueHtml: `<span class="text-priceYellow font-bold">${mealsSum.toLocaleString()} ₴</span>`
                     });
@@ -2319,7 +2317,7 @@
 
                     const tags = [];
                     if (pricing.isShortStay && shortStaySum > 0) tags.push('короткий заїзд');
-                    if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
+                    if (hasMeals) tags.push(`+ харчування на 1 день (${guestCount} ос.)`);
                     if (hasUbd) tags.push('+ УБД');
                     const roomTypeWithTags = tags.length > 0 ? `${selectedRoomName} (${tags.join(', ')})` : selectedRoomName;
 
@@ -2528,7 +2526,7 @@
             function getBookingOptionBadgesHtml(b) {
                 const badges = [];
                 if (isBookingMeals(b)) {
-                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-emerald-700/50 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🍽️ Комплексная еда: ДА</span>`);
+                    badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-emerald-700/50 text-emerald-300 text-xs font-semibold px-2.5 py-1 rounded-lg">🍽️ Еда (1 день): ДА</span>`);
                 } else {
                     badges.push(`<span class="inline-flex items-center gap-1 bg-darkBg/95 border border-gray-800 text-gray-300 text-xs font-semibold px-2.5 py-1 rounded-lg">Комплексная еда: нет</span>`);
                 }
@@ -2688,7 +2686,7 @@
 
                 const formatOptSummary = (b) => {
                     const parts = [getBookingSourceLabel(b)];
-                    parts.push(isBookingMeals(b) ? 'Еда: ДА' : 'Еда: нет');
+                    parts.push(isBookingMeals(b) ? 'Еда (1 д.): ДА' : 'Еда: нет');
                     parts.push(isBookingUbd(b) ? 'УБД: ДА' : 'УБД: нет');
                     return parts.join(', ');
                 };
@@ -2879,9 +2877,9 @@
 
                             let turnaroundTag = '';
                             if (nextBooking) {
-                                const nextMealText = isBookingMeals(nextBooking) ? '🍽️ Комплексная еда: ДА' : 'Комплексная еда: нет';
+                                const nextMealText = isBookingMeals(nextBooking) ? '🍽️ Еда (1 д.): ДА' : 'Комплексная еда: нет';
                                 const nextUbdText = isBookingUbd(nextBooking) ? '🛡️ УБД: ДА' : 'УБД: нет';
-                                const currMealText = isBookingMeals(b) ? '🍽️ Комплексная еда: ДА' : 'Комплексная еда: нет';
+                                const currMealText = isBookingMeals(b) ? '🍽️ Еда (1 д.): ДА' : 'Комплексная еда: нет';
                                 const currUbdText = isBookingUbd(b) ? '🛡️ УБД: ДА' : 'УБД: нет';
                                 turnaroundTag = `
                                     <div class="mt-3 p-4 rounded-xl bg-darkBg/90 text-white border border-gray-700 space-y-2">
@@ -3047,7 +3045,7 @@
                 optionBanners.push(`
                     <div class="p-3 rounded-xl bg-darkBg/90 border ${hasMeals ? 'border-emerald-700/50' : 'border-gray-800'} flex items-center gap-3 text-white">
                         <span class="text-lg">${hasMeals ? '🍽️' : '—'}</span>
-                        <div class="font-semibold ${hasMeals ? 'text-emerald-300' : 'text-gray-300'} text-sm">Комплексная еда: ${hasMeals ? 'ДА' : 'нет'}</div>
+                        <div class="font-semibold ${hasMeals ? 'text-emerald-300' : 'text-gray-300'} text-sm">3-разовое питание (1 день, при заезде): ${hasMeals ? 'ДА' : 'нет'}</div>
                     </div>
                 `);
                 optionBanners.push(`
@@ -3061,7 +3059,7 @@
                 let immediateCheckinHtml = '';
                 if (matchedNext) {
                     const nextDataAttr = encodeBookingDataAttr(matchedNext);
-                    const nextMealBadge = isBookingMeals(matchedNext) ? '🍽️ Еда: ДА' : 'Еда: нет';
+                    const nextMealBadge = isBookingMeals(matchedNext) ? '🍽️ Еда (1 д.): ДА' : 'Еда: нет';
                     const nextUbdBadge = isBookingUbd(matchedNext) ? '🛡️ УБД: ДА' : '';
                     immediateCheckinHtml = `
                         <div class="p-4 rounded-2xl bg-darkBg/90 text-white border border-gray-700 text-sm sm:text-base font-semibold mt-3 space-y-2">
@@ -3124,7 +3122,7 @@
                             <span class="text-amber-300 font-semibold">-${ubdDiscountShown.toLocaleString()} ₴</span>
                         </div>` : ''}
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Харчування (еда):</span>
+                            <span class="text-gray-300">Еда (1 день, при заезде):</span>
                             <span class="${hasMeals ? 'text-emerald-300 font-semibold' : 'text-gray-400 font-semibold'}">${mealsSum.toLocaleString()} ₴</span>
                         </div>
                         <div class="flex justify-between items-center border-t border-gray-800 pt-2.5 mt-1">
@@ -3384,7 +3382,7 @@
 
                         const tags = [];
                         if (pricing.isShortStay && pricing.shortStaySurchargeTotal > 0) tags.push('короткий заїзд');
-                        if (hasMeals) tags.push(`+ харчування (${guestCount} ос.)`);
+                        if (hasMeals) tags.push(`+ харчування на 1 день (${guestCount} ос.)`);
                         if (hasUbd) tags.push('+ УБД');
                         const roomTypeWithTags = tags.length > 0 ? `${roomName} (${tags.join(', ')}) [Админское бронирование]` : `${roomName} [Админское бронирование]`;
 
