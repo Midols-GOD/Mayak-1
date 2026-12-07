@@ -14,7 +14,7 @@
     
     <!-- SEO-теги для пошукової видачі Google -->
     <title>База відпочинку Маяк Приморське, Одеська область</title>
-    <meta name="description" content="База відпочинку «Маяк» у с. Приморське (Одеська область). Сезон: травень — жовтень. Комфортні номери від 800 грн/ніч, кафе, мангал, умови на харчування. 3 хвилини до моря!">
+    <meta name="description" content="База відпочинку «Маяк» у с. Приморське (Одеська область). Комфортні номери від 800 грн/ніч, кафе, мангал, умови на харчування. 3 хвилини до моря!">
     <meta name="keywords" content="база відпочинку Маяк, база отдыха Маяк, Приморське відпочинок, Приморское базы отдыха, житло біля моря Одеська область, Маяк Приморське">
     
     <!-- Фавіконка -->
@@ -123,6 +123,7 @@
 
     <script>
         window.scrollTo(0, 0);
+        const IS_ADMIN_MODE = new URLSearchParams(window.location.search).get('admin') === '1';
     </script>
 
     <!-- НАВІГАЦІЯ (ШАПКА — ТІЛЬКИ НА ПЛАНШЕТАХ ТА ПК) -->
@@ -180,7 +181,7 @@
                     <i class="fa-solid fa-bed mr-2"></i>Подивитися номери
                 </a>
                 <a href="#booking-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cardBg/90 hover:bg-cardBg text-white border border-cyan-500/40 font-bold text-base backdrop-blur-md transition-all text-center shadow-lg">
-                    <i class="fa-solid fa-calendar-check mr-2 text-accentCyan"></i>Забронювати онлайн
+                    <i class="fa-solid fa-calendar-check mr-2 text-accentCyan"></i>Бронювання
                 </a>
             </div>
         </div>
@@ -191,7 +192,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
             <div>
                 <p class="text-white mb-4 leading-relaxed">
-                    <strong>Наша база відпочинку Маяк</strong> розташована у тихому курортному місці селі Приморське — ідеальному місці для спокійного сімейного відпочинку на узбережжі Чорного моря. Сезон роботи: <strong>травень — жовтень</strong>.
+                    <strong>Наша база відпочинку Маяк</strong> розташована у тихому курортному місці селі Приморське — ідеальному місці для спокійного сімейного відпочинку на узбережжі Чорного моря.
                 </p>
                 <p class="text-white mb-4 leading-relaxed">
                     <strong>Усе для вашого комфорту на одній території:</strong>
@@ -294,7 +295,12 @@
                             <p class="text-white text-base mb-6 leading-relaxed">Варіант для пари або двох друзів.</p>
                             
                             <div class="space-y-3 mb-6 text-base text-white border-t border-b border-gray-800 py-4">
-                                <div class="flex items-center"><i class="fa-solid fa-user text-accentCyan mr-3 text-base"></i><span>До 2 людей</span></div>
+                                <div class="flex items-center">
+                                    <span class="inline-flex items-center gap-1 text-accentCyan mr-3 text-base">
+                                        <i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span>До 2 людей</span>
+                                </div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Двоспальне ліжко</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі, стільці, тумбочки</span></div>
@@ -340,7 +346,12 @@
                             <p class="text-white text-base mb-6 leading-relaxed">Простий номер для невеликої родини або компанії.</p>
                             
                             <div class="space-y-3 mb-6 text-base text-white border-t border-b border-gray-800 py-4">
-                                <div class="flex items-center"><i class="fa-solid fa-user text-accentCyan mr-3 text-base"></i><span>До 3 людей</span></div>
+                                <div class="flex items-center">
+                                    <span class="inline-flex items-center gap-1 text-accentCyan mr-3 text-base">
+                                        <i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span>До 3 людей</span>
+                                </div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Спальні місця</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі</span></div>
@@ -386,7 +397,12 @@
                             <p class="text-white text-base mb-6 leading-relaxed">Практичний вибір для комфортного відпочинку компанією або великою родиною.</p>
                             
                             <div class="space-y-3 mb-6 text-base text-white border-t border-b border-gray-800 py-4">
-                                <div class="flex items-center"><i class="fa-solid fa-user text-accentCyan mr-3 text-base"></i><span>До 4 людей</span></div>
+                                <div class="flex items-center">
+                                    <span class="inline-flex items-center gap-1 text-accentCyan mr-3 text-base">
+                                        <i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span>До 4 людей</span>
+                                </div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Спальні місця</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Меблі, стільці</span></div>
@@ -432,7 +448,12 @@
                             <p class="text-white text-base mb-6 leading-relaxed">Просторий номер, оновлений ремонт, власний душ і туалет, є все необхідне для спокійного відпочинку.</p>
                             
                             <div class="space-y-3 mb-6 text-base text-white border-t border-b border-gray-800 py-4">
-                                <div class="flex items-center"><i class="fa-solid fa-user text-accentCyan mr-3 text-base"></i><span>До 4 людей</span></div>
+                                <div class="flex items-center">
+                                    <span class="inline-flex items-center gap-1 text-accentCyan mr-3 text-base">
+                                        <i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <span>До 4 людей</span>
+                                </div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Двоспальне ліжко, а також зручний диван</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-3 text-base"></i><span>Кондиціонер</span></div>
                                 <div class="flex items-center"><i class="fa-solid fa-bath text-accentCyan mr-3 text-base"></i><span>Власний санвузол та душ у номері</span></div>
@@ -534,10 +555,24 @@
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
-                <p class="text-sm text-gray-300">Сезон: <strong class="text-accentCyan">травень — жовтень</strong>.</p>
             </div>
 
             <div class="max-w-4xl mx-auto space-y-6">
+                <div id="bookingClosedBanner" class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-amber-500/40 shadow-2xl text-center space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-950/70 border border-amber-500/40 flex items-center justify-center text-amber-300 text-2xl mx-auto">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">Бронювання</h3>
+                    <p class="text-base text-white font-semibold max-w-xl mx-auto">
+                        Бронювання не працює, тому що база відпочинку зараз не працює.
+                    </p>
+                    <div class="pt-1">
+                        <button type="button" onclick="openCallAdminModal()" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-sm hover:opacity-95 transition-all cursor-pointer">
+                            <i class="fa-solid fa-phone mr-2"></i>Зв'язатися з адміністратором
+                        </button>
+                    </div>
+                </div>
+
                 <div id="calculator" class="bg-cardBg rounded-3xl p-6 sm:p-10 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Бронювання
@@ -763,8 +798,8 @@
                     <div class="w-14 h-14 rounded-xl bg-cyan-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
                         <i class="fa-solid fa-fish"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Сезон та риболовля</h3>
-                    <p class="text-white text-sm leading-relaxed">Сезон: <strong>травень — жовтень</strong>. Можна приїхати на риболовлю, спокійно відпочити біля води та переночувати в номерах.</p>
+                    <h3 class="text-xl font-bold text-white mb-3">Риболовля та відпочинок</h3>
+                    <p class="text-white text-sm leading-relaxed">Можна приїхати на риболовлю, спокійно відпочити біля води та переночувати в номерах.</p>
                 </div>
             </div>
         </div>
@@ -1039,7 +1074,6 @@
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Зв'яжіться з нами</h2>
                 <p class="text-white mb-2">Адміністратор: <strong class="text-white">Тамара Василівна</strong></p>
-                <p class="text-white mb-2">Сезон: <strong class="text-accentCyan">травень — жовтень</strong></p>
                 <p class="text-white mb-8">Готові уточнити деталі або є запитання щодо ціни? Телефонуйте нам!</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
                     <button type="button" onclick="openCallAdminModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-cyan-500/20 cursor-pointer">
@@ -1072,7 +1106,7 @@
 
     <!-- ФУТЕР -->
     <footer class="py-8 px-4 bg-darkBg border-t border-gray-900 text-center text-white text-sm mb-6 sm:mb-0">
-        <p>&copy; 2026 База відпочинку «Маяк» (Приморське, Одеська область). Сезон: травень — жовтень. Всі права захищені.</p>
+        <p>&copy; 2026 База відпочинку «Маяк» (Приморське, Одеська область). Всі права захищені.</p>
     </footer>
 
     <!-- МОДАЛЬНЕ ВІКНО ДЗВІНКА АДМІНІСТРАТОРУ -->
@@ -1146,6 +1180,18 @@
     </div>
 
     <script>
+        (function enforceBookingLockUnlessAdmin() {
+            const calculatorEl = document.getElementById('calculator');
+            const closedBannerEl = document.getElementById('bookingClosedBanner');
+            if (IS_ADMIN_MODE) {
+                if (closedBannerEl) closedBannerEl.classList.add('hidden');
+                if (calculatorEl) calculatorEl.classList.remove('hidden');
+            } else {
+                if (calculatorEl) calculatorEl.classList.add('hidden');
+                if (closedBannerEl) closedBannerEl.classList.remove('hidden');
+            }
+        })();
+
         function normalizeRoomCategory(rawType) {
             if (!rawType) return '';
             const cleaned = rawType
@@ -1871,6 +1917,15 @@
             }
 
             bookBtn.addEventListener('click', async function() {
+                if (!IS_ADMIN_MODE) {
+                    showCustomNotice({
+                        title: 'Бронювання',
+                        message: 'Бронювання не працює, тому що база відпочинку зараз не працює.',
+                        type: 'warning'
+                    });
+                    return;
+                }
+
                 if (!checkIn || !checkOut) {
                     showCustomNotice({
                         title: 'Оберіть дати',
