@@ -12,13 +12,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO-теги для пошукової видачі Google -->
-    <title>База відпочинку Маяк Приморське, Одеська область</title>
-    <meta name="description" content="База відпочинку «Маяк» у с. Приморське (Одеська область). Комфортні номери від 800 грн/ніч, кафе, мангал, умови на харчування. 3 хвилини до моря!">
-    <meta name="keywords" content="база відпочинку Маяк, база отдыха Маяк, Приморське відпочинок, Приморское базы отдыха, житло біля моря Одеська область, Маяк Приморське">
+    <!-- SEO-теги для пошукової видачі Google та ШІ -->
+    <title>База відпочинку «Маяк» у Приморському (Одеська область) — номери від 800 грн, 3 хв до моря</title>
+    <meta name="description" content="База відпочинку «Маяк» (вул. Курортна, с. Приморське, Одеська область). Номери на 2–4 особи та «Люкс» від 800 грн/ніч, власне кафе, мангал, 3 хвилини до пляжу.">
+    <meta name="robots" content="index, follow">
     
     <!-- Фавіконка -->
     <link rel="icon" type="image/jpeg" href="favicon.jpg">
+
+    <!-- Структуровані дані Schema.org (LodgingBusiness + FAQPage) для пошуковиків та ШІ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LodgingBusiness",
+          "name": "База відпочинку «Маяк»",
+          "alternateName": ["База отдыха Маяк Приморское", "Маяк Приморське"],
+          "description": "Сімейна база відпочинку у с. Приморське Одеської області (вул. Курортна) за 3 хвилини пішки від пляжу. 2-, 3-, 4-місні номери та номери «Люкс» від 800 грн/ніч, власне кафе з триразовим харчуванням, мангальна зона, парковка та безкоштовний Wi-Fi.",
+          "telephone": "+380935754668",
+          "priceRange": "800–1500 UAH",
+          "checkinTime": "10:20",
+          "checkoutTime": "10:00",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "вул. Курортна",
+            "addressLocality": "Приморське",
+            "addressRegion": "Одеська область",
+            "postalCode": "68350",
+            "addressCountry": "UA"
+          },
+          "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "3 хвилини до пляжу", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Кондиціонер у кожному номері", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Власне кафе та комплексне харчування", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Мангальна зона (барбекю)", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Парковка на території", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Безкоштовний Wi-Fi", "value": true }
+          ],
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "07:00",
+            "closes": "22:00"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Яка сума передоплати потрібна для підтвердження броні на базі відпочинку «Маяк»?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для підтвердження броні необхідно сплатити вартість однієї ночі проживання. Решту суми ви сплачуєте при заїзді."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Як працює ціна на харчування 540 грн замість 600 грн?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "При проживанні від 3 ночей комплексне триразове харчування коштує 540 грн/день на людину (-10%) для всієї родини. Онлайн бронюється 1-й день при заїзді, а на місці можна продовжити харчування на будь-яку кількість днів (від 3 днів за ціною 540 грн/день)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Де знаходяться туалети та душ для 2-х, 3-х та 4-х місних номерів?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "У 2-х, 3-х та 4-х місних номерах санвузла в кімнаті немає, туалети та душ розташовані на території бази. У номері «Люкс» є власний санвузол і душ."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Які умови проживання для дітей?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Діти до 2 років проживають безкоштовно (без надання окремого спального місця)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Чи є на території парковка для машин?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Так, парковка для машин є на території бази відпочинку «Маяк»."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Який час заїзду та виїзду на базі відпочинку «Маяк»?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Заїзд гостей здійснюється з 10:20 (сніданок з 9:00 до 13:00), а виїзд — до 10:00 годин ранку."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Який сезон роботи бази відпочинку «Маяк» у Приморському?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Сезон роботи бази відпочинку «Маяк» — з травня по жовтень."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -146,7 +256,7 @@
             <div class="flex items-center space-x-2 sm:space-x-3">
                 <a href="#" class="flex items-center space-x-3">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-white p-1 border border-cyan-500/40 shadow-lg shadow-cyan-500/30 flex items-center justify-center flex-shrink-0">
-                        <img src="LOGO.jpg" alt="Логотип Маяк" class="w-full h-full object-contain" onerror="this.src='logo.png'">
+                        <img src="LOGO.jpg" alt="Логотип бази відпочинку Маяк Приморське" class="w-full h-full object-contain" onerror="this.src='logo.png'">
                     </div>
                     <span class="text-lg sm:text-xl font-bold tracking-wider text-white">МАЯК</span>
                 </a>
@@ -174,20 +284,20 @@
 
     <!-- ГОЛОВНИЙ ЕКРАН (HERO) -->
     <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-10 md:pt-28 pb-16 px-4 overflow-hidden hero-dots bg-darkBg">
-        <img src="Улица 2.jpg" alt="База відпочинку Маяк Приморське" class="hidden md:block absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
+        <img src="Улица 2.jpg" alt="База відпочинку Маяк вул. Курортна Приморське" class="hidden md:block absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
         <div class="hidden md:block absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg z-0"></div>
         
         <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
             <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/85 border border-cyan-500/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-lg shadow-cyan-500/20">
-                <i class="fa-solid fa-anchor mr-1.5"></i> База відпочинку Маяк • Приморське, Одещина
+                <i class="fa-solid fa-anchor mr-1.5"></i> вул. Курортна • с. Приморське, Одеська область
             </div>
             
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight drop-shadow-xl">
-                МАЯК
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white mb-6 tracking-tight drop-shadow-xl leading-tight">
+                База відпочинку «Маяк» — Приморське, Одеська область
             </h1>
             
             <p class="text-base sm:text-xl text-white mb-10 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-md">
-                Сімейний відпочинок на Чорному морі у Приморське Одеська область. Комфортні номери, зелена територія, власне кафе та 3 хвилини до пляжу.
+                Сімейний відпочинок на Чорному морі за адресою вул. Курортна, с. Приморське. Комфортні номери від 800 грн/ніч, зелена територія, власне кафе та 3 хвилини пішки до пляжу.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -205,8 +315,9 @@
     <section id="about" class="py-20 px-4 bg-darkBg w-full pt-20 sm:pt-24">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
             <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">Про базу відпочинку «Маяк» у с. Приморське</h2>
                 <p class="text-white mb-4 leading-relaxed">
-                    <strong>Наша база відпочинку Маяк</strong> розташована у тихому курортному місці селі Приморське — ідеальному місці для спокійного сімейного відпочинку на узбережжі Чорного моря.
+                    <strong>База відпочинку «Маяк»</strong> розташована на вул. Курортній у селі Приморське (Одеська область, 68350) — у спокійній курортній зоні для сімейного відпочинку на узбережжі Чорного моря. Адміністратор бази — <strong>Тамара Василівна</strong> (<a href="tel:+380935754668" class="text-accentCyan hover:underline">+38 (093) 575-46-68</a>).
                 </p>
                 <p class="text-white mb-4 leading-relaxed">
                     <strong>Усе для вашого комфорту на одній території:</strong>
@@ -252,7 +363,7 @@
             
             <div class="relative">
                 <div class="rounded-2xl overflow-hidden photo-frame relative group h-80 sm:h-[500px] bg-cardBg flex items-center justify-center">
-                    <img id="about-slider-img" src="Улица 2.jpg" alt="Територія бази Маяк" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(aboutImages, aboutIndex.val)">
+                    <img id="about-slider-img" src="Улица 2.jpg" alt="Територія бази відпочинку Маяк Приморське" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(aboutImages, aboutIndex.val)">
                     
                     <button type="button" onclick="prevAboutSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
                         <i class="fa-solid fa-chevron-left"></i>
@@ -273,8 +384,8 @@
     <section id="rooms" class="py-20 px-4 bg-[#0c101c] w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">Наші номери</h2>
-                <p class="text-accentCyan text-base font-semibold mt-1"><i class="fa-solid fa-calendar-days mr-1.5"></i>Ціни на 2026 рік</p>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mb-4">Номери та ціни на базі «Маяк» (Приморське)</h2>
+                <p class="text-accentCyan text-base font-semibold mt-1"><i class="fa-solid fa-calendar-days mr-1.5"></i>Актуальні ціни на 2026 рік</p>
                 <p class="text-white text-sm mt-2">Кожен номер здається цілком. Діти до 2 років проживають безкоштовно (без надання окремого спального місця).</p>
             </div>
 
@@ -283,7 +394,7 @@
                 <!-- 2-Х МІСНИЙ НОМЕР -->
                 <div class="bg-cardBg rounded-3xl overflow-hidden border border-gray-800 flex flex-col shadow-2xl">
                     <div class="h-72 sm:h-80 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-2xl">
-                        <img id="double-slider-img" src="12 номеров.jpg" alt="2-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(doubleImages, doubleIndex.val)">
+                        <img id="double-slider-img" src="12 номеров.jpg" alt="2-х місний номер база Маяк Приморське" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(doubleImages, doubleIndex.val)">
                         
                         <button type="button" onclick="prevDoubleSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-90 group-hover:opacity-100 z-10 border border-cyan-500/30 shadow-lg">
                             <i class="fa-solid fa-chevron-left text-base"></i>
@@ -335,7 +446,7 @@
                 <!-- 3-Х МІСНИЙ НОМЕР -->
                 <div class="bg-cardBg rounded-3xl overflow-hidden border border-gray-800 flex flex-col shadow-2xl">
                     <div class="h-72 sm:h-80 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-2xl">
-                        <img id="triple-slider-img" src="3 номер.jpg" alt="3-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(tripleImages, tripleIndex.val)">
+                        <img id="triple-slider-img" src="3 номер.jpg" alt="3-х місний номер база Маяк Приморське" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(tripleImages, tripleIndex.val)">
                         
                         <button type="button" onclick="prevTripleSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-90 group-hover:opacity-100 z-10 border border-cyan-500/30 shadow-lg">
                             <i class="fa-solid fa-chevron-left text-base"></i>
@@ -388,7 +499,7 @@
                 <!-- 4-Х МІСНИЙ НОМЕР -->
                 <div class="bg-cardBg rounded-3xl overflow-hidden border border-gray-800 flex flex-col shadow-2xl">
                     <div class="h-72 sm:h-80 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-2xl">
-                        <img id="standard-slider-img" src="3 номер.jpg" alt="4-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(standardImages, standardIndex.val)">
+                        <img id="standard-slider-img" src="3 номер.jpg" alt="4-х місний номер база Маяк Приморське" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(standardImages, standardIndex.val)">
                         
                         <button type="button" onclick="prevStandardSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-90 group-hover:opacity-100 z-10 border border-cyan-500/30 shadow-lg">
                             <i class="fa-solid fa-chevron-left text-base"></i>
@@ -442,7 +553,7 @@
                 <!-- НОМЕР "ЛЮКС" -->
                 <div class="bg-cardBg rounded-3xl overflow-hidden border border-gray-800 flex flex-col shadow-2xl">
                     <div class="h-72 sm:h-80 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-2xl">
-                        <img id="improved-slider-img" src="1 номер Н.jpg" alt="Номер Люкс" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(improvedImages, improvedIndex.val)">
+                        <img id="improved-slider-img" src="1 номер Н.jpg" alt="Номер Люкс база Маяк Приморське" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(improvedImages, improvedIndex.val)">
                         
                         <button type="button" onclick="prevImprovedSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-90 group-hover:opacity-100 z-10 border border-cyan-500/30 shadow-lg">
                             <i class="fa-solid fa-chevron-left text-base"></i>
@@ -500,7 +611,7 @@
     <section id="promotions" class="py-20 px-4 bg-[#0d1322] border-t border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Харчування</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Харчування та кафе на базі «Маяк»</h2>
             </div>
 
             <div class="max-w-2xl mx-auto">
@@ -577,7 +688,7 @@
     <section id="booking-section" class="py-20 px-4 bg-darkBg border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання номерів у «Маяку»</h2>
             </div>
 
             <div class="max-w-4xl mx-auto space-y-6">
@@ -793,7 +904,7 @@
     <section id="services" class="py-20 px-4 bg-[#0c101c] border-t border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Наші послуги</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Послуги на базі відпочинку «Маяк»</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="p-8 rounded-2xl bg-cardBg border border-gray-800">
@@ -832,7 +943,7 @@
     <section id="advantages" class="py-20 px-4 bg-darkBg w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Чому обирають «Маяк»?</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Чому обирають базу «Маяк» у Приморському</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="p-6 rounded-2xl bg-cardBg border border-gray-800">
@@ -874,7 +985,7 @@
         <div class="max-w-4xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <div class="text-xs tracking-widest text-accentCyan uppercase mb-2">Допомога</div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Часто задавані питання (FAQ)</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Часті запитання про базу відпочинку «Маяк» (FAQ)</h2>
             </div>
 
             <div class="space-y-4">
@@ -956,7 +1067,7 @@
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-16">
                 <div class="text-xs tracking-widest text-accentCyan uppercase mb-2">Відгуки</div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Що кажуть гості</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white">Відгуки гостей бази відпочинку «Маяк»</h2>
             </div>
 
             <div id="reviews-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -1095,8 +1206,8 @@
     <section id="contacts" class="py-20 px-4 bg-[#0c101c] border-t border-gray-800 w-full">
         <div class="max-w-5xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Зв'яжіться з нами</h2>
-                <p class="text-white mb-2">Адміністратор: <strong class="text-white">Тамара Василівна</strong></p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Контакти та карта: вул. Курортна, с. Приморське</h2>
+                <p class="text-white mb-2">Адміністратор бази відпочинку «Маяк»: <strong class="text-white">Тамара Василівна</strong></p>
                 <p class="text-white mb-8">Готові уточнити деталі або є запитання щодо ціни? Телефонуйте нам!</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
                     <button type="button" onclick="openCallAdminModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-cyan-500/20 cursor-pointer">
@@ -1129,7 +1240,7 @@
 
     <!-- ФУТЕР -->
     <footer class="py-8 px-4 bg-darkBg border-t border-gray-900 text-center text-white text-sm mb-6 sm:mb-0">
-        <p>&copy; 2026 База відпочинку «Маяк» (Приморське, Одеська область). Всі права захищені.</p>
+        <p>&copy; 2026 База відпочинку «Маяк» (вул. Курортна, с. Приморське, Одеська область). Всі права захищені.</p>
     </footer>
 
     <!-- МОДАЛЬНЕ ВІКНО ДЗВІНКА АДМІНІСТРАТОРУ -->
@@ -1174,7 +1285,7 @@
             <i class="fa-solid fa-chevron-left text-xl"></i>
         </button>
         <div class="max-w-5xl max-h-[85vh] overflow-hidden flex items-center justify-center relative" onclick="event.stopPropagation()">
-            <img id="modal-img" src="" alt="Перегляд фото" class="max-w-full max-h-[85vh] object-contain rounded-lg opacity-0 transition-opacity duration-300">
+            <img id="modal-img" src="" alt="Перегляд фото бази відпочинку Маяк" class="max-w-full max-h-[85vh] object-contain rounded-lg opacity-0 transition-opacity duration-300">
         </div>
         <button type="button" onclick="nextModalSlide(event)" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all z-50 border border-cyan-500/30">
             <i class="fa-solid fa-chevron-right text-xl"></i>
