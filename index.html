@@ -139,7 +139,7 @@
             <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
                 <a href="#about" class="nav-link text-gray-300 hover:text-accentCyan transition-colors" data-target="about">Про нас</a>
                 <a href="#rooms" class="nav-link text-gray-300 hover:text-accentCyan transition-colors" data-target="rooms">Номери</a>
-                <a href="#promotions" class="text-priceYellow font-semibold hover:opacity-80 transition-opacity" data-target="promotions"><i class="fa-solid fa-gift mr-1"></i>Акції та УБД</a>
+                <a href="#promotions" class="text-priceYellow font-semibold hover:opacity-80 transition-opacity" data-target="promotions"><i class="fa-solid fa-gift mr-1"></i>Акції та бронювання</a>
                 <a href="#services" class="nav-link text-gray-300 hover:text-accentCyan transition-colors" data-target="services">Послуги</a>
                 <a href="#advantages" class="nav-link text-gray-300 hover:text-accentCyan transition-colors" data-target="advantages">Переваги</a>
                 <a href="#faq" class="nav-link text-gray-300 hover:text-accentCyan transition-colors" data-target="faq">FAQ</a>
@@ -163,7 +163,7 @@
             </div>
             <a href="#about" class="mobile-link nav-link block py-3 text-gray-300 border-b border-gray-800/50" data-target="about">Про нас</a>
             <a href="#rooms" class="mobile-link nav-link block py-3 text-gray-300 border-b border-gray-800/50" data-target="rooms">Номери</a>
-            <a href="#promotions" class="mobile-link block py-3 text-priceYellow font-semibold border-b border-gray-800/50" data-target="promotions"><i class="fa-solid fa-gift mr-1"></i>Акції та УБД</a>
+            <a href="#promotions" class="mobile-link block py-3 text-priceYellow font-semibold border-b border-gray-800/50" data-target="promotions"><i class="fa-solid fa-gift mr-1"></i>Акції та бронювання</a>
             <a href="#services" class="mobile-link nav-link block py-3 text-gray-300 border-b border-gray-800/50" data-target="services">Послуги</a>
             <a href="#advantages" class="mobile-link nav-link block py-3 text-gray-300 border-b border-gray-800/50" data-target="advantages">Переваги</a>
             <a href="#faq" class="mobile-link nav-link block py-3 text-gray-300 border-b border-gray-800/50" data-target="faq">FAQ (Питання)</a>
@@ -268,7 +268,7 @@
         </div>
     </section>
 
-    <!-- НОМЕРИ -->
+    <!-- НОМЕРИ (ВІД МЕНШОЇ ЦІНИ ДО БІЛЬШОЇ) -->
     <section id="rooms" class="py-20 px-4 bg-[#0c101c] w-full">
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -278,139 +278,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
                 
-                <!-- 1. НОМЕР "ЛЮКС" -->
-                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
-                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
-                        <img id="improved-slider-img" src="1 номер Н.jpg" alt="Номер Люкс" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(improvedImages, improvedIndex.val)">
-                        
-                        <button type="button" onclick="prevImprovedSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-left text-sm"></i>
-                        </button>
-                        <button type="button" onclick="nextImprovedSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-right text-sm"></i>
-                        </button>
-
-                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
-                            <span id="improved-current">1</span> / <span id="improved-total">4</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start mb-3">
-                                <h3 class="text-xl font-bold text-white">Номер «Люкс»</h3>
-                                <div class="text-right">
-                                    <div class="text-xl font-black text-priceYellow">1 500 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
-                                </div>
-                            </div>
-
-                            <p class="text-gray-300 text-sm mb-4">Просторний номер із сучасним ремонтом, підвищеним затишком та повним комплектом зручностей для ідеального відпочинку.</p>
-                            
-                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
-                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Двоспальне ліжко, а також зручний диван</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Ванна кімната (санвузол, душ)</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Стіл та стільці</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Холодильник та мікрохвильовка</span></div>
-                            </div>
-                        </div>
-
-                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
-                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 2. 4-Х МІСНИЙ НОМЕР -->
-                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
-                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
-                        <img id="standard-slider-img" src="3 номер.jpg" alt="4-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(standardImages, standardIndex.val)">
-                        
-                        <button type="button" onclick="prevStandardSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-left text-sm"></i>
-                        </button>
-                        <button type="button" onclick="nextStandardSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-right text-sm"></i>
-                        </button>
-
-                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
-                            <span id="standard-current">1</span> / <span id="standard-total">3</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start mb-3">
-                                <h3 class="text-xl font-bold text-white">4-х місний номер</h3>
-                                <div class="text-right">
-                                    <div class="text-xl font-black text-priceYellow">1 400 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
-                                </div>
-                            </div>
-
-                            <p class="text-gray-300 text-sm mb-4">Затишний і практичний вибір для комфортного відпочинку компанією або великою родиною.</p>
-                            
-                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
-                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 4 або менше людей</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Практичні спальні місця</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Необхідні меблі та затишна атмосфера</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Чистота та регулярне прибирання</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Доступ до Wi-Fi на території</span></div>
-                            </div>
-                        </div>
-
-                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
-                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 3. 3-Х МІСНИЙ НОМЕР -->
-                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
-                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
-                        <img id="triple-slider-img" src="3 номер.jpg" alt="3-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(tripleImages, tripleIndex.val)">
-                        
-                        <button type="button" onclick="prevTripleSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-left text-sm"></i>
-                        </button>
-                        <button type="button" onclick="nextTripleSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
-                            <i class="fa-solid fa-chevron-right text-sm"></i>
-                        </button>
-
-                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
-                            <span id="triple-current">1</span> / <span id="triple-total">3</span>
-                        </div>
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start mb-3">
-                                <h3 class="text-xl font-bold text-white">3-х місний номер</h3>
-                                <div class="text-right">
-                                    <div class="text-xl font-black text-priceYellow">1 050 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
-                                </div>
-                            </div>
-
-                            <p class="text-gray-300 text-sm mb-4">Просторний та зручний номер для невеликої родини або компанії.</p>
-                            
-                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
-                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Комбіновані зручні спальні місця</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Необхідні меблі та затишна атмосфера</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Чистота та регулярне прибирання</span></div>
-                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Доступ до Wi-Fi на території</span></div>
-                            </div>
-                        </div>
-
-                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
-                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
-                        </a>
-                    </div>
-                </div>
-
-                <!-- 4. 2-Х МІСНИЙ НОМЕР -->
+                <!-- 1. 2-Х МІСНИЙ НОМЕР (800 ₴) -->
                 <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
                     <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
                         <img id="double-slider-img" src="2 (1).png" alt="2-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(doubleImages, doubleIndex.val)">
@@ -454,18 +322,219 @@
                     </div>
                 </div>
 
+                <!-- 2. 3-Х МІСНИЙ НОМЕР (1 050 ₴) -->
+                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
+                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
+                        <img id="triple-slider-img" src="3 номер.jpg" alt="3-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(tripleImages, tripleIndex.val)">
+                        
+                        <button type="button" onclick="prevTripleSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-left text-sm"></i>
+                        </button>
+                        <button type="button" onclick="nextTripleSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-right text-sm"></i>
+                        </button>
+
+                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
+                            <span id="triple-current">1</span> / <span id="triple-total">3</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-white">3-х місний номер</h3>
+                                <div class="text-right">
+                                    <div class="text-xl font-black text-priceYellow">1 050 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-300 text-sm mb-4">Просторний та зручний номер для невеликої родини або компанії.</p>
+                            
+                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
+                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Комбіновані зручні спальні місця</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Необхідні меблі та затишна атмосфера</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Чистота та регулярне прибирання</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Доступ до Wi-Fi на території</span></div>
+                            </div>
+                        </div>
+
+                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
+                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. 4-Х МІСНИЙ НОМЕР (1 400 ₴) -->
+                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
+                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
+                        <img id="standard-slider-img" src="3 номер.jpg" alt="4-х місний номер" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(standardImages, standardIndex.val)">
+                        
+                        <button type="button" onclick="prevStandardSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-left text-sm"></i>
+                        </button>
+                        <button type="button" onclick="nextStandardSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-right text-sm"></i>
+                        </button>
+
+                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
+                            <span id="standard-current">1</span> / <span id="standard-total">3</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-white">4-х місний номер</h3>
+                                <div class="text-right">
+                                    <div class="text-xl font-black text-priceYellow">1 400 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-300 text-sm mb-4">Затишний і практичний вибір для комфортного відпочинку компанією або великою родиною.</p>
+                            
+                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
+                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 4 або менше людей</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Практичні спальні місця</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Необхідні меблі та затишна атмосфера</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Чистота та регулярне прибирання</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Доступ до Wi-Fi на території</span></div>
+                            </div>
+                        </div>
+
+                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
+                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. НОМЕР "ЛЮКС" (1 500 ₴) -->
+                <div class="bg-cardBg rounded-2xl overflow-hidden border border-gray-800 flex flex-col">
+                    <div class="h-72 overflow-hidden relative group bg-cardBg flex items-center justify-center photo-frame mx-4 mt-4 rounded-xl">
+                        <img id="improved-slider-img" src="1 номер Н.jpg" alt="Номер Люкс" class="w-full h-full object-cover cursor-pointer opacity-100" onclick="openModalGallery(improvedImages, improvedIndex.val)">
+                        
+                        <button type="button" onclick="prevImprovedSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-left text-sm"></i>
+                        </button>
+                        <button type="button" onclick="nextImprovedSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 z-10 border border-cyan-500/30">
+                            <i class="fa-solid fa-chevron-right text-sm"></i>
+                        </button>
+
+                        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
+                            <span id="improved-current">1</span> / <span id="improved-total">4</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-xl font-bold text-white">Номер «Люкс»</h3>
+                                <div class="text-right">
+                                    <div class="text-xl font-black text-priceYellow">1 500 <span class="text-priceYellow">₴</span> <span class="text-[11px] text-gray-400 font-normal">/ день</span></div>
+                                </div>
+                            </div>
+
+                            <p class="text-gray-300 text-sm mb-4">Просторний номер із сучасним ремонтом, підвищеним затишком та повним комплектом зручностей для ідеального відпочинку.</p>
+                            
+                            <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
+                                <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Двоспальне ліжко, а також зручний диван</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Кондиціонер для приємної прохолоди</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Ванна кімната (санвузол, душ)</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Стіл та стільці</span></div>
+                                <div class="flex items-center"><i class="fa-solid fa-check text-accentCyan mr-2 text-xs"></i><span>Холодильник та мікрохвильовка</span></div>
+                            </div>
+                        </div>
+
+                        <a href="tel:+380935754668" class="block w-full py-3 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-90 transition-all shadow-lg shadow-cyan-500/20">
+                            <i class="fa-solid fa-phone mr-2"></i>Зателефонувати
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- БРОНЮВАННЯ ТА АКЦІЇ -->
+    <!-- АКЦІЇ ТА БРОНЮВАННЯ (АКЦІЇ НАВЕРХУ БРОНЮВАННЯ) -->
     <section id="promotions" class="py-20 px-4 bg-[#0d1322] border-t border-b border-gray-800/60 w-full">
         <div class="max-w-7xl mx-auto w-full">
-            <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Акції</h2>
+                <p class="text-gray-400 text-sm">Ознайомтеся з актуальними умовами перед вибором дат бронювання</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- АКЦІЯ 1: КОМПЛЕКСНЕ ХАРЧУВАННЯ -->
+                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                        Харчування
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Комплексне харчування</h3>
+                        <p class="text-gray-300 text-sm mb-5 leading-relaxed">
+                            Онлайн комплексне харчування замовляється лише на <strong class="text-white">один день</strong>. Якщо ви заїжджаєте на <strong class="text-white">3 дні або більше</strong> (від 3 днів), вартість комплексного харчування на одну особу становить не 600 ₴, а <strong class="text-accentCyan">540 ₴</strong>.
+                        </p>
+                        
+                        <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
+                            <div class="flex justify-between items-center text-sm text-gray-400">
+                                <span>Стандартна ціна:</span>
+                                <span class="line-through">600 ₴ / день</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
+                                <span class="text-accentCyan">При заїзді від 3 днів:</span>
+                                <span class="text-white text-lg">540 <span class="text-priceYellow">₴</span> <span class="text-xs text-gray-400 font-normal">/ день за особу</span></span>
+                            </div>
+                            <div class="text-xs text-gray-400 pt-1.5 border-t border-gray-800/40">
+                                Онлайн оформлюється на 1 день, а при проживанні від 3 днів діє ціна 540 ₴ за особу на день.
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="tel:+380935754668" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-phone mr-2"></i>Замовити або спитати
+                    </a>
+                </div>
+
+                <!-- АКЦІЯ 2: ЗНИЖКА ДЛЯ УБД -->
+                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
+                        УБД
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Знижка для УБД</h3>
+                        
+                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-gray-300">
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div><strong class="text-white">Знижка 10% для УБД</strong> на проживання при пред'явленні посвідчення учасника бойових дій.</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-400 mb-4">
+                            Попередьте адміністратора про наявність посвідчення УБД під час дзвінка або підтвердження броні.
+                        </p>
+                    </div>
+
+                    <a href="tel:+380935754668" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20">
+                        <i class="fa-solid fa-phone mr-2"></i>Подзвонити нам
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto mb-10">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
             </div>
 
-            <div class="max-w-4xl mx-auto mb-16">
+            <div class="max-w-4xl mx-auto">
                 <div id="calculator" class="bg-cardBg rounded-3xl p-6 sm:p-10 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Бронювання
@@ -479,32 +548,24 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                         <div class="relative">
                             <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Номер:</label>
-                            <input type="hidden" id="calcRoomType" value="Номер «Люкс»" data-label="Номер «Люкс»" data-base-price="1500">
+                            <input type="hidden" id="calcRoomType" value="2-х місний номер" data-label="2-х місний номер" data-base-price="800">
                             
                             <button type="button" id="roomDropdownBtn" class="w-full bg-darkBg border border-cyan-500/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
                                 <span class="flex items-center space-x-2.5 overflow-hidden">
                                     <i class="fa-solid fa-bed text-accentCyan text-base flex-shrink-0"></i>
-                                    <span id="roomDropdownLabel" class="text-white font-bold text-sm truncate">Номер «Люкс»</span>
+                                    <span id="roomDropdownLabel" class="text-white font-bold text-sm truncate">2-х місний номер</span>
                                 </span>
                                 <i id="roomDropdownChevron" class="fa-solid fa-chevron-down text-accentCyan text-sm transition-transform duration-300 ml-2 flex-shrink-0"></i>
                             </button>
 
                             <div id="roomDropdownMenu" class="smooth-collapse mt-2 bg-darkBg border border-cyan-500/40 rounded-2xl shadow-2xl">
                                 <div class="smooth-collapse-inner divide-y divide-gray-800/80">
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="Номер «Люкс»" data-price="1500" data-label="Номер «Люкс»" data-max-guests="4">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="2-х місний номер" data-price="800" data-label="2-х місний номер" data-max-guests="2">
                                         <div>
-                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">Номер «Люкс»</div>
-                                            <div class="text-xs text-gray-400">3 гості — 1500 ₴, 4 гості — 2000 ₴</div>
+                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">2-х місний номер</div>
+                                            <div class="text-xs text-gray-400">Розраховано на 2 або менше людей</div>
                                         </div>
-                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 500 ₴</span>
-                                    </button>
-
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="4-х місний номер" data-price="1400" data-label="4-х місний номер" data-max-guests="4">
-                                        <div>
-                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">4-х місний номер</div>
-                                            <div class="text-xs text-gray-400">Розраховано на 4 або менше людей</div>
-                                        </div>
-                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 400 ₴</span>
+                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">800 ₴</span>
                                     </button>
 
                                     <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="3-х місний номер" data-price="1050" data-label="3-х місний номер" data-max-guests="3">
@@ -515,12 +576,20 @@
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 050 ₴</span>
                                     </button>
 
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="2-х місний номер" data-price="800" data-label="2-х місний номер" data-max-guests="2">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="4-х місний номер" data-price="1400" data-label="4-х місний номер" data-max-guests="4">
                                         <div>
-                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">2-х місний номер</div>
-                                            <div class="text-xs text-gray-400">Розраховано на 2 або менше людей</div>
+                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">4-х місний номер</div>
+                                            <div class="text-xs text-gray-400">Розраховано на 4 або менше людей</div>
                                         </div>
-                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">800 ₴</span>
+                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 400 ₴</span>
+                                    </button>
+
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="Номер «Люкс»" data-price="1500" data-label="Номер «Люкс»" data-max-guests="4">
+                                        <div>
+                                            <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">Номер «Люкс»</div>
+                                            <div class="text-xs text-gray-400">3 гості — 1500 ₴, 4 гості — 2000 ₴</div>
+                                        </div>
+                                        <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 500 ₴</span>
                                     </button>
                                 </div>
                             </div>
@@ -528,7 +597,7 @@
 
                         <!-- КНОПКА ГОСТЕЙ -->
                         <div class="relative">
-                            <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Кількість гостей <span id="maxGuestsHint" class="text-accentCyan font-normal">(макс. 4)</span>:</label>
+                            <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Кількість гостей <span id="maxGuestsHint" class="text-accentCyan font-normal">(макс. 2)</span>:</label>
                             <input type="hidden" id="calcGuestCount" value="2">
                             
                             <button type="button" id="guestDropdownBtn" class="w-full bg-darkBg border border-cyan-500/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
@@ -594,13 +663,13 @@
                         </div>
                     </div>
 
-                    <!-- ОПЦІЯ АКЦІЇ НА ХАРЧУВАННЯ -->
+                    <!-- ОПЦІЯ КОМПЛЕКСНОГО ХАРЧУВАННЯ (ОНЛАЙН НА 1 ДЕНЬ, ВІД 3 ДНІВ — 540 ₴ ЗАМІСТЬ 600 ₴) -->
                     <div class="mb-5">
                         <label class="flex items-center space-x-3 bg-darkBg border border-cyan-500/30 hover:border-accentCyan rounded-xl p-4 cursor-pointer transition-all shadow-md">
                             <input type="checkbox" id="includeMeals" class="w-5 h-5 rounded border-gray-700 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer">
                             <span class="text-xs sm:text-sm text-gray-300 select-none flex-1">
-                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i> Додати комплексне харчування</strong> 
-                                <span class="text-accentCyan block sm:inline font-semibold mt-0.5 sm:mt-0 sm:ml-1">(спеціальна ціна акції: 350 ₴ / день за особу замість 600 ₴)</span>
+                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i> Додати комплексне харчування (онлайн на 1 день)</strong> 
+                                <span id="mealsPriceHint" class="text-accentCyan block sm:inline font-semibold mt-0.5 sm:mt-0 sm:ml-1">(600 ₴ / особа; при заїзді від 3 днів — 540 ₴ замість 600 ₴)</span>
                             </span>
                         </label>
                     </div>
@@ -616,7 +685,7 @@
                                 <span id="calcRoomPrice" class="text-white font-bold text-base sm:text-sm">0 ₴</span>
                             </div>
                             <div id="calcMealsRow" class="flex justify-between text-base sm:text-sm text-gray-300 hidden">
-                                <span>Харчування:</span>
+                                <span id="calcMealsLabel">Харчування (1 день):</span>
                                 <span id="calcMealsPrice" class="text-accentCyan font-bold text-base sm:text-sm">0 ₴</span>
                             </div>
                             <div class="flex justify-between text-base sm:text-sm text-gray-300">
@@ -638,83 +707,6 @@
                             <i class="fa-solid fa-check-to-slot mr-1.5"></i>Забронювати номер
                         </button>
                     </div>
-                </div>
-            </div>
-
-            <h3 class="text-2xl font-bold text-white text-center mb-8">Акції</h3>
-
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- ХАРЧУВАННЯ (ВІД 3 ДНІВ) -->
-                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
-                        Харчування
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
-                            <i class="fa-solid fa-utensils"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Домашнє комплексне харчування (від 3 днів)</h3>
-                        <p class="text-gray-300 text-sm mb-5 leading-relaxed">
-                            Якщо їдете відпочивати від 3 днів і більше - можна одразу взяти триразове харчування у нашому кафе на весь відпочинок. По акції це значно дешевше і вигідно!
-                        </p>
-                        
-                        <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
-                            <div class="flex justify-between items-center text-sm text-gray-400">
-                                <span>Якщо брати окремо:</span>
-                                <span class="line-through">600 ₴ / день</span>
-                            </div>
-                            <div class="flex justify-between items-center text-sm font-bold border-t border-gray-800/60 pt-2">
-                                <span class="text-accentCyan">По акції (від 3 днів):</span>
-                                <span class="text-white text-lg">350 <span class="text-priceYellow">₴</span> <span class="text-xs text-gray-400 font-normal">/ день за особу</span></span>
-                            </div>
-                            <div class="text-xs text-gray-400 pt-1.5 border-t border-gray-800/40">
-                                У ціну входить сніданок, обід та вечеря. Готуємо по-домашньому, свіже щодня.
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="tel:+380935754668" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20">
-                        <i class="fa-solid fa-phone mr-2"></i>Замовити або спитати
-                    </a>
-                </div>
-
-                <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
-                    <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
-                        УБД
-                    </div>
-                    <div>
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Спеціальні умови для УБД та їхніх родин</h3>
-                        
-                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-gray-300">
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong>Знижка 10%</strong> - на проживання у 2-х, 3-х та 4-х місних номерах за посвідченням УБД.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong>Пріоритетне бронювання</strong> - допомагаємо підібрати найкращі вільні номери на потрібні дати навіть у розпал сезону.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong>Безкоштовна інфраструктура</strong> - парковка на території, користування мангальною зоною та шезлонгами без доплат.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5 border-t border-gray-800/60 pt-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong>Гнучкий графік заїзду/виїзду</strong> - за наявності вільного номера йдемо назустріч щодо раннього заїзду або пізнього виїзду без додаткової плати.</div>
-                            </div>
-                        </div>
-
-                        <p class="text-xs text-gray-400 mb-4">
-                            Просто попередьте адміністратора про наявність посвідчення УБД під час дзвінка або підтвердження броні.
-                        </p>
-                    </div>
-
-                    <a href="tel:+380935754668" class="block w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg text-center font-bold text-sm hover:opacity-95 transition-all shadow-lg shadow-cyan-500/20">
-                        <i class="fa-solid fa-phone mr-2"></i>Подзвонити нам
-                    </a>
                 </div>
             </div>
         </div>
@@ -896,7 +888,7 @@
                         Як діють знижки для УБД?
                     </h3>
                     <p class="text-gray-300 text-sm pl-7 leading-relaxed">
-                        Для УБД діє знижка 10% на стандартні номери при пред'явленні посвідчення. Деталі щодо проживання можна уточнити за телефоном.
+                        Для УБД діє знижка 10% на проживання при пред'явленні посвідчення. Деталі можна уточнити за телефоном.
                     </p>
                 </div>
             </div>
@@ -1376,6 +1368,7 @@
             const nightsDisplay = document.getElementById('calcNightsCount');
             const roomPriceDisplay = document.getElementById('calcRoomPrice');
             const mealsRow = document.getElementById('calcMealsRow');
+            const mealsLabel = document.getElementById('calcMealsLabel');
             const mealsDisplay = document.getElementById('calcMealsPrice');
             const prepayDisplay = document.getElementById('calcPrepayPrice');
             const totalDisplay = document.getElementById('calcTotalPrice');
@@ -1459,7 +1452,7 @@
                     const roomName = this.getAttribute('data-name');
                     const basePrice = this.getAttribute('data-price');
                     const lbl = this.getAttribute('data-label');
-                    const maxGuests = parseInt(this.getAttribute('data-max-guests') || '4', 10);
+                    const maxGuests = parseInt(this.getAttribute('data-max-guests') || '2', 10);
                     
                     roomInput.value = roomName;
                     roomInput.setAttribute('data-base-price', basePrice);
@@ -1480,7 +1473,7 @@
                 });
             }
 
-            updateGuestOptionsForRoom(4);
+            updateGuestOptionsForRoom(2);
 
             const ROOM_INVENTORY_COUNTS = {
                 '2-х місний номер': 2,
@@ -1535,6 +1528,16 @@
                     return 2000;
                 }
                 return parseInt(baseRate, 10);
+            }
+
+            function getMealRatePerPerson(nightsCount) {
+                return nightsCount >= 3 ? 540 : 600;
+            }
+
+            function calculateMealsSum(nightsCount, guestsCount) {
+                if (nightsCount <= 0) return 0;
+                const rate = getMealRatePerPerson(nightsCount);
+                return guestsCount * rate;
             }
 
             function toLocalDateIso(d) {
@@ -1615,7 +1618,7 @@
             }
 
             function recalculate() {
-                const baseRate = parseInt(roomInput.getAttribute('data-base-price') || '1500', 10);
+                const baseRate = parseInt(roomInput.getAttribute('data-base-price') || '800', 10);
                 const guestCount = parseInt(guestInput.value || '2', 10);
                 const opts = { day: 'numeric', month: 'short' };
 
@@ -1633,7 +1636,11 @@
 
                     let mealsSum = 0;
                     if (includeMealsCheckbox && includeMealsCheckbox.checked) {
-                        mealsSum = nights * guestCount * 350;
+                        const mealRate = getMealRatePerPerson(nights);
+                        mealsSum = calculateMealsSum(nights, guestCount);
+                        if (mealsLabel) {
+                            mealsLabel.textContent = `Харчування (1 день × ${guestCount} ос., ${mealRate} ₴):`;
+                        }
                         mealsRow.classList.remove('hidden');
                         mealsDisplay.textContent = `${mealsSum.toLocaleString()} ₴`;
                     } else {
@@ -1741,7 +1748,7 @@
                 }
 
                 const selectedRoomName = roomInput.value;
-                const baseRate = parseInt(roomInput.getAttribute('data-base-price') || '1500', 10);
+                const baseRate = parseInt(roomInput.getAttribute('data-base-price') || '800', 10);
                 const maxRooms = ROOM_INVENTORY_COUNTS[selectedRoomName] || 1;
                 const guestCount = parseInt(guestInput.value || '2', 10);
                 const hasMeals = includeMealsCheckbox && includeMealsCheckbox.checked;
@@ -1799,11 +1806,12 @@
                         cursor.setDate(cursor.getDate() + 1);
                     }
 
-                    let mealsSum = hasMeals ? (nights * guestCount * 350) : 0;
+                    const mealRate = getMealRatePerPerson(nights);
+                    let mealsSum = hasMeals ? calculateMealsSum(nights, guestCount) : 0;
                     let totalSum = roomSum + mealsSum;
 
                     const payloadWithGuests = {
-                        room_type: selectedRoomName + (hasMeals ? ' (+ харчування)' : ''),
+                        room_type: selectedRoomName + (hasMeals ? ` (+ харчування 1 д. × ${mealRate} ₴)` : ''),
                         room_number: assignedRoomNumber,
                         start_date: newStart,
                         end_date: newEnd,
@@ -1828,7 +1836,7 @@
 
                     showCustomNotice({
                         title: 'Бронювання створено!',
-                        message: `Дякуємо, ${guestName.value.trim()}! Номер №${assignedRoomNumber} успішно заброньовано (${guestCount} осіб${hasMeals ? ', з харчуванням' : ''}). Передоплата становить ${firstNightRate.toLocaleString()} ₴.`,
+                        message: `Дякуємо, ${guestName.value.trim()}! Номер №${assignedRoomNumber} успішно заброньовано (${guestCount} осіб${hasMeals ? `, з харчуванням на 1 день по ${mealRate} ₴` : ''}). Передоплата становить ${firstNightRate.toLocaleString()} ₴.`,
                         badgeText: `Категорія: ${selectedRoomName}`,
                         type: 'success'
                     });
@@ -1925,10 +1933,10 @@
             ];
 
             const roomsStructure = [
-                { category: "Номер «Люкс»", count: 4 },
-                { category: "4-х місний номер", count: 6 },
+                { category: "2-х місний номер", count: 2 },
                 { category: "3-х місний номер", count: 6 },
-                { category: "2-х місний номер", count: 2 }
+                { category: "4-х місний номер", count: 6 },
+                { category: "Номер «Люкс»", count: 4 }
             ];
 
             function formatDateUa(isoStr) {
@@ -2235,7 +2243,8 @@
                 const guestsText = bookingObj.guest_count ? `${bookingObj.guest_count} гостей` : 'Не вказано';
 
                 const hasMeals = bookingObj.room_type && bookingObj.room_type.includes('харчування');
-                const mealsSum = hasMeals ? (totalNights * guestCount * 350) : 0;
+                const mealRateForBooking = totalNights >= 3 ? 540 : 600;
+                const mealsSum = hasMeals ? (guestCount * mealRateForBooking) : 0;
                 const roomSum = total - mealsSum;
 
                 let immediateCheckinHtml = '';
@@ -2283,7 +2292,7 @@
                         </div>
                         ${hasMeals ? `
                         <div class="flex justify-between items-center text-sm">
-                            <span class="text-gray-300">Харчування (${totalNights} дн. × ${guestCount} ос.):</span>
+                            <span class="text-gray-300">Харчування (1 д. × ${guestCount} ос. × ${mealRateForBooking} ₴):</span>
                             <span class="text-accentCyan font-semibold">${mealsSum.toLocaleString()} ₴</span>
                         </div>` : ''}
                         <div class="flex justify-between items-center border-t border-gray-700/80 pt-2 mt-1">
@@ -2334,4 +2343,3 @@
     </script>
 </body>
 </html>
-```[cite: 3]
