@@ -12,9 +12,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- SEO-теги для пошукової видачі Google -->
+    <!-- SEO-теги для пошукової видачі Google та AI-пошуку -->
     <title>База відпочинку «Маяк» Приморське — Затишний відпочинок біля моря</title>
-    <meta name="description" content="База відпочинку «Маяк» в Одеській області (Приморське, вул. Курортна). Комфортні номери від 800 грн/день, кафе, зона барбекю, знижки для УБД. Всього 3 хвилини до моря!">
+    <meta name="description" content="База відпочинку «Маяк» у с. Приморське (Одеська область, вул. Курортна). Номери від 800 до 1500 грн/день, домашнє харчування (сніданок 09:00–10:00, обід 13:00–15:00, вечеря 17:00–19:00; 540 грн від 3 днів замість 600 грн), знижка 10% для УБД та 3 хвилини до моря.">
+    <meta name="keywords" content="база відпочинку Маяк, Приморське Одеська область, відпочинок біля моря Приморське, номери біля моря, комплексне харчування Приморське, знижка УБД відпочинок">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://mayak-prymorske.example.ua/">
+
+    <!-- OpenGraph / Соцмережі -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:site_name" content="База відпочинку «Маяк»">
+    <meta property="og:title" content="База відпочинку «Маяк» Приморське — Затишний відпочинок біля моря">
+    <meta property="og:description" content="Комфортні номери від 800 до 1500 грн/день, домашнє харчування, знижка 10% для УБД та лише 3 хвилини до пляжу у Приморському.">
+    <meta property="og:image" content="Улица 2.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="База відпочинку «Маяк» Приморське">
+    <meta name="twitter:description" content="Сімейний відпочинок біля Чорного моря у Приморському, Одеська область. 3 хвилини до пляжу.">
+
+    <!-- Структуровані дані Schema.org (JSON-LD) для пошуковиків та нейромереж -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Resort",
+          "@id": "https://mayak-prymorske.example.ua/#resort",
+          "name": "База відпочинку «Маяк»",
+          "alternateName": "Маяк Приморське",
+          "description": "База відпочинку «Маяк» у селі Приморське Одеської області (вул. Курортна). Сімейний відпочинок біля Чорного моря, 3 хвилини до пляжу, номери від 800 до 1500 грн/день, власне кафе з домашнім харчуванням, мангальна зона, парковка та знижка 10% для УБД.",
+          "telephone": "+380935754668",
+          "priceRange": "800–1500 UAH",
+          "checkinTime": "12:00",
+          "checkoutTime": "10:00",
+          "petsAllowed": false,
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "вул. Курортна",
+            "addressLocality": "Приморське",
+            "addressRegion": "Одеська область",
+            "postalCode": "68350",
+            "addressCountry": "UA"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 45.52940769293611,
+            "longitude": 29.64712064570708
+          },
+          "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "Відстань до моря", "value": "3 хвилини пішки (близько 150 м)" },
+            { "@type": "LocationFeatureSpecification", "name": "Власне кафе та домашнє харчування", "value": "Сніданок 09:00–10:00, обід 13:00–15:00, вечеря 17:00–19:00; онлайн на 1 день, при заїзді від 3 днів — 540 грн замість 600 грн за особу" },
+            { "@type": "LocationFeatureSpecification", "name": "Знижка для УБД", "value": "10% на проживання за посвідченням УБД" },
+            { "@type": "LocationFeatureSpecification", "name": "Мангальна зона", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Парковка на території", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true }
+          ],
+          "makesOffer": [
+            {
+              "@type": "Offer",
+              "name": "2-х місний номер",
+              "price": "800",
+              "priceCurrency": "UAH"
+            },
+            {
+              "@type": "Offer",
+              "name": "3-х місний номер",
+              "price": "1050",
+              "priceCurrency": "UAH"
+            },
+            {
+              "@type": "Offer",
+              "name": "4-х місний номер",
+              "price": "1400",
+              "priceCurrency": "UAH"
+            },
+            {
+              "@type": "Offer",
+              "name": "Номер «Люкс»",
+              "price": "1500",
+              "priceCurrency": "UAH"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Яка сума передоплати потрібна для підтвердження броні?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для підтвердження броні необхідно сплатити вартість одного дня проживання. Решту суми гості сплачують при заїзді."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Чи є на території парковка для машин?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Так, парковка для машин є на території бази відпочинку «Маяк»."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Який час заїзду та виїзду?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Заїзд гостей здійснюється з 12:00, а виїзд — до 10:00 годин ранку."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Як діють знижки для УБД та умови комплексного харчування?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для УБД діє знижка 10% на проживання при пред'явленні посвідчення. Комплексне домашнє харчування онлайн замовляється на 1 день; при заїзді від 3 днів вартість на одну особу становить 540 грн замість 600 грн. Графік: сніданок 09:00–10:00, обід 13:00–15:00, вечеря 17:00–19:00."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     
     <!-- Фавіконка -->
     <link rel="icon" type="image/jpeg" href="favicon.jpg">
@@ -177,8 +296,8 @@
 
     <!-- ГОЛОВНИЙ ЕКРАН (HERO) -->
     <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-28 pb-16 px-4 overflow-hidden hero-dots bg-darkBg">
-        <img src="Улица 2.jpg" alt="База відпочинку Маяк" class="hidden md:block absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
-        <div class="hidden md:block absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg z-0"></div>
+        <img src="Улица 2.jpg" alt="База відпочинку Маяк" class="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
+        <div class="absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg hero-dots z-0"></div>
         
         <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
             <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/85 border border-cyan-500/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-lg shadow-cyan-500/20">
@@ -348,7 +467,7 @@
                                 </div>
                             </div>
 
-                            <p class="text-gray-300 text-sm mb-4">Просторний та зручний номер для невеликої родини або компанії.</p>
+                            <p class="text-gray-300 text-sm mb-4">Просторий та зручний номер для невеликої родини або компанії.</p>
                             
                             <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
                                 <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
@@ -423,7 +542,7 @@
                         </button>
 
                         <div class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/70 px-3 py-0.5 rounded-full text-xs text-white tracking-widest backdrop-blur-sm z-10 border border-cyan-500/30">
-                            <span id="improved-current">1</span> / <span id="improved-total">4</span>
+                            <span id="improved-current">1</span> / <span id="improved-total">5</span>
                         </div>
                     </div>
 
@@ -436,7 +555,7 @@
                                 </div>
                             </div>
 
-                            <p class="text-gray-300 text-sm mb-4">Просторний номер із сучасним ремонтом, підвищеним затишком та повним комплектом зручностей для ідеального відпочинку.</p>
+                            <p class="text-gray-300 text-sm mb-4">Просторий номер із сучасним ремонтом, підвищеним затишком та повним комплектом зручностей для ідеального відпочинку.</p>
                             
                             <div class="space-y-2 mb-6 text-sm text-gray-300 border-t border-b border-gray-800 py-3">
                                 <div class="flex items-center"><i class="fa-solid fa-users text-accentCyan mr-2 text-xs"></i><span>Розраховано на 3 або менше людей</span></div>
@@ -463,10 +582,10 @@
         <div class="max-w-7xl mx-auto w-full">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Акції</h2>
-                <p class="text-gray-400 text-sm">Ознайомтеся з актуальними умовами перед вибором дат бронювання</p>
+                <p class="text-gray-400 text-sm">Ознайомтеся з актуальними умовами та домашнім меню перед вибором дат бронювання</p>
             </div>
 
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                 <!-- АКЦІЯ 1: КОМПЛЕКСНЕ ХАРЧУВАННЯ -->
                 <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-accentCyan/30 shadow-2xl relative overflow-hidden flex flex-col justify-between">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
@@ -477,11 +596,11 @@
                             <i class="fa-solid fa-utensils"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-3">Комплексне харчування</h3>
-                        <p class="text-gray-300 text-sm mb-5 leading-relaxed">
-                            Онлайн комплексне харчування замовляється лише на <strong class="text-white">один день</strong>. Якщо ви заїжджаєте на <strong class="text-white">3 дні або більше</strong> (від 3 днів), вартість комплексного харчування на одну особу становить не 600 ₴, а <strong class="text-accentCyan">540 ₴</strong>.
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+                            У нас усе <strong class="text-white">домашнє</strong> — готуємо по-домашньому зі свіжих продуктів. Онлайн комплексне харчування замовляється лише на <strong class="text-white">один день</strong>. Якщо ви заїжджаєте на <strong class="text-white">3 дні або більше</strong> (від 3 днів), вартість комплексного харчування на одну особу становить не 600 ₴, а <strong class="text-accentCyan">540 ₴</strong>.
                         </p>
-                        
-                        <div class="bg-darkBg/60 rounded-xl p-4 mb-6 border border-gray-800 space-y-2">
+
+                        <div class="bg-darkBg/60 rounded-xl p-4 mb-5 border border-gray-800 space-y-2">
                             <div class="flex justify-between items-center text-sm text-gray-400">
                                 <span>Стандартна ціна:</span>
                                 <span class="line-through">600 ₴ / день</span>
@@ -490,8 +609,22 @@
                                 <span class="text-accentCyan">При заїзді від 3 днів:</span>
                                 <span class="text-white text-lg">540 <span class="text-priceYellow">₴</span> <span class="text-xs text-gray-400 font-normal">/ день за особу</span></span>
                             </div>
-                            <div class="text-xs text-gray-400 pt-1.5 border-t border-gray-800/40">
-                                Онлайн оформлюється на 1 день, а при проживанні від 3 днів діє ціна 540 ₴ за особу на день.
+                        </div>
+
+                        <!-- РОЗКЛАД ТА ДОМАШНЄ МЕНЮ -->
+                        <div class="bg-darkBg/70 rounded-xl p-4 mb-6 border border-cyan-500/20 space-y-3 text-xs sm:text-sm text-gray-300">
+                            <div class="text-xs font-bold text-accentCyan uppercase tracking-wider">Графік та домашнє меню</div>
+                            <div>
+                                <div class="font-bold text-white"><i class="fa-regular fa-clock text-accentCyan mr-1.5"></i>Сніданок (09:00 – 10:00):</div>
+                                <p class="text-gray-300 pl-5 mt-0.5 leading-relaxed">Легка домашня їжа — млинці, каша з родзинками, чай та сезонні фрукти.</p>
+                            </div>
+                            <div class="border-t border-gray-800/70 pt-2.5">
+                                <div class="font-bold text-white"><i class="fa-regular fa-clock text-accentCyan mr-1.5"></i>Обід (13:00 – 15:00):</div>
+                                <p class="text-gray-300 pl-5 mt-0.5 leading-relaxed">Перше — суп або борщ; друге — картопляне пюре чи інші домашні гарніри та страви, хліб і компот, зварений зранку.</p>
+                            </div>
+                            <div class="border-t border-gray-800/70 pt-2.5">
+                                <div class="font-bold text-white"><i class="fa-regular fa-clock text-accentCyan mr-1.5"></i>Вечеря (17:00 – 19:00):</div>
+                                <p class="text-gray-300 pl-5 mt-0.5 leading-relaxed">Ситна домашня вечеря — макарони, картопляне пюре та інші домашні страви.</p>
                             </div>
                         </div>
                     </div>
@@ -668,8 +801,8 @@
                         <label class="flex items-center space-x-3 bg-darkBg border border-cyan-500/30 hover:border-accentCyan rounded-xl p-4 cursor-pointer transition-all shadow-md">
                             <input type="checkbox" id="includeMeals" class="w-5 h-5 rounded border-gray-700 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer">
                             <span class="text-xs sm:text-sm text-gray-300 select-none flex-1">
-                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i> Додати комплексне харчування (онлайн на 1 день)</strong> 
-                                <span id="mealsPriceHint" class="text-accentCyan block sm:inline font-semibold mt-0.5 sm:mt-0 sm:ml-1">(600 ₴ / особа; при заїзді від 3 днів — 540 ₴ замість 600 ₴)</span>
+                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i> Додати комплексне домашнє харчування (онлайн на 1 день)</strong> 
+                                <span id="mealsPriceHint" class="text-accentCyan block sm:inline font-semibold mt-0.5 sm:mt-0 sm:ml-1">(600 ₴ / особа; при заїзді від 3 днів — 540 ₴ замість 600 ₴; сніданок 09:00–10:00, обід 13:00–15:00, вечеря 17:00–19:00)</span>
                             </span>
                         </label>
                     </div>
@@ -713,8 +846,8 @@
     </section>
 
     <!-- ШАХМАТНА ДОШКА ЗАЙНЯТОСТІ (АДМІН-ПАНЕЛЬ) -->
-    <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden">
-        <div class="bg-cardBg rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-2xl">
+    <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden hero-dots">
+        <div class="bg-cardBg/95 rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-2xl hero-dots">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                 <div>
                     <h3 class="text-2xl font-bold text-white mb-1"><i class="fa-solid fa-table-cells text-accentCyan mr-2"></i>Шахматная доска занятости (Админ)</h3>
@@ -1259,7 +1392,7 @@
 
         // 3. СЛАЙДЕРИ ТА ГАЛЕРЕЯ
         const aboutImages = ['Улица 2.jpg', 'Улица снизу.jpg', 'Улица.jpg'];
-        const improvedImages = ['1 номер Н.jpg', '2номер Н.jpg', '3 номер Н.jpg', '3номер Н.jpg'];
+        const improvedImages = ['1 номер Н.jpg', '2номер Н.jpg', '3 номер Н.jpg', '5.png', '6.png'];
         const standardImages = ['3 номер.jpg', '8 номер.jpg', '12 номер.jpg'];
         const doubleImages = ['2 (1).png', '2 (1).jpg'];
         const tripleImages = ['3 номер.jpg', '8 номер.jpg', '12 номер.jpg'];
