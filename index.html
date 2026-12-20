@@ -855,7 +855,7 @@
             <!-- Легенда кольорів -->
             <div class="flex flex-wrap items-center gap-4 mb-6 text-xs text-gray-300 bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-[#1c252e] border border-[#3a4b5c]"></div>
+                    <div class="w-4 h-4 rounded bg-[#2f7d5b]/45 border border-[#4f9a79]"></div>
                     <span>Свободно</span>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -873,6 +873,10 @@
                 <div class="flex items-center space-x-2">
                     <div class="w-4 h-4 rounded bg-[#a64b5a] border border-[#c46877]"></div>
                     <span>Стыковка смен</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 h-4 rounded bg-zinc-700/90 border border-zinc-500/80"></div>
+                    <span>Прошедшие дни</span>
                 </div>
             </div>
 
@@ -2417,8 +2421,8 @@
 
                             const isPastCell = (cellDateIso < todayIso);
                             let bgClass = isPastCell
-                                ? "bg-zinc-800/70 text-zinc-400 border-zinc-600/70"
-                                : "bg-[#1a222b] text-slate-400 border-[#2e3c4a]";
+                                ? "bg-zinc-800/55 text-zinc-500 border-zinc-700/70"
+                                : "bg-[#2f7d5b]/35 text-[#bfe8d4] border-[#4f9a79]/65";
                             let titleText = isPastCell ? "Минулий день (вільно)" : "Вільно";
                             let clickAction = "";
                             let cellInner = "";
@@ -2427,7 +2431,7 @@
                                 bgClass = isTodayCell
                                     ? "bg-[#2f7d5b] text-white border-[#67bd97] ring-1 ring-[#67bd97]/60 font-semibold"
                                     : (isPastCell
-                                        ? "bg-zinc-600/90 text-rose-200 border-rose-400/80 border-2 font-bold"
+                                        ? "bg-zinc-700/90 text-zinc-300 border-zinc-500/80"
                                         : "bg-[#a64b5a] text-white border-[#d17b89] border font-semibold");
                                 titleText = `Стыковка: Виїзд (${checkoutBooking.guest_name}) та Заїзд (${checkinBooking.guest_name})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
@@ -2441,28 +2445,28 @@
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkinBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/85 text-amber-200 border-amber-400/70 border-l-4 border-l-amber-300 font-bold"
+                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
                                     : "bg-[#b37d24] text-white border-[#deb05b] border-l-4 border-l-white/85 font-semibold";
                                 titleText = `Заїзд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (activeBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/80 text-zinc-200 border-amber-500/50 border-y-2 font-semibold"
+                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
                                     : "bg-[#b37d24] text-white border-[#d49f46] font-semibold";
                                 titleText = `Гість: ${activeBooking.guest_name} | Заїзд: ${formatDateUa(activeBooking.start_date)} - Виїзд: ${formatDateUa(activeBooking.end_date)}`;
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkoutBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/85 text-sky-200 border-sky-400/70 border-r-4 border-r-sky-300 font-semibold"
+                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
                                     : "bg-[#356f9c] text-white border-[#6ba6d1] border-r-4 border-r-white/85 font-medium";
                                 titleText = `Виїзд гостя до 10:00 (вільно після): ${checkoutBooking.guest_name}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkoutBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '🚪';
                             } else if (isTodayCell) {
-                                bgClass = "bg-[#24323f] text-[#9be0c2] border-[#479c77] ring-1 ring-[#479c77]/70 font-semibold";
+                                bgClass = "bg-[#2f7d5b]/60 text-white border-[#67bd97] ring-1 ring-[#67bd97]/70 font-semibold";
                                 titleText = "Сьогодні (вільно)";
                             }
 
