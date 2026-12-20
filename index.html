@@ -1810,40 +1810,105 @@
                 return forms[idx];
             }
 
-            function findAvailableRoomNumber(roomCategory, startDate, endDate, existingBookings, maxRooms) {
-                for (let rNum = 1; rNum <= maxRooms; rNum++) {
-                    let isRoomFree = true;
-                    let cursor = new Date(startDate);
+            
+            const ROOM_BLOCKS_CONFIG = [
+                {
+                    id: 'lux',
+                    title: 'Блок 1 — Люкс (4 номера)',
+                    rooms: [
+                        { slotKey: 'Люкс №1', category: 'Номер «Люкс»', roomNumber: '1', label: 'Люкс №1' },
+                        { slotKey: 'Люкс №2', category: 'Номер «Люкс»', roomNumber: '2', label: 'Люкс №2' },
+                        { slotKey: 'Люкс №3', category: 'Номер «Люкс»', roomNumber: '3', label: 'Люкс №3' },
+                        { slotKey: 'Люкс №4', category: 'Номер «Люкс»', roomNumber: '4', label: 'Люкс №4' }
+                    ]
+                },
+                {
+                    id: 'wood',
+                    title: 'Блок 2 — Деревянный дом (12 номеров)',
+                    rooms: [
+                        { slotKey: 'Деревянный №1', category: '3-х місний номер', roomNumber: '1', label: '№1 (3-мест.)' },
+                        { slotKey: 'Деревянный №2', category: '4-х місний номер', roomNumber: '2', label: '№2 (4-мест.)' },
+                        { slotKey: 'Деревянный №3', category: '3-х місний номер', roomNumber: '3', label: '№3 (3-мест.)' },
+                        { slotKey: 'Деревянный №4', category: '4-х місний номер', roomNumber: '4', label: '№4 (4-мест.)' },
+                        { slotKey: 'Деревянный №5', category: '4-х місний номер', roomNumber: '5', label: '№5 (4-мест.)' },
+                        { slotKey: 'Деревянный №6', category: '3-х місний номер', roomNumber: '6', label: '№6 (3-мест.)' },
+                        { slotKey: 'Деревянный №7', category: '2-х місний номер', roomNumber: '7', label: '№7 (2-мест.)' },
+                        { slotKey: 'Деревянный №8', category: '4-х місний номер', roomNumber: '8', label: '№8 (4-мест.)' },
+                        { slotKey: 'Деревянный №9', category: '4-х місний номер', roomNumber: '9', label: '№9 (4-мест.)' },
+                        { slotKey: 'Деревянный №10', category: '4-х місний номер', roomNumber: '10', label: '№10 (4-мест.)' },
+                        { slotKey: 'Деревянный №11', category: '4-х місний номер', roomNumber: '11', label: '№11 (4-мест.)' },
+                        { slotKey: 'Деревянный №12', category: '2-х місний номер', roomNumber: '12', label: '№12 (2-мест.)' }
+                    ]
+                },
+                {
+                    id: 'stone',
+                    title: 'Блок 3 — Каменные номера (2 номера)',
+                    rooms: [
+                        { slotKey: 'Каменный №1', category: '3-х місний номер', roomNumber: 'Каменный №1', label: 'Каменный №1' },
+                        { slotKey: 'Каменный №2', category: '3-х місний номер', roomNumber: 'Каменный №2', label: 'Каменный №2' }
+                    ]
+                }
+            ];
 
+            function getBookingSlotKey(b) {
+                const rawNum = String(b.room_number || '').trim();
+                const cleanType = (b.room_type || '').split(' (')[0].trim().toLowerCase();
+                if (rawNum.toLowerCase().includes('каменный') || rawNum.toLowerCase().includes('камінний')) {
+                    return rawNum.includes('2') ? 'Каменный №2' : 'Каменный №1';
+                }
+                if (cleanType.includes('люкс')) {
+                    return `Люкс №${rawNum.replace(/[^0-9]/g, '') || '1'}`;
+                }
+                const numOnly = rawNum.replace(/[^0-9]/g, '');
+                if (numOnly) return `Деревянный №${numOnly}`;
+                return rawNum;
+            }
+
+            function getCandidateSlotsForCategory(roomCategory) {
+                if (roomCategory === 'Номер «Люкс»') {
+                    return ['Люкс №1', 'Люкс №2', 'Люкс №3', 'Люкс №4'];
+                }
+                if (roomCategory === '2-х місний номер') {
+                    return ['Деревянный №7', 'Деревянный №12'];
+                }
+                if (roomCategory === '4-х місний номер') {
+                    return ['Деревянный №2', 'Деревянный №4', 'Деревянный №5', 'Деревянный №8', 'Деревянный №9', 'Деревянный №10', 'Деревянный №11'];
+                }
+                if (roomCategory === '3-х місний номер') {
+                    // Строгий порядок: Каменный №1 -> Каменный №2 -> Деревянный №1 -> №3 -> №6
+                    return ['Каменный №1', 'Каменный №2', 'Деревянный №1', 'Деревянный №3', 'Деревянный №6'];
+                }
+                return [];
+            }
+
+            function findAvailableSlot(roomCategory, startDate, endDate, existingBookings) {
+                const candidates = getCandidateSlotsForCategory(roomCategory);
+                for (const slotKey of candidates) {
+                    let isFree = true;
+                    let cursor = new Date(startDate);
                     while (cursor.getTime() < endDate.getTime()) {
                         const dayStr = toLocalDateIso(cursor);
-                        const isOccupied = existingBookings.some(b => {
-                            const sameCategory = b.room_type && b.room_type.split(' (')[0].trim().toLowerCase() === roomCategory.trim().toLowerCase();
-                            const sameRoom = String(b.room_number) === String(rNum);
-                            const overlaps = (dayStr >= b.start_date && dayStr < b.end_date);
-                            return sameCategory && sameRoom && overlaps;
+                        const occupied = existingBookings.some(b => {
+                            const bSlot = getBookingSlotKey(b);
+                            return bSlot === slotKey && (dayStr >= b.start_date && dayStr < b.end_date);
                         });
-
-                        if (isRoomFree && isOccupied) {
-                            isRoomFree = false;
+                        if (occupied) {
+                            isFree = false;
                             break;
                         }
                         cursor.setDate(cursor.getDate() + 1);
                     }
-
-                    if (isRoomFree) {
-                        return rNum;
-                    }
+                    if (isFree) return slotKey;
                 }
                 return null;
             }
 
-            function getNextAvailableDateStr(roomCategory, requestedStart, existingBookings, maxRooms) {
+            function getNextAvailableDateStr(roomCategory, requestedStart, existingBookings) {
                 let testDate = new Date(requestedStart);
                 for (let i = 0; i < 30; i++) {
                     let nextDay = new Date(testDate);
                     nextDay.setDate(nextDay.getDate() + 1);
-                    const assigned = findAvailableRoomNumber(roomCategory, testDate, nextDay, existingBookings, maxRooms);
+                    const assigned = findAvailableSlot(roomCategory, testDate, nextDay, existingBookings);
                     if (assigned !== null) {
                         return `${String(testDate.getDate()).padStart(2, '0')}.${String(testDate.getMonth() + 1).padStart(2, '0')}.${testDate.getFullYear()}`;
                     }
@@ -1851,6 +1916,7 @@
                 }
                 return null;
             }
+
 
             bookBtn.addEventListener('click', async function() {
                 if (!checkIn || !checkOut) {
@@ -1903,10 +1969,10 @@
 
                     const activeBookings = (existingBookings || []).filter(b => b.status !== 'cancelled');
                     
-                    const assignedRoomNumber = findAvailableRoomNumber(selectedRoomName, checkIn, checkOut, activeBookings, maxRooms);
+                    const assignedSlotKey = findAvailableSlot(selectedRoomName, checkIn, checkOut, activeBookings);
 
-                    if (!assignedRoomNumber) {
-                        const nextFreeDate = getNextAvailableDateStr(selectedRoomName, checkIn, activeBookings, maxRooms);
+                    if (!assignedSlotKey) {
+                        const nextFreeDate = getNextAvailableDateStr(selectedRoomName, checkIn, activeBookings);
                         let suggestionText = nextFreeDate ? `Вільний номер буде доступний починаючи з ${nextFreeDate}.` : 'На жаль, на найближчі дні все зайнято.';
 
                         showCustomNotice({
@@ -1945,7 +2011,7 @@
 
                     const payloadWithGuests = {
                         room_type: selectedRoomName + (hasMeals ? ` (+ харчування 1 д. × ${mealRate} ₴)` : ''),
-                        room_number: assignedRoomNumber,
+                        room_number: assignedSlotKey,
                         start_date: newStart,
                         end_date: newEnd,
                         guest_name: guestName.value.trim(),
@@ -1969,7 +2035,7 @@
 
                     showCustomNotice({
                         title: 'Бронювання створено!',
-                        message: `Дякуємо, ${guestName.value.trim()}! Номер №${assignedRoomNumber} успішно заброньовано (${guestCount} осіб${hasMeals ? `, з харчуванням на 1 день по ${mealRate} ₴` : ''}). Передоплата становить ${firstNightRate.toLocaleString()} ₴.`,
+                        message: `Дякуємо, ${guestName.value.trim()}! «${assignedSlotKey}» успішно заброньовано (${guestCount} осіб${hasMeals ? `, з харчуванням на 1 день по ${mealRate} ₴` : ''}). Передоплата становить ${firstNightRate.toLocaleString()} ₴.`,
                         badgeText: `Категорія: ${selectedRoomName}`,
                         type: 'success'
                     });
@@ -1999,7 +2065,7 @@
             renderAll();
         })();
 
-        // 5. ШАХМАТКА ТА МОБІЛЬНИЙ СПИСОК БРОНЕЙ
+        // 5. ШАХМАТКА ТА МОБІЛЬНИЙ СПИСОК БРОНЕЙ (3 ОТДЕЛЬНЫХ БЛОКА)
         document.addEventListener("DOMContentLoaded", async function() {
             const container = document.getElementById('matrixTableContainer');
             const mobileListContainer = document.getElementById('adminMobileBookingsList');
@@ -2030,17 +2096,13 @@
 
             deleteBookingBtn.addEventListener('click', async () => {
                 if (!currentBookingToDelete) return;
-
                 hideBookingModal();
-
                 try {
                     const { error } = await supabaseClient
                         .from('bookings')
                         .delete()
                         .eq('id', currentBookingToDelete.id);
-
                     if (error) throw error;
-
                     loadMatrixData();
                     showCustomNotice({
                         title: 'Бронь отменена',
@@ -2065,12 +2127,67 @@
                 "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
             ];
 
-            const roomsStructure = [
-                { category: "2-х місний номер", count: 2 },
-                { category: "3-х місний номер", count: 6 },
-                { category: "4-х місний номер", count: 6 },
-                { category: "Номер «Люкс»", count: 4 }
+            const matrixBlocks = [
+                {
+                    id: 'lux',
+                    title: 'Блок 1 — Люкс (4 номера)',
+                    rooms: [
+                        { slotKey: 'Люкс №1', label: '№1 (Люкс)' },
+                        { slotKey: 'Люкс №2', label: '№2 (Люкс)' },
+                        { slotKey: 'Люкс №3', label: '№3 (Люкс)' },
+                        { slotKey: 'Люкс №4', label: '№4 (Люкс)' }
+                    ]
+                },
+                {
+                    id: 'wood',
+                    title: 'Блок 2 — Деревянный дом (12 номеров)',
+                    rooms: [
+                        { slotKey: 'Деревянный №1', label: '№1 (3-мест.)' },
+                        { slotKey: 'Деревянный №2', label: '№2 (4-мест.)' },
+                        { slotKey: 'Деревянный №3', label: '№3 (3-мест.)' },
+                        { slotKey: 'Деревянный №4', label: '№4 (4-мест.)' },
+                        { slotKey: 'Деревянный №5', label: '№5 (4-мест.)' },
+                        { slotKey: 'Деревянный №6', label: '№6 (3-мест.)' },
+                        { slotKey: 'Деревянный №7', label: '№7 (2-мест.)' },
+                        { slotKey: 'Деревянный №8', label: '№8 (4-мест.)' },
+                        { slotKey: 'Деревянный №9', label: '№9 (4-мест.)' },
+                        { slotKey: 'Деревянный №10', label: '№10 (4-мест.)' },
+                        { slotKey: 'Деревянный №11', label: '№11 (4-мест.)' },
+                        { slotKey: 'Деревянный №12', label: '№12 (2-мест.)' }
+                    ]
+                },
+                {
+                    id: 'stone',
+                    title: 'Блок 3 — Каменные номера (2 номера)',
+                    rooms: [
+                        { slotKey: 'Каменный №1', label: 'Каменный №1 (3-мест.)' },
+                        { slotKey: 'Каменный №2', label: 'Каменный №2 (3-мест.)' }
+                    ]
+                }
             ];
+
+            function normalizeSlotKey(b) {
+                const rawNum = String(b.room_number || '').trim();
+                const cleanType = (b.room_type || '').split(' (')[0].trim().toLowerCase();
+                if (rawNum.toLowerCase().includes('каменный') || rawNum.toLowerCase().includes('камінний')) {
+                    return rawNum.includes('2') ? 'Каменный №2' : 'Каменный №1';
+                }
+                if (rawNum.startsWith('Люкс ') || rawNum.startsWith('Деревянный ') || rawNum.startsWith('Каменный ')) {
+                    return rawNum;
+                }
+                if (cleanType.includes('люкс')) {
+                    return `Люкс №${rawNum.replace(/[^0-9]/g, '') || '1'}`;
+                }
+                const numOnly = rawNum.replace(/[^0-9]/g, '');
+                if (numOnly) return `Деревянный №${numOnly}`;
+                return rawNum;
+            }
+
+            function getBlockNameBySlot(slotKey) {
+                if (slotKey.startsWith('Люкс')) return 'Блок 1 — Люкс';
+                if (slotKey.startsWith('Каменный')) return 'Блок 3 — Каменные номера';
+                return 'Блок 2 — Деревянный дом';
+            }
 
             function formatDateUa(isoStr) {
                 if (!isoStr) return '';
@@ -2118,8 +2235,8 @@
                 }
                 if (isCheckinToday || isLivingToday) {
                     const daysLeft = getDaysDiff(todayIso, b.end_date);
-                    const timeHint = daysLeft === 1 
-                        ? 'Виїзд завтра до 10:00' 
+                    const timeHint = daysLeft === 1
+                        ? 'Виїзд завтра до 10:00'
                         : `Залишилось жити: ${daysLeft} ${pluralDaysRu(daysLeft)}`;
                     return {
                         type: 'living',
@@ -2133,8 +2250,8 @@
                 }
                 if (isFuture) {
                     const daysUntil = getDaysDiff(todayIso, b.start_date);
-                    const timeHint = daysUntil === 1 
-                        ? 'Заїзд вже завтра з 12:00' 
+                    const timeHint = daysUntil === 1
+                        ? 'Заїзд вже завтра з 12:00'
                         : `Заїзд через ${daysUntil} ${pluralDaysRu(daysUntil)}`;
                     return {
                         type: 'booked',
@@ -2174,105 +2291,105 @@
                             .from('bookings')
                             .select('*')
                             .neq('status', 'cancelled');
-
-                        if (!error && data) {
-                            bookings = data;
-                        }
+                        if (!error && data) bookings = data;
                     }
                 } catch (e) {
                     console.warn('Помилка завантаження шахмітки:', e);
                 }
                 globalBookingsCache = bookings;
 
+                // Мобильный список броней — сгруппирован по 3 блокам
                 if (mobileListContainer) {
                     const monthStrPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
-                    const currentMonthBookings = bookings.filter(b => {
-                        return (b.start_date && b.start_date.startsWith(monthStrPrefix)) || 
-                               (b.end_date && b.end_date.startsWith(monthStrPrefix));
-                    });
-
+                    const currentMonthBookings = bookings.filter(b =>
+                        (b.start_date && b.start_date.startsWith(monthStrPrefix)) ||
+                        (b.end_date && b.end_date.startsWith(monthStrPrefix))
+                    );
                     currentMonthBookings.sort((a, b) => (a.start_date || '').localeCompare(b.start_date || ''));
 
                     if (currentMonthBookings.length === 0) {
                         mobileListContainer.innerHTML = `<div class="p-5 rounded-2xl bg-cardBg text-center text-gray-300 text-sm border border-gray-700">У цьому місяці поки немає бронювань.</div>`;
                     } else {
                         let mHtml = `<div class="text-sm font-bold text-accentCyan uppercase tracking-wider mb-3">Бронювання за місяць (${currentMonthBookings.length}):</div>`;
-                        currentMonthBookings.forEach(b => {
-                            const statusInfo = getBookingStatusInfo(b, todayIso);
-                            const guestsCountText = b.guest_count ? `👥 ${b.guest_count} гостей` : '';
-                            
-                            const hasTurnaround = bookings.some(other => 
-                                other.id !== b.id &&
-                                other.room_type && b.room_type &&
-                                other.room_type.split(' (')[0].trim().toLowerCase() === b.room_type.split(' (')[0].trim().toLowerCase() &&
-                                String(other.room_number) === String(b.room_number) &&
-                                other.start_date === b.end_date
-                            );
+                        matrixBlocks.forEach(block => {
+                            const slotSet = new Set(block.rooms.map(r => r.slotKey));
+                            const blockBookings = currentMonthBookings.filter(b => slotSet.has(normalizeSlotKey(b)));
+                            if (blockBookings.length === 0) return;
 
-                            let turnaroundTag = '';
-                            if (hasTurnaround) {
-                                turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-rose-700 px-3 py-1.5 rounded-xl border border-rose-400 inline-flex items-center gap-2"><i class="fa-solid fa-arrows-rotate"></i> Стыковка: сразу заезд другой семьи!</div>`;
-                            } else if (todayIso === b.end_date) {
-                                turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-sky-700 px-3 py-1.5 rounded-xl border border-sky-400 inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Виїзд (прибирання номера)</div>`;
-                            }
-
-                            const bJson = encodeURIComponent(JSON.stringify(b));
-                            
-                            mHtml += `
-                                <div class="p-4 sm:p-5 rounded-2xl ${statusInfo.cardClass} shadow-xl relative">
-                                    <div class="flex justify-between items-start gap-2 mb-2">
-                                        <div>
-                                            <span class="text-xs font-black ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block mb-1.5">${statusInfo.label}</span>
-                                            <h4 class="text-xl font-extrabold text-white leading-snug">${b.guest_name}</h4>
+                            mHtml += `<div class="space-y-3 pt-2"><div class="text-xs font-extrabold uppercase tracking-wider text-accentCyan bg-darkBg/90 px-3 py-2 rounded-xl border border-cyan-500/30">${block.title}</div>`;
+                            blockBookings.forEach(b => {
+                                const slotKey = normalizeSlotKey(b);
+                                const statusInfo = getBookingStatusInfo(b, todayIso);
+                                const guestsCountText = b.guest_count ? `👥 ${b.guest_count} гостей` : '';
+                                const hasTurnaround = bookings.some(other =>
+                                    other.id !== b.id &&
+                                    normalizeSlotKey(other) === slotKey &&
+                                    other.start_date === b.end_date
+                                );
+                                let turnaroundTag = '';
+                                if (hasTurnaround) {
+                                    turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-rose-700 px-3 py-1.5 rounded-xl border border-rose-400 inline-flex items-center gap-2"><i class="fa-solid fa-arrows-rotate"></i> Стыковка: сразу заезд другой семьи!</div>`;
+                                } else if (todayIso === b.end_date) {
+                                    turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-sky-700 px-3 py-1.5 rounded-xl border border-sky-400 inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Виїзд (прибирання номера)</div>`;
+                                }
+                                const bJson = encodeURIComponent(JSON.stringify(b));
+                                mHtml += `
+                                    <div class="p-4 sm:p-5 rounded-2xl ${statusInfo.cardClass} shadow-xl relative">
+                                        <div class="flex justify-between items-start gap-2 mb-2">
+                                            <div>
+                                                <span class="text-xs font-black ${statusInfo.badgeClass} px-2.5 py-1 rounded-lg uppercase tracking-wide inline-block mb-1.5">${statusInfo.label}</span>
+                                                <h4 class="text-xl font-extrabold text-white leading-snug">${b.guest_name}</h4>
+                                            </div>
+                                            <div class="text-right flex-shrink-0">
+                                                <span class="text-priceYellow font-black text-xl block">${Number(b.total_price).toLocaleString()} ₴</span>
+                                            </div>
                                         </div>
-                                        <div class="text-right flex-shrink-0">
-                                            <span class="text-priceYellow font-black text-xl block">${Number(b.total_price).toLocaleString()} ₴</span>
+                                        <div class="text-sm text-cyan-200 font-bold mb-2">
+                                            🏨 ${b.room_type} — ${slotKey} ${guestsCountText ? '• ' + guestsCountText : ''}
+                                        </div>
+                                        <div class="bg-black/40 p-3 rounded-xl border border-white/10 space-y-1 mb-3 text-sm">
+                                            <div class="text-white font-semibold"><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>${formatDateUa(b.start_date)} — ${formatDateUa(b.end_date)}</div>
+                                            <div class="text-cyan-300 font-bold"><i class="fa-regular fa-clock mr-1.5 text-accentCyan"></i>${statusInfo.timeHint}</div>
+                                        </div>
+                                        ${turnaroundTag}
+                                        <div class="flex gap-2.5 mt-4 pt-3 border-t border-white/10">
+                                            <a href="tel:${b.guest_phone}" onclick="event.stopPropagation()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                                                <i class="fa-solid fa-phone text-base"></i> Зателефонувати гостю
+                                            </a>
+                                            <button type="button" onclick='openBookingModal(decodeURIComponent("${bJson}"))' class="py-3 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm border border-gray-600 transition-all cursor-pointer">
+                                                Деталі
+                                            </button>
                                         </div>
                                     </div>
-
-                                    <div class="text-sm text-cyan-200 font-bold mb-2">
-                                        🏨 ${b.room_type} — Номер №${b.room_number} ${guestsCountText ? '• ' + guestsCountText : ''}
-                                    </div>
-
-                                    <div class="bg-black/40 p-3 rounded-xl border border-white/10 space-y-1 mb-3 text-sm">
-                                        <div class="text-white font-semibold"><i class="fa-regular fa-calendar mr-1.5 text-accentCyan"></i>${formatDateUa(b.start_date)} — ${formatDateUa(b.end_date)}</div>
-                                        <div class="text-cyan-300 font-bold"><i class="fa-regular fa-clock mr-1.5 text-accentCyan"></i>${statusInfo.timeHint}</div>
-                                    </div>
-
-                                    ${turnaroundTag}
-
-                                    <div class="flex gap-2.5 mt-4 pt-3 border-t border-white/10">
-                                        <a href="tel:${b.guest_phone}" onclick="event.stopPropagation()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center text-sm shadow-md transition-all flex items-center justify-center gap-2">
-                                            <i class="fa-solid fa-phone text-base"></i> Зателефонувати гостю
-                                        </a>
-                                        <button type="button" onclick='openBookingModal(decodeURIComponent("${bJson}"))' class="py-3 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm border border-gray-600 transition-all cursor-pointer">
-                                            Деталі
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
+                                `;
+                            });
+                            mHtml += `</div>`;
                         });
                         mobileListContainer.innerHTML = mHtml;
                     }
                 }
 
-                let html = `<table class="w-full border-collapse text-xs"><thead><tr class="border-b border-gray-800">`;
-                html += `<th class="p-2 text-left text-gray-400 font-semibold w-40 sticky left-0 bg-cardBg z-10">Номер</th>`;
+                // Десктопная шахматка — 3 отдельные таблицы (блоки идут отдельно друг от друга)
+                let html = `<div class="space-y-8">`;
 
-                for (let d = 1; d <= daysInMonth; d++) {
-                    const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                    const isTodayCol = (colIso === todayIso);
-                    const thClass = isTodayCol ? "p-1 text-center text-emerald-400 font-extrabold w-8 bg-emerald-950/30 rounded-t" : "p-1 text-center text-gray-400 font-medium w-8";
-                    html += `<th class="${thClass}">${d}</th>`;
-                }
-                html += `</tr></thead><tbody>`;
+                matrixBlocks.forEach(block => {
+                    html += `<div class="rounded-2xl border border-cyan-500/30 bg-darkBg/40 overflow-hidden">`;
+                    html += `<div class="px-4 py-3 bg-cyan-950/40 border-b border-cyan-500/25 flex items-center justify-between"><span class="font-bold text-accentCyan text-sm uppercase tracking-wider">${block.title}</span></div>`;
+                    html += `<table class="w-full border-collapse text-xs"><thead><tr class="border-b border-gray-800">`;
+                    html += `<th class="p-2 text-left text-gray-400 font-semibold w-48 sticky left-0 bg-cardBg z-10">Номер</th>`;
+                    for (let d = 1; d <= daysInMonth; d++) {
+                        const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                        const isTodayCol = (colIso === todayIso);
+                        const thClass = isTodayCol
+                            ? "p-1 text-center text-emerald-400 font-extrabold w-8 bg-emerald-950/30 rounded-t"
+                            : "p-1 text-center text-gray-400 font-medium w-8";
+                        html += `<th class="${thClass}">${d}</th>`;
+                    }
+                    html += `</tr></thead><tbody>`;
 
-                roomsStructure.forEach(group => {
-                    html += `<tr class="bg-darkBg/40"><td colspan="${daysInMonth + 1}" class="p-2 font-bold text-accentCyan text-xs uppercase tracking-wider border-t border-gray-800">${group.category}</td></tr>`;
-
-                    for (let rNum = 1; rNum <= group.count; rNum++) {
+                    block.rooms.forEach(room => {
                         html += `<tr class="border-b border-gray-800/40 hover:bg-gray-800/20">`;
-                        html += `<td class="p-2 text-white font-medium sticky left-0 bg-cardBg z-10 border-r border-gray-800">№${rNum}</td>`;
+                        html += `<td class="p-2 text-white font-medium sticky left-0 bg-cardBg z-10 border-r border-gray-800">${room.label}</td>`;
 
                         for (let d = 1; d <= daysInMonth; d++) {
                             const cellDateIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -2283,17 +2400,10 @@
                             let checkinBooking = null;
 
                             for (let b of bookings) {
-                                const bTypeClean = b.room_type ? b.room_type.split(' (')[0].trim().toLowerCase() : '';
-                                if (bTypeClean === group.category.trim().toLowerCase() && String(b.room_number) === String(rNum)) {
-                                    if (cellDateIso > b.start_date && cellDateIso < b.end_date) {
-                                        activeBooking = b;
-                                    }
-                                    if (cellDateIso === b.start_date) {
-                                        checkinBooking = b;
-                                    }
-                                    if (cellDateIso === b.end_date) {
-                                        checkoutBooking = b;
-                                    }
+                                if (normalizeSlotKey(b) === room.slotKey) {
+                                    if (cellDateIso > b.start_date && cellDateIso < b.end_date) activeBooking = b;
+                                    if (cellDateIso === b.start_date) checkinBooking = b;
+                                    if (cellDateIso === b.end_date) checkoutBooking = b;
                                 }
                             }
 
@@ -2303,10 +2413,10 @@
                             let cellInner = "";
 
                             if (checkoutBooking && checkinBooking) {
-                                bgClass = isTodayCell 
-                                    ? "bg-emerald-600 text-white border-emerald-400 font-bold shadow-sm" 
-                                    : "bg-sky-600/85 text-white border-sky-400/70 font-bold shadow-sm";
-                                titleText = `Стиковка: Виїзд (${checkoutBooking.guest_name}) та Заїзд (${checkinBooking.guest_name})`;
+                                bgClass = isTodayCell
+                                    ? "bg-emerald-600 text-white border-emerald-400 font-bold shadow-sm"
+                                    : "bg-rose-600 text-white border-rose-400 font-bold shadow-sm";
+                                titleText = `Стыковка: Виїзд (${checkoutBooking.guest_name}) та Заїзд (${checkinBooking.guest_name})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '🔄';
@@ -2327,7 +2437,7 @@
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkoutBooking) {
-                                bgClass = "bg-purple-700/75 text-white border-purple-500/60 font-semibold";
+                                bgClass = "bg-sky-600/85 text-white border-sky-400/70 font-semibold";
                                 titleText = `Виїзд гостя до 10:00 (вільно після): ${checkoutBooking.guest_name}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkoutBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
@@ -2337,10 +2447,12 @@
                             html += `<td class="p-1 text-center"><div ${clickAction} class="h-7 rounded border ${bgClass} flex items-center justify-center cursor-pointer transition-transform hover:scale-110 text-[10px]" title="${titleText}">${cellInner}</div></td>`;
                         }
                         html += `</tr>`;
-                    }
+                    });
+
+                    html += `</tbody></table></div>`;
                 });
 
-                html += `</tbody></table>`;
+                html += `</div>`;
                 container.innerHTML = html;
             }
 
@@ -2350,17 +2462,16 @@
 
                 const todayIso = getTodayIsoString();
                 const statusInfo = getBookingStatusInfo(bookingObj, todayIso);
+                const slotKey = normalizeSlotKey(bookingObj);
+                const blockName = getBlockNameBySlot(slotKey);
 
                 let matchedNext = null;
                 if (globalBookingsCache && globalBookingsCache.length > 0) {
-                    matchedNext = globalBookingsCache.find(b => {
-                        const bTypeClean = b.room_type ? b.room_type.split(' (')[0].trim().toLowerCase() : '';
-                        const objTypeClean = bookingObj.room_type ? bookingObj.room_type.split(' (')[0].trim().toLowerCase() : '';
-                        return b.id !== bookingObj.id &&
-                               bTypeClean === objTypeClean &&
-                               String(b.room_number) === String(bookingObj.room_number) &&
-                               b.start_date === bookingObj.end_date;
-                    });
+                    matchedNext = globalBookingsCache.find(b =>
+                        b.id !== bookingObj.id &&
+                        normalizeSlotKey(b) === slotKey &&
+                        b.start_date === bookingObj.end_date
+                    );
                 }
 
                 bookingModalBox.className = `border-2 ${statusInfo.modalBorderClass} rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto`;
@@ -2406,7 +2517,8 @@
                     <div class="space-y-2 pt-1">
                         <div class="flex justify-between"><span class="text-gray-400">Гість:</span> <span class="text-white font-bold">${bookingObj.guest_name}</span></div>
                         <div class="flex justify-between"><span class="text-gray-400">Телефон:</span> <a href="tel:${bookingObj.guest_phone}" class="text-accentCyan font-bold underline">${bookingObj.guest_phone}</a></div>
-                        <div class="flex justify-between"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold">${bookingObj.room_type} (№${bookingObj.room_number})</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Блок:</span> <span class="text-accentCyan font-bold">${blockName}</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Номер:</span> <span class="text-white font-semibold">${bookingObj.room_type} (${slotKey})</span></div>
                         <div class="flex justify-between"><span class="text-gray-400">Кількість гостей:</span> <span class="text-white font-bold">${guestsText}</span></div>
                     </div>
 
