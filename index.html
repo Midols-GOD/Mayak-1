@@ -2287,6 +2287,23 @@
             }
 
             let globalBookingsCache = [];
+            const FALLBACK_BOOKINGS_KEY = 'mayak_admin_bookings_fallback_v1';
+
+            function readFallbackBookings() {
+                try {
+                    const raw = localStorage.getItem(FALLBACK_BOOKINGS_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function writeFallbackBookings(list) {
+                try {
+                    localStorage.setItem(FALLBACK_BOOKINGS_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
 
             async function loadMatrixData() {
                 const year = currentViewDate.getFullYear();
@@ -2297,16 +2314,24 @@
                 const todayIso = getTodayIsoString();
 
                 let bookings = [];
+                let loadedFromSupabase = false;
                 try {
                     if (supabaseClient) {
                         const { data, error } = await supabaseClient
                             .from('bookings')
                             .select('*')
                             .neq('status', 'cancelled');
-                        if (!error && data) bookings = data;
+                        if (!error && Array.isArray(data)) {
+                            bookings = data;
+                            loadedFromSupabase = true;
+                            writeFallbackBookings(data);
+                        }
                     }
                 } catch (e) {
                     console.warn('Помилка завантаження шахмітки:', e);
+                }
+                if (!loadedFromSupabase) {
+                    bookings = readFallbackBookings();
                 }
                 globalBookingsCache = bookings;
 
@@ -2445,21 +2470,21 @@
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkinBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
+                                    ? "bg-zinc-700/90 text-zinc-300 border-zinc-500/80"
                                     : "bg-[#b37d24] text-white border-[#deb05b] border-l-4 border-l-white/85 font-semibold";
                                 titleText = `Заїзд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (activeBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
+                                    ? "bg-zinc-700/90 text-zinc-300 border-zinc-500/80"
                                     : "bg-[#b37d24] text-white border-[#d49f46] font-semibold";
                                 titleText = `Гість: ${activeBooking.guest_name} | Заїзд: ${formatDateUa(activeBooking.start_date)} - Виїзд: ${formatDateUa(activeBooking.end_date)}`;
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkoutBooking) {
                                 bgClass = isPastCell
-                                    ? "bg-zinc-700/75 text-zinc-300 border-zinc-500/70"
+                                    ? "bg-zinc-700/90 text-zinc-300 border-zinc-500/80"
                                     : "bg-[#356f9c] text-white border-[#6ba6d1] border-r-4 border-r-white/85 font-medium";
                                 titleText = `Виїзд гостя до 10:00 (вільно після): ${checkoutBooking.guest_name}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkoutBooking));
