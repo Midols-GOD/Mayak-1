@@ -921,17 +921,22 @@
     </section>
 
     <!-- ШАХМАТНА ДОШКА ЗАЙНЯТОСТІ (АДМІН-ПАНЕЛЬ) -->
-    <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden hero-dots">
-        <div class="bg-cardBg/95 rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-2xl hero-dots">
+    <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden">
+        <div class="bg-cardBg/95 rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-2xl">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                 <div>
                     <h3 class="text-2xl font-bold text-white mb-1"><i class="fa-solid fa-table-cells text-accentCyan mr-2"></i>Шахматная доска занятости (Админ)</h3>
                     <p class="text-gray-400 text-sm">Визуальный контроль занятости и управление бронированиями</p>
                 </div>
-                <div class="flex items-center space-x-3 bg-darkBg px-4 py-2 rounded-xl border border-gray-800">
-                    <button type="button" id="matrixPrevMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
-                    <span id="matrixMonthTitle" class="text-white font-bold text-sm uppercase tracking-wider">Июль 2026</span>
-                    <button type="button" id="matrixNextMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="openAdminCreateBookingBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-sm shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-all cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>Создать бронь
+                    </button>
+                    <div class="flex items-center space-x-3 bg-darkBg px-4 py-2 rounded-xl border border-gray-800">
+                        <button type="button" id="matrixPrevMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
+                        <span id="matrixMonthTitle" class="text-white font-bold text-sm uppercase tracking-wider">Июль 2026</span>
+                        <button type="button" id="matrixNextMonth" class="text-accentCyan hover:text-white px-2 cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
                 </div>
             </div>
 
@@ -963,8 +968,7 @@
                 </div>
             </div>
 
-            <!-- Зручний мобільний список броней -->
-            <div id="adminMobileBookingsList" class="block sm:hidden mb-4 space-y-4"></div>
+
 
             <!-- Шахматна таблиця (для ПК та телефонів з горизонтальною прокруткою) -->
             <div class="mb-4 block">
@@ -1335,6 +1339,120 @@
                 </button>
                 <button type="button" id="deleteBookingBtn" class="w-1/2 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition-all cursor-pointer">
                     <i class="fa-solid fa-trash-can mr-1.5"></i>Скасувати бронь
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ БРОНИ АДМИНИСТРАТОРОМ -->
+    <div id="adminCreateBookingModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardBg border-2 border-accentCyan/45 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-xl">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Создать бронь</h3>
+                        <p class="text-xs text-gray-400">Ручное добавление гостя в шахматку</p>
+                    </div>
+                </div>
+                <button type="button" id="closeAdminCreateTopX" class="text-gray-400 hover:text-white text-xl p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3.5 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Категория номера *</label>
+                        <select id="adminCreateCategory" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                            <option value="2-х місний номер" data-price="800" data-max="2">2-х місний (800 ₴)</option>
+                            <option value="3-х місний номер" data-price="1050" data-max="3">3-х місний (1 050 ₴)</option>
+                            <option value="4-х місний номер" data-price="1400" data-max="4">4-х місний (1 400 ₴)</option>
+                            <option value="Номер «Люкс»" data-price="1500" data-max="4">Номер «Люкс» (1 500 ₴)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Номер в шахматке *</label>
+                        <select id="adminCreateSlot" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                            <option value="AUTO">Автоматически (свободный)</option>
+                            <option value="Люкс №1">Люкс №1</option>
+                            <option value="Люкс №2">Люкс №2</option>
+                            <option value="Люкс №3">Люкс №3</option>
+                            <option value="Люкс №4">Люкс №4</option>
+                            <option value="Каменный №1">Каменный №1 (3-мест.)</option>
+                            <option value="Каменный №2">Каменный №2 (3-мест.)</option>
+                            <option value="Деревянный №1">Деревянный №1 (3-мест.)</option>
+                            <option value="Деревянный №2">Деревянный №2 (4-мест.)</option>
+                            <option value="Деревянный №3">Деревянный №3 (3-мест.)</option>
+                            <option value="Деревянный №4">Деревянный №4 (4-мест.)</option>
+                            <option value="Деревянный №5">Деревянный №5 (4-мест.)</option>
+                            <option value="Деревянный №6">Деревянный №6 (3-мест.)</option>
+                            <option value="Деревянный №7">Деревянный №7 (2-мест.)</option>
+                            <option value="Деревянный №8">Деревянный №8 (4-мест.)</option>
+                            <option value="Деревянный №9">Деревянный №9 (4-мест.)</option>
+                            <option value="Деревянный №10">Деревянный №10 (4-мест.)</option>
+                            <option value="Деревянный №11">Деревянный №11 (4-мест.)</option>
+                            <option value="Деревянный №12">Деревянный №12 (2-мест.)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Заезд (с 12:00) *</label>
+                        <input type="date" id="adminCreateStartDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Выезд (до 10:00) *</label>
+                        <input type="date" id="adminCreateEndDate" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Имя и фамилия гостя *</label>
+                        <input type="text" id="adminCreateGuestName" placeholder="Например: Иван Петров" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Телефон *</label>
+                        <input type="tel" id="adminCreateGuestPhone" maxlength="18" placeholder="+380..." class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Количество людей *</label>
+                        <input type="number" id="adminCreateGuestCount" min="1" max="4" value="2" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-white focus:outline-none">
+                    </div>
+                    <label class="flex items-center space-x-2.5 bg-darkBg border border-gray-700 hover:border-accentCyan rounded-xl px-3.5 py-2.5 cursor-pointer transition-all">
+                        <input type="checkbox" id="adminCreateMeals" class="w-4 h-4 rounded border-gray-600 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer">
+                        <span class="text-xs text-gray-200 select-none">Питание на 1-й день</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Общая сумма (₴)</label>
+                        <input type="number" id="adminCreateTotalPrice" min="0" value="0" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-accentCyan font-bold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-300 uppercase mb-1">Предоплата (₴)</label>
+                        <input type="number" id="adminCreatePrepayPrice" min="0" value="0" class="w-full bg-darkBg border border-gray-700 focus:border-accentCyan rounded-xl px-3.5 py-2.5 text-priceYellow font-bold focus:outline-none">
+                    </div>
+                </div>
+                <div id="adminCreateCalcHint" class="text-xs text-gray-400 bg-darkBg/60 px-3 py-2 rounded-xl border border-gray-800">
+                    Выберите даты, чтобы автоматически посчитать стоимость и предоплату (1 день).
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-5">
+                <button type="button" id="cancelAdminCreateBtn" class="w-1/2 py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-sm transition-all cursor-pointer">
+                    Отмена
+                </button>
+                <button type="button" id="saveAdminCreateBtn" class="w-1/2 py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-sm shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-all cursor-pointer">
+                    <i class="fa-solid fa-check mr-1.5"></i>Сохранить
                 </button>
             </div>
         </div>
@@ -2746,6 +2864,231 @@
                     if (!document.hidden) loadMatrixData();
                 }, 15000);
             }
+        });
+        // 6. РУЧНОЕ СОЗДАНИЕ БРОНИ В АДМИНКЕ
+        document.addEventListener('DOMContentLoaded', function() {
+            const openBtn = document.getElementById('openAdminCreateBookingBtn');
+            const modal = document.getElementById('adminCreateBookingModal');
+            const closeX = document.getElementById('closeAdminCreateTopX');
+            const cancelBtn = document.getElementById('cancelAdminCreateBtn');
+            const saveBtn = document.getElementById('saveAdminCreateBtn');
+
+            if (!openBtn || !modal) return;
+
+            const catSelect = document.getElementById('adminCreateCategory');
+            const slotSelect = document.getElementById('adminCreateSlot');
+            const startInput = document.getElementById('adminCreateStartDate');
+            const endInput = document.getElementById('adminCreateEndDate');
+            const nameInput = document.getElementById('adminCreateGuestName');
+            const phoneInput = document.getElementById('adminCreateGuestPhone');
+            const countInput = document.getElementById('adminCreateGuestCount');
+            const mealsCheck = document.getElementById('adminCreateMeals');
+            const totalInput = document.getElementById('adminCreateTotalPrice');
+            const prepayInput = document.getElementById('adminCreatePrepayPrice');
+            const hintEl = document.getElementById('adminCreateCalcHint');
+
+            function getAdminNightRate(catName, guests, baseRate) {
+                if (catName === 'Номер «Люкс»' && guests === 4) return 2000;
+                return baseRate;
+            }
+
+            function recalcAdminCreate() {
+                const selectedOpt = catSelect.options[catSelect.selectedIndex];
+                const catName = catSelect.value;
+                const basePrice = parseInt(selectedOpt.getAttribute('data-price') || '800', 10);
+                const guests = Math.max(1, parseInt(countInput.value || '1', 10));
+                const nightRate = getAdminNightRate(catName, guests, basePrice);
+
+                if (startInput.value && endInput.value && endInput.value > startInput.value) {
+                    const d1 = new Date(startInput.value + 'T00:00:00');
+                    const d2 = new Date(endInput.value + 'T00:00:00');
+                    const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                    const roomSum = nights * nightRate;
+                    const mealRate = nights >= 3 ? 550 : 600;
+                    const mealsSum = mealsCheck.checked ? guests * mealRate : 0;
+                    const total = roomSum + mealsSum;
+
+                    totalInput.value = total;
+                    prepayInput.value = nightRate;
+                    hintEl.textContent = `${nights} ноч. × ${nightRate.toLocaleString()} ₴ = ${roomSum.toLocaleString()} ₴` +
+                        (mealsCheck.checked ? ` + питание 1 д. (${guests} × ${mealRate} ₴ = ${mealsSum.toLocaleString()} ₴)` : '') +
+                        `. Предоплата (1 день): ${nightRate.toLocaleString()} ₴.`;
+                } else {
+                    prepayInput.value = nightRate;
+                    hintEl.textContent = 'Выберите даты заезда и выезда для расчёта полной суммы.';
+                }
+            }
+
+            function openModal() {
+                const now = new Date();
+                const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                if (!startInput.value) startInput.value = toIso(now);
+                if (!endInput.value) {
+                    const tmr = new Date(now);
+                    tmr.setDate(tmr.getDate() + 3);
+                    endInput.value = toIso(tmr);
+                }
+                recalcAdminCreate();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            openBtn.addEventListener('click', openModal);
+            closeX.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', closeModal);
+
+            catSelect.addEventListener('change', recalcAdminCreate);
+            startInput.addEventListener('change', recalcAdminCreate);
+            endInput.addEventListener('change', recalcAdminCreate);
+            countInput.addEventListener('input', recalcAdminCreate);
+            mealsCheck.addEventListener('change', recalcAdminCreate);
+
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/[^\d+\-\s()]/g, '');
+            });
+
+            function getAdminCandidates(catName) {
+                if (catName === 'Номер «Люкс»') return ['Люкс №1', 'Люкс №2', 'Люкс №3', 'Люкс №4'];
+                if (catName === '2-х місний номер') return ['Деревянный №7', 'Деревянный №12'];
+                if (catName === '4-х місний номер') return ['Деревянный №2', 'Деревянный №4', 'Деревянный №5', 'Деревянный №8', 'Деревянный №9', 'Деревянный №10', 'Деревянный №11'];
+                return ['Каменный №1', 'Каменный №2', 'Деревянный №1', 'Деревянный №3', 'Деревянный №6'];
+            }
+
+            saveBtn.addEventListener('click', async function() {
+                const startDate = startInput.value;
+                const endDate = endInput.value;
+                const guestName = nameInput.value.trim();
+                const guestPhone = phoneInput.value.trim();
+                const catName = catSelect.value;
+                const guests = Math.max(1, parseInt(countInput.value || '1', 10));
+                const hasMeals = mealsCheck.checked;
+                const total = Math.max(0, parseInt(totalInput.value || '0', 10));
+                const prepay = Math.max(0, parseInt(prepayInput.value || '0', 10));
+
+                if (!startDate || !endDate || endDate <= startDate) {
+                    showCustomNotice({ title: 'Проверьте даты', message: 'Дата выезда должна быть позже даты заезда.', type: 'warning' });
+                    return;
+                }
+                if (!guestName) {
+                    showCustomNotice({ title: 'Укажите имя', message: 'Введите имя и фамилию гостя.', type: 'warning' });
+                    return;
+                }
+                if (!guestPhone) {
+                    showCustomNotice({ title: 'Укажите телефон', message: 'Введите номер телефона гостя.', type: 'warning' });
+                    return;
+                }
+
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Сохраняем...';
+
+                try {
+                    if (!supabaseClient) throw new Error('Supabase client not initialized');
+
+                    const { data: existingBookings, error: fetchError } = await supabaseClient
+                        .from('bookings')
+                        .select('room_number, start_date, end_date, status, room_type');
+                    if (fetchError) throw fetchError;
+                    const active = (existingBookings || []).filter(b => b.status !== 'cancelled');
+
+                    const normalize = (b) => {
+                        const raw = String(b.room_number || '').trim();
+                        const t = (b.room_type || '').split(' (')[0].trim().toLowerCase();
+                        if (raw.toLowerCase().includes('каменный') || raw.toLowerCase().includes('камінний')) return raw.includes('2') ? 'Каменный №2' : 'Каменный №1';
+                        if (raw.startsWith('Люкс ') || raw.startsWith('Деревянный ') || raw.startsWith('Каменный ')) return raw;
+                        if (t.includes('люкс')) return `Люкс №${raw.replace(/[^0-9]/g, '') || '1'}`;
+                        const num = raw.replace(/[^0-9]/g, '');
+                        return num ? `Деревянный №${num}` : raw;
+                    };
+
+                    const isSlotFree = (slotKey) => {
+                        return !active.some(b => {
+                            if (normalize(b) !== slotKey) return false;
+                            return (startDate < b.end_date && endDate > b.start_date);
+                        });
+                    };
+
+                    let assignedSlot = slotSelect.value;
+                    if (assignedSlot === 'AUTO') {
+                        const candidates = getAdminCandidates(catName);
+                        assignedSlot = candidates.find(isSlotFree) || null;
+                    } else if (!isSlotFree(assignedSlot)) {
+                        showCustomNotice({
+                            title: 'Номер занят',
+                            message: `«${assignedSlot}» уже занят на выбранные даты. Выберите другой номер или вариант «Автоматически».`,
+                            type: 'error'
+                        });
+                        return;
+                    }
+
+                    if (!assignedSlot) {
+                        showCustomNotice({
+                            title: 'Нет свободных номеров',
+                            message: 'В этой категории все номера заняты на выбранные даты.',
+                            type: 'error'
+                        });
+                        return;
+                    }
+
+                    const d1 = new Date(startDate + 'T00:00:00');
+                    const d2 = new Date(endDate + 'T00:00:00');
+                    const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                    const mealRate = nights >= 3 ? 550 : 600;
+
+                    const payload = {
+                        room_type: catName + (hasMeals ? ` (+ харчування 1 д. × ${mealRate} ₴)` : ''),
+                        room_number: assignedSlot,
+                        start_date: startDate,
+                        end_date: endDate,
+                        guest_name: guestName,
+                        guest_phone: guestPhone,
+                        guest_count: guests,
+                        total_price: total,
+                        prepay_price: prepay,
+                        status: 'new'
+                    };
+
+                    let { error: insertError } = await supabaseClient.from('bookings').insert([payload]);
+                    if (insertError && (insertError.message && insertError.message.includes('guest_count') || insertError.code === '42703' || insertError.code === 'PGRST204')) {
+                        const { guest_count, ...fallback } = payload;
+                        const retry = await supabaseClient.from('bookings').insert([fallback]);
+                        insertError = retry.error;
+                    }
+                    if (insertError) throw insertError;
+
+                    closeModal();
+                    nameInput.value = '';
+                    phoneInput.value = '';
+                    mealsCheck.checked = false;
+                    slotSelect.value = 'AUTO';
+
+                    if (typeof loadMatrixData === 'function') {
+                        loadMatrixData();
+                    } else {
+                        location.reload();
+                    }
+
+                    showCustomNotice({
+                        title: 'Бронь добавлена!',
+                        message: `Гость ${guestName} записан в «${assignedSlot}» (${startDate} - ${endDate}). Предоплата: ${prepay.toLocaleString()} ₴.`,
+                        type: 'success'
+                    });
+                } catch (err) {
+                    console.error('Admin create booking error:', err);
+                    showCustomNotice({
+                        title: 'Ошибка сохранения',
+                        message: 'Не удалось сохранить бронь в Supabase.',
+                        type: 'error'
+                    });
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i>Сохранить';
+                }
+            });
         });
     </script>
 
