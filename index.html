@@ -717,19 +717,46 @@
                         </div>
                         <h3 class="text-xl font-bold text-white mb-3">Знижка для УБД</h3>
                         
-                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-3 text-sm text-gray-300">
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+                            Дякуємо нашим захисникам і захисницям! Для учасників бойових дій та їхніх родин діють постійні спеціальні умови на весь сезон.
+                        </p>
+
+                        <div class="bg-cyan-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span>Проживання (будь-яка категорія):</span>
+                                <span class="text-priceYellow font-extrabold">-10%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>Комплексне харчування (на будь-який заїзд):</span>
+                                <span class="text-priceYellow font-extrabold">550 ₴ / ос.</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-gray-300 pt-1.5 border-t border-accentCyan/20 leading-relaxed">
+                                <strong class="text-accentCyan">Без обмежень за тривалістю:</strong> знижка на харчування 550 ₴ діє навіть на заїзд від 1–2 днів (замість 600 ₴).
+                            </p>
+                        </div>
+
+                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-2.5 text-xs sm:text-sm text-gray-300">
+                            <div class="text-xs font-bold text-accentCyan uppercase tracking-wider mb-1">Що входить безкоштовно</div>
                             <div class="flex items-start space-x-2.5">
                                 <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-white">Знижка 10% для УБД</strong> на проживання при пред'явленні посвідчення учасника бойових дій.</div>
+                                <div><strong class="text-white">Пріоритетний підбір номера:</strong> допомагаємо знайти зручні варіанти навіть у пік сезону.</div>
                             </div>
                             <div class="flex items-start space-x-2.5">
                                 <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div>Допомагаємо навіть у розпал сезону підібрати номери для людей з УБД.</div>
+                                <div><strong class="text-white">Парковка та Wi-Fi:</strong> безкоштовне місце для авто на території бази та інтернет.</div>
+                            </div>
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div><strong class="text-white">Мангальна зона:</strong> вільний доступ до зони барбекю для спокійного сімейного вечора.</div>
+                            </div>
+                            <div class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
+                                <div><strong class="text-white">Гнучкий заїзд/виїзд:</strong> за наявності вільних місць йдемо назустріч по часу заселення.</div>
                             </div>
                         </div>
 
                         <p class="text-xs text-gray-400 mb-4">
-                            Попередьте адміністратора про наявність посвідчення УБД під час дзвінка або підтвердження броні.
+                            Попередьте адміністратора про наявність посвідчення УБД під час дзвінка або просто відмітьте галочку в формі бронювання нижче.
                         </p>
                     </div>
 
@@ -743,8 +770,8 @@
                 <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Бронювання</h2>
             </div>
 
-            <div class="max-w-4xl mx-auto">
-                <div id="calculator" class="bg-cardBg rounded-3xl p-6 sm:p-10 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
+            <div class="max-w-2xl mx-auto">
+                <div id="calculator" class="bg-cardBg rounded-3xl p-5 sm:p-7 border border-accentCyan/30 shadow-2xl relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-l from-accentBlue to-accentCyan text-darkBg font-extrabold text-xs px-4 py-1.5 rounded-bl-2xl uppercase tracking-wider">
                         Бронювання
                     </div>
@@ -752,9 +779,9 @@
                     <div class="max-w-2xl mx-auto text-center mb-8">
                         <h3 class="text-2xl font-bold text-white mb-2 mt-2">Оберіть дати відпочинку</h3>
                         <p class="text-gray-400 text-sm">Виберіть категорію номера, кількість гостей, натисніть на календар та вкажіть дати.</p>
-                        <div id="offseasonNoticeBanner" class="mt-4 px-4 py-3 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs sm:text-sm font-medium">
+                        <div id="offseasonNoticeBanner" class="mt-3 px-4 py-2.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-xs sm:text-sm font-medium inline-block">
                             <i class="fa-solid fa-snowflake mr-1.5 text-amber-400"></i>
-                            Сейчас межсезонье — база не принимает гостей, онлайн-бронирование закрыто.
+                            Зараз міжсезоння — база тимчасово не приймає гостей, онлайн-бронювання закрито.
                         </div>
                     </div>
 
@@ -763,7 +790,7 @@
                             <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Номер:</label>
                             <input type="hidden" id="calcRoomType" value="2-х місний номер" data-label="2-х місний номер" data-base-price="800">
                             
-                            <button type="button" id="roomDropdownBtn" class="w-full bg-darkBg border border-accentCyan/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
+                            <button type="button" id="roomDropdownBtn" class="w-full bg-darkBg border border-accentCyan/40 hover:border-accentCyan rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between transition-all shadow-sm cursor-pointer">
                                 <span class="flex items-center space-x-2.5 overflow-hidden">
                                     <i class="fa-solid fa-bed text-accentCyan text-base flex-shrink-0"></i>
                                     <span id="roomDropdownLabel" class="text-white font-bold text-sm truncate">2-х місний номер</span>
@@ -813,7 +840,7 @@
                             <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Кількість гостей <span id="maxGuestsHint" class="text-accentCyan font-normal">(макс. 2)</span>:</label>
                             <input type="hidden" id="calcGuestCount" value="2">
                             
-                            <button type="button" id="guestDropdownBtn" class="w-full bg-darkBg border border-accentCyan/40 hover:border-accentCyan rounded-xl px-4 py-3.5 text-left flex items-center justify-between transition-all shadow-md cursor-pointer">
+                            <button type="button" id="guestDropdownBtn" class="w-full bg-darkBg border border-accentCyan/40 hover:border-accentCyan rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between transition-all shadow-sm cursor-pointer">
                                 <span class="flex items-center space-x-2.5 overflow-hidden">
                                     <i class="fa-solid fa-users text-accentCyan text-base flex-shrink-0"></i>
                                     <span id="guestDropdownLabel" class="text-white font-bold text-sm truncate">2 гостей</span>
@@ -831,7 +858,7 @@
 
                     <div class="mb-4">
                         <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Дати заїзду / виїзду:</label>
-                        <button type="button" id="calendarToggleBtn" class="w-full bg-darkBg border border-accentCyan/45 hover:border-accentCyan rounded-xl px-4 py-3.5 flex items-center justify-between text-left transition-all shadow-md cursor-pointer">
+                        <button type="button" id="calendarToggleBtn" class="w-full bg-darkBg border border-accentCyan/45 hover:border-accentCyan rounded-xl px-3.5 py-2.5 flex items-center justify-between text-left transition-all shadow-sm cursor-pointer">
                             <span class="flex items-center space-x-2.5 overflow-hidden">
                                 <i class="fa-regular fa-calendar-days text-accentCyan text-lg flex-shrink-0"></i>
                                 <span id="calendarBtnLabel" class="text-white font-bold text-sm truncate">Обрати дати заїзду та виїзду</span>
@@ -876,12 +903,19 @@
                         </div>
                     </div>
 
-                    <!-- ОПЦІЯ КОМПЛЕКСНОГО ХАРЧУВАННЯ (ОНЛАЙН НА 1 ДЕНЬ, ВІД 3 ДНІВ - 540 ₴ ЗАМІСТЬ 600 ₴) -->
-                    <div class="mb-5">
-                        <label class="flex items-center space-x-3 bg-darkBg border border-accentCyan/30 hover:border-accentCyan rounded-xl p-4 cursor-pointer transition-all shadow-md">
-                            <input type="checkbox" id="includeMeals" class="w-5 h-5 rounded border-gray-700 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer">
+                    <!-- ОПЦІЯ КОМПЛЕКСНОГО ХАРЧУВАННЯ ТА УБД -->
+                    <div class="space-y-2.5 mb-4">
+                        <label class="flex items-center space-x-3 bg-darkBg border border-accentCyan/30 hover:border-accentCyan rounded-xl px-3.5 py-3 cursor-pointer transition-all shadow-sm">
+                            <input type="checkbox" id="includeMeals" class="w-4 h-4 rounded border-gray-700 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer flex-shrink-0">
                             <span class="text-xs sm:text-sm text-gray-300 select-none flex-1">
-                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i> Додати комплексне домашнє харчування на один день</strong>
+                                <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i>Додати комплексне домашнє харчування на один день</strong>
+                            </span>
+                        </label>
+                        <label class="flex items-center space-x-3 bg-darkBg border border-amber-500/35 hover:border-amber-400 rounded-xl px-3.5 py-3 cursor-pointer transition-all shadow-sm">
+                            <input type="checkbox" id="includeUbd" class="w-4 h-4 rounded border-gray-700 text-amber-400 focus:ring-amber-400 bg-darkBg cursor-pointer flex-shrink-0">
+                            <span class="text-xs sm:text-sm text-gray-300 select-none flex-1">
+                                <strong class="text-white"><i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>Я УБД — застосувати знижку 10% на проживання</strong>
+                                <span class="block text-[11px] text-amber-200/80 mt-0.5">Комплексне харчування по 550 ₴/ос. на будь-який заїзд (за посвідченням)</span>
                             </span>
                         </label>
                     </div>
@@ -896,9 +930,13 @@
                                 <span>Проживання:</span>
                                 <span id="calcRoomPrice" class="text-white font-bold text-base sm:text-sm">0 ₴</span>
                             </div>
-                            <div id="calcMealsRow" class="flex justify-between text-base sm:text-sm text-gray-300 hidden">
+                            <div id="calcUbdRow" class="flex justify-between text-sm text-amber-300 hidden">
+                                <span>Знижка УБД (10%):</span>
+                                <span id="calcUbdDiscount" class="font-bold">-0 ₴</span>
+                            </div>
+                            <div id="calcMealsRow" class="flex justify-between text-sm text-gray-300 hidden">
                                 <span id="calcMealsLabel">Харчування (1 день):</span>
-                                <span id="calcMealsPrice" class="text-accentCyan font-bold text-base sm:text-sm">0 ₴</span>
+                                <span id="calcMealsPrice" class="text-accentCyan font-bold text-sm">0 ₴</span>
                             </div>
                             <div class="flex justify-between text-base sm:text-sm text-gray-300">
                                 <span>Передоплата (1 день):</span>
@@ -1702,6 +1740,7 @@
             
             const maxGuestsHint = document.getElementById('maxGuestsHint');
             const includeMealsCheckbox = document.getElementById('includeMeals');
+            const includeUbdCheckbox = document.getElementById('includeUbd');
 
             const toggleBtn = document.getElementById('calendarToggleBtn');
             const panel = document.getElementById('calendarPanel');
@@ -1713,6 +1752,8 @@
             const mealsRow = document.getElementById('calcMealsRow');
             const mealsLabel = document.getElementById('calcMealsLabel');
             const mealsDisplay = document.getElementById('calcMealsPrice');
+            const ubdRow = document.getElementById('calcUbdRow');
+            const ubdDiscountDisplay = document.getElementById('calcUbdDiscount');
             const prepayDisplay = document.getElementById('calcPrepayPrice');
             const totalDisplay = document.getElementById('calcTotalPrice');
 
@@ -1824,6 +1865,11 @@
                     recalculate();
                 });
             }
+            if (includeUbdCheckbox) {
+                includeUbdCheckbox.addEventListener('change', function() {
+                    recalculate();
+                });
+            }
 
             updateGuestOptionsForRoom(2);
 
@@ -1882,13 +1928,14 @@
                 return parseInt(baseRate, 10);
             }
 
-            function getMealRatePerPerson(nightsCount) {
+            function getMealRatePerPerson(nightsCount, isUbd = false) {
+                if (isUbd) return 550;
                 return nightsCount >= 3 ? 550 : 600;
             }
 
-            function calculateMealsSum(nightsCount, guestsCount) {
+            function calculateMealsSum(nightsCount, guestsCount, isUbd = false) {
                 if (nightsCount <= 0) return 0;
-                const rate = getMealRatePerPerson(nightsCount);
+                const rate = getMealRatePerPerson(nightsCount, isUbd);
                 return guestsCount * rate;
             }
 
@@ -1986,10 +2033,24 @@
                         cursor.setDate(cursor.getDate() + 1);
                     }
 
+                    const isUbd = !!(includeUbdCheckbox && includeUbdCheckbox.checked);
+                    const ubdDiscount = isUbd ? Math.round(roomSum * 0.1) : 0;
+                    const finalRoomSum = roomSum - ubdDiscount;
+                    const prepaySum = isUbd ? Math.round(currentNightRate * 0.9) : currentNightRate;
+
+                    if (ubdRow && ubdDiscountDisplay) {
+                        if (isUbd) {
+                            ubdRow.classList.remove('hidden');
+                            ubdDiscountDisplay.textContent = `-${ubdDiscount.toLocaleString()} ₴`;
+                        } else {
+                            ubdRow.classList.add('hidden');
+                        }
+                    }
+
                     let mealsSum = 0;
                     if (includeMealsCheckbox && includeMealsCheckbox.checked) {
-                        const mealRate = getMealRatePerPerson(nights);
-                        mealsSum = calculateMealsSum(nights, guestCount);
+                        const mealRate = getMealRatePerPerson(nights, isUbd);
+                        mealsSum = calculateMealsSum(nights, guestCount, isUbd);
                         if (mealsLabel) {
                             mealsLabel.textContent = `Харчування (1 день × ${guestCount} ос., ${mealRate} ₴):`;
                         }
@@ -1999,12 +2060,12 @@
                         mealsRow.classList.add('hidden');
                     }
 
-                    let totalSum = roomSum + mealsSum;
+                    let totalSum = finalRoomSum + mealsSum;
 
                     btnLabel.textContent = `${checkIn.toLocaleDateString('uk-UA', opts)} - ${checkOut.toLocaleDateString('uk-UA', opts)}`;
                     nightsDisplay.textContent = `${nights} ${pluralNights(nights)}`;
                     roomPriceDisplay.textContent = `${roomSum.toLocaleString()} ₴`;
-                    prepayDisplay.textContent = `${currentNightRate.toLocaleString()} ₴`;
+                    prepayDisplay.textContent = `${prepaySum.toLocaleString()} ₴`;
                     totalDisplay.textContent = `${totalSum.toLocaleString()} ₴`;
                 } else if (checkIn) {
                     btnLabel.textContent = `Заїзд: ${checkIn.toLocaleDateString('uk-UA', opts)} (оберіть виїзд)`;
@@ -2142,14 +2203,14 @@
                 bookBtn.disabled = true;
                 bookBtn.classList.remove('from-accentCyan', 'to-accentBlue', 'text-darkBg', 'hover:opacity-95');
                 bookBtn.classList.add('bg-gray-800', 'text-gray-300', 'border', 'border-gray-600', 'cursor-not-allowed');
-                bookBtn.innerHTML = '<i class="fa-solid fa-snowflake mr-2 text-accentCyan"></i>Межсезонье — онлайн-бронирование закрыто';
+                bookBtn.innerHTML = '<i class="fa-solid fa-snowflake mr-2 text-accentCyan"></i>Міжсезоння — онлайн-бронювання закрито';
             }
 
             bookBtn.addEventListener('click', async function() {
                 if (!isAdminMode) {
                     showCustomNotice({
-                        title: 'Межсезонье',
-                        message: 'Сейчас база отдыха «Маяк» не работает — онлайн-бронирование временно закрыто. По вопросам следующего сезона звоните: +38 (093) 575-46-68.',
+                        title: 'Міжсезоння',
+                        message: 'Зараз база відпочинку «Маяк» тимчасово не працює — онлайн-бронювання закрито. З питань наступного сезону телефонуйте: +38 (093) 575-46-68.',
                         type: 'info'
                     });
                     return;
