@@ -715,15 +715,11 @@
                         <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3">Знижка для УБД</h3>
-                        
-                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
-                            Дякуємо нашим захисникам і захисницям! Для учасників бойових дій та їхніх родин діють постійні спеціальні умови на весь сезон.
-                        </p>
+
 
                         <div class="bg-cyan-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
                             <div class="flex items-center justify-between">
-                                <span>Проживання (будь-яка категорія):</span>
+                                <span>Проживання (звичайні номери, окрім «Люкс»):</span>
                                 <span class="text-priceYellow font-extrabold">-10%</span>
                             </div>
                             <div class="flex items-center justify-between">
@@ -735,28 +731,10 @@
                             </p>
                         </div>
 
-                        <div class="bg-darkBg/60 rounded-xl p-4 sm:p-5 mb-6 border border-gray-800 space-y-2.5 text-xs sm:text-sm text-gray-300">
-                            <div class="text-xs font-bold text-accentCyan uppercase tracking-wider mb-1">Що входить безкоштовно</div>
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-white">Пріоритетний підбір номера:</strong> допомагаємо знайти зручні варіанти навіть у пік сезону.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-white">Парковка та Wi-Fi:</strong> безкоштовне місце для авто на території бази та інтернет.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-white">Мангальна зона:</strong> вільний доступ до зони барбекю для спокійного сімейного вечора.</div>
-                            </div>
-                            <div class="flex items-start space-x-2.5">
-                                <i class="fa-solid fa-check text-accentCyan mt-1"></i>
-                                <div><strong class="text-white">Гнучкий заїзд/виїзд:</strong> за наявності вільних місць йдемо назустріч по часу заселення.</div>
-                            </div>
-                        </div>
+
 
                         <p class="text-xs text-gray-400 mb-4">
-                            Попередьте адміністратора про наявність посвідчення УБД під час дзвінка або просто відмітьте галочку в формі бронювання нижче.
+                            Знижка 10% нараховується лише на вартість проживання (харчування рахується окремо). Попередьте адміністратора про посвідчення УБД або відмітьте галочку в формі нижче.
                         </p>
                     </div>
 
@@ -911,11 +889,11 @@
                                 <strong class="text-white"><i class="fa-solid fa-utensils text-accentCyan mr-1.5"></i>Додати комплексне домашнє харчування на один день</strong>
                             </span>
                         </label>
-                        <label class="flex items-center space-x-3 bg-darkBg border border-amber-500/35 hover:border-amber-400 rounded-xl px-3.5 py-3 cursor-pointer transition-all shadow-sm">
-                            <input type="checkbox" id="includeUbd" class="w-4 h-4 rounded border-gray-700 text-amber-400 focus:ring-amber-400 bg-darkBg cursor-pointer flex-shrink-0">
+                        <label class="flex items-center space-x-3 bg-darkBg border border-accentCyan/30 hover:border-accentCyan rounded-xl px-3.5 py-3 cursor-pointer transition-all shadow-sm">
+                            <input type="checkbox" id="includeUbd" class="w-4 h-4 rounded border-gray-700 text-accentCyan focus:ring-accentCyan bg-darkBg cursor-pointer flex-shrink-0">
                             <span class="text-xs sm:text-sm text-gray-300 select-none flex-1">
-                                <strong class="text-white"><i class="fa-solid fa-shield-halved text-amber-400 mr-1.5"></i>Я УБД — застосувати знижку 10% на проживання</strong>
-                                <span class="block text-[11px] text-amber-200/80 mt-0.5">Комплексне харчування по 550 ₴/ос. на будь-який заїзд (за посвідченням)</span>
+                                <strong class="text-white"><i class="fa-solid fa-shield-halved text-accentCyan mr-1.5"></i>Я УБД — застосувати знижку 10% на проживання</strong>
+                                <span class="block text-[11px] text-gray-400 mt-0.5">Тільки на проживання у звичайних номерах (окрім «Люкс»); харчування (550 ₴/ос. на будь-який заїзд) рахується окремо</span>
                             </span>
                         </label>
                     </div>
@@ -930,8 +908,8 @@
                                 <span>Проживання:</span>
                                 <span id="calcRoomPrice" class="text-white font-bold text-base sm:text-sm">0 ₴</span>
                             </div>
-                            <div id="calcUbdRow" class="flex justify-between text-sm text-amber-300 hidden">
-                                <span>Знижка УБД (10%):</span>
+                            <div id="calcUbdRow" class="flex justify-between text-sm text-accentCyan hidden">
+                                <span>Знижка УБД (10% на проживання):</span>
                                 <span id="calcUbdDiscount" class="font-bold">-0 ₴</span>
                             </div>
                             <div id="calcMealsRow" class="flex justify-between text-sm text-gray-300 hidden">
@@ -2034,12 +2012,13 @@
                     }
 
                     const isUbd = !!(includeUbdCheckbox && includeUbdCheckbox.checked);
-                    const ubdDiscount = isUbd ? Math.round(roomSum * 0.1) : 0;
+                    const isLuxRoom = (roomInput.value === 'Номер «Люкс»');
+                    const ubdDiscount = (isUbd && !isLuxRoom) ? Math.round(roomSum * 0.1) : 0;
                     const finalRoomSum = roomSum - ubdDiscount;
-                    const prepaySum = isUbd ? Math.round(currentNightRate * 0.9) : currentNightRate;
+                    const prepaySum = (isUbd && !isLuxRoom) ? Math.round(currentNightRate * 0.9) : currentNightRate;
 
                     if (ubdRow && ubdDiscountDisplay) {
-                        if (isUbd) {
+                        if (isUbd && !isLuxRoom) {
                             ubdRow.classList.remove('hidden');
                             ubdDiscountDisplay.textContent = `-${ubdDiscount.toLocaleString()} ₴`;
                         } else {
