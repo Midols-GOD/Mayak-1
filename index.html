@@ -240,6 +240,57 @@
             background-image: radial-gradient(rgba(6, 182, 212, 0.22) 1.2px, transparent 1.2px);
             background-size: 22px 22px;
         }
+    
+        /* --- ПК-ОНЛИ АНИМАЦИИ ВХОДА И СКРОЛЛА (не грузят телефоны) --- */
+        @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+            /* Лёгкий плавный зум фона на первом экране */
+            .hero-bg-zoom {
+                transform: scale(1.06);
+                animation: heroZoomOut 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                will-change: transform;
+            }
+            @keyframes heroZoomOut {
+                from { transform: scale(1.06); }
+                to { transform: scale(1); }
+            }
+
+            /* Поэтапный мягкий вход текста и кнопок в Hero */
+            .hero-enter {
+                opacity: 0;
+                transform: translateY(18px);
+                animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                will-change: opacity, transform;
+            }
+            .hero-enter-delay-1 { animation-delay: 0.08s; }
+            .hero-enter-delay-2 { animation-delay: 0.18s; }
+            .hero-enter-delay-3 { animation-delay: 0.28s; }
+            .hero-enter-delay-4 { animation-delay: 0.38s; }
+            @keyframes heroFadeUp {
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* Плавное появление карточек при скролле */
+            .pc-reveal {
+                opacity: 0;
+                transform: translateY(22px);
+                transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: opacity, transform;
+            }
+            .pc-reveal.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Лёгкий подъём карточек при наведении на ПК */
+            .pc-card-hover {
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+            }
+            .pc-card-hover:hover {
+                transform: translateY(-4px);
+                border-color: rgba(6, 182, 212, 0.45);
+                box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 22px rgba(6, 182, 212, 0.12);
+            }
+        }
     </style>
 </head>
 <body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-accentCyan selection:text-darkBg overflow-x-hidden pb-16 sm:pb-0">
@@ -301,23 +352,23 @@
 
     <!-- ГОЛОВНИЙ ЕКРАН (HERO) -->
     <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-28 pb-16 px-4 overflow-hidden bg-darkBg">
-        <img src="Улица 2.jpg" alt="База відпочинку Маяк" class="absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
+        <img src="Улица 2.jpg" alt="База відпочинку Маяк" class="hero-bg-zoom absolute inset-0 w-full h-full object-cover object-center z-0 opacity-65">
         <div class="absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg z-0"></div>
         
         <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
-            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/85 border border-accentCyan/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-lg shadow-cyan-500/20">
+            <div class="hero-enter hero-enter-delay-1 inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/85 border border-accentCyan/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-lg shadow-cyan-500/20">
                 <i class="fa-solid fa-anchor mr-1.5"></i> База відпочинку «Маяк» • Приморське, Одещина
             </div>
             
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight drop-shadow-xl">
+            <h1 class="hero-enter hero-enter-delay-2 text-4xl sm:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tight drop-shadow-xl">
                 МАЯК
             </h1>
             
-            <p class="text-base sm:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-md">
+            <p class="hero-enter hero-enter-delay-3 text-base sm:text-xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-md">
                 Затишний сімейний відпочинок на Чорному морі. Комфортні номери, зелена територія, власне кафе та лише 3 хвилини до пляжу.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="hero-enter hero-enter-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="#rooms" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-base shadow-xl shadow-cyan-500/30 hover:opacity-95 transition-all text-center">
                     <i class="fa-solid fa-bed mr-2"></i>Подивитися номери
                 </a>
@@ -3247,6 +3298,38 @@
           await OneSignal.Slidedown.promptPush();
         }
       });
+    </script>
+
+    <script>
+        // Плавное появление блоков только на ПК (ширина >= 1024px)
+        document.addEventListener('DOMContentLoaded', () => {
+            const isDesktop = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches;
+            if (!isDesktop) return;
+
+            const targets = document.querySelectorAll('#rooms .bg-cardBg, #promotions .bg-cardBg, #services .bg-cardBg, #advantages .bg-cardBg, #faq .bg-cardBg, #reviews .bg-cardBg');
+            targets.forEach((el, idx) => {
+                // Не прячем саму форму бронирования/калькулятор — она всегда готова к клику
+                if (el.id === 'calculator') return;
+                el.classList.add('pc-reveal', 'pc-card-hover');
+                el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+            });
+
+            if (!('IntersectionObserver' in window)) {
+                document.querySelectorAll('.pc-reveal').forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.pc-reveal').forEach(el => observer.observe(el));
+        });
     </script>
 </body>
 </html>
