@@ -2808,14 +2808,7 @@
                 const posClass = extraClass || '-top-0.5 -right-0.5';
                 return `<span class="absolute ${posClass} flex items-center gap-0.5 pointer-events-none">${dots}</span>`;
             }
-                if (hasUbd) {
-                    return '<i class="fa-solid fa-shield-halved text-[10px] text-cyan-200 leading-none"></i>';
-                }
-                if (hasMeals) {
-                    return '<i class="fa-solid fa-utensils text-[10px] text-amber-200 leading-none"></i>';
-                }
-                return '';
-            }
+
 
             function getBookingStatusInfo(b, todayIso) {
                 const isCheckoutToday = (todayIso === b.end_date);
