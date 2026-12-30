@@ -152,9 +152,9 @@
                     colors: {
                         darkBg: '#090d16',
                         cardBg: '#111827',
-                        accentCyan: '#4d9b6a',
-                        accentBlue: '#3d8559',
-                        priceYellow: '#8ec79f',
+                        accentCyan: '#06b6d4',
+                        accentBlue: '#3b82f6',
+                        priceYellow: '#fbbf24',
                     }
                 }
             }
@@ -172,12 +172,12 @@
             transition: opacity 0.3s ease-in-out;
         }
         .nav-link.active-nav {
-            color: #4d9b6a !important;
+            color: #06b6d4 !important;
             font-weight: 700;
         }
         .photo-frame {
-            border: 1px solid rgba(77, 155, 106, 0.22);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(77, 155, 106, 0.08);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(6, 182, 212, 0.1);
         }
         .cal-day {
             aspect-ratio: 1;
@@ -194,20 +194,20 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
         }
         .cal-day:hover:not(.disabled) {
-            background-color: rgba(77, 155, 106, 0.22);
-            border-color: #4d9b6a;
+            background-color: rgba(6, 182, 212, 0.25);
+            border-color: #06b6d4;
         }
         .cal-day.selected {
-            background-color: #4d9b6a !important;
+            background-color: #06b6d4 !important;
             color: #090d16 !important;
             font-weight: 800;
-            border-color: #4d9b6a;
-            box-shadow: 0 0 10px rgba(77, 155, 106, 0.35);
+            border-color: #06b6d4;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
         }
         .cal-day.in-range {
-            background-color: rgba(77, 155, 106, 0.16);
-            color: #79b88e;
-            border-color: rgba(77, 155, 106, 0.25);
+            background-color: rgba(6, 182, 212, 0.18);
+            color: #38bdf8;
+            border-color: rgba(6, 182, 212, 0.3);
         }
         .cal-day.disabled {
             opacity: 0.25;
@@ -237,7 +237,7 @@
         }
 
         .hero-dots {
-            background-image: radial-gradient(rgba(77, 155, 106, 0.16) 1.2px, transparent 1.2px);
+            background-image: radial-gradient(rgba(6, 182, 212, 0.18) 1.2px, transparent 1.2px);
             background-size: 22px 22px;
         }
     
@@ -288,7 +288,7 @@
             }
             .pc-card-hover:hover {
                 transform: translateY(-8px) scale(1.015);
-                border-color: rgba(95, 173, 122, 0.55);
+                border-color: rgba(6, 182, 212, 0.65);
                 box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 0 0 rgba(0,0,0,0);
             }
         }</style>
@@ -356,7 +356,7 @@
         <div class="absolute inset-0 bg-gradient-to-b from-darkBg/65 via-darkBg/50 to-darkBg z-0"></div>
         
         <div class="relative z-10 max-w-4xl mx-auto text-center px-4">
-            <div class="hero-enter hero-enter-delay-1 inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-950/85 border border-accentCyan/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-sm">
+            <div class="hero-enter hero-enter-delay-1 inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-cyan-950/85 border border-accentCyan/40 text-accentCyan text-xs sm:text-sm mb-6 font-semibold uppercase tracking-widest backdrop-blur-md shadow-sm">
                 <i class="fa-solid fa-anchor mr-1.5"></i> База відпочинку «Маяк» • Приморське, Одещина
             </div>
             
@@ -716,7 +716,7 @@
                         Харчування
                     </div>
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-950/80 border border-emerald-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
                             <i class="fa-solid fa-utensils"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-3">Комплексне харчування</h3>
@@ -725,7 +725,7 @@
                         </p>
 
                         <!-- ТАРИФ ТА УМОВИ АКЦІЇ -->
-                        <div class="bg-emerald-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
+                        <div class="bg-cyan-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <span>До 3 днів (сніданок + обід + вечеря):</span>
                                 <span class="text-white font-bold">600 ₴ / ос.</span>
@@ -740,7 +740,7 @@
                         </div>
 
                         <!-- РОЗКЛАД ТА ДОМАШНЄ МЕНЮ -->
-                        <div class="bg-darkBg/70 rounded-xl p-4 mb-6 border border-emerald-700/20 space-y-3 text-xs sm:text-sm text-gray-300">
+                        <div class="bg-darkBg/70 rounded-xl p-4 mb-6 border border-cyan-500/20 space-y-3 text-xs sm:text-sm text-gray-300">
                             <div class="text-xs font-bold text-accentCyan uppercase tracking-wider">Графік та домашнє меню</div>
                             <div>
                                 <div class="font-bold text-white"><i class="fa-regular fa-clock text-accentCyan mr-1.5"></i>Сніданок (09:00, 10:00):</div>
@@ -768,7 +768,7 @@
                         УБД
                     </div>
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-950/80 border border-emerald-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3 class="text-xl font-bold text-white mb-3">Знижка 10% для УБД</h3>
@@ -776,7 +776,7 @@
                             Для учасників бойових дій діє знижка <strong class="text-white">10% на проживання</strong> (окрім номера «Люкс») та спеціальна ціна на комплексне харчування.
                         </p>
 
-                        <div class="bg-emerald-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
+                        <div class="bg-cyan-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <span>Проживання (звичайні номери, окрім «Люкс»):</span>
                                 <span class="text-priceYellow font-extrabold">-10%</span>
@@ -856,7 +856,7 @@
 
                             <div id="roomDropdownMenu" class="smooth-collapse mt-2 bg-darkBg border border-accentCyan/40 rounded-2xl shadow-2xl">
                                 <div class="smooth-collapse-inner divide-y divide-gray-800/80">
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-emerald-950/60 transition-colors flex items-center justify-between group" data-name="2-х місний номер" data-price="800" data-label="2-х місний номер" data-max-guests="2">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="2-х місний номер" data-price="800" data-label="2-х місний номер" data-max-guests="2">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">2-х місний номер</div>
                                             <div class="text-xs text-gray-400">Розраховано на 2 або менше людей</div>
@@ -864,7 +864,7 @@
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">800 ₴</span>
                                     </button>
 
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-emerald-950/60 transition-colors flex items-center justify-between group" data-name="3-х місний номер" data-price="1050" data-label="3-х місний номер" data-max-guests="3">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="3-х місний номер" data-price="1050" data-label="3-х місний номер" data-max-guests="3">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">3-х місний номер</div>
                                             <div class="text-xs text-gray-400">Розраховано на 3 або менше людей</div>
@@ -872,7 +872,7 @@
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 050 ₴</span>
                                     </button>
 
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-emerald-950/60 transition-colors flex items-center justify-between group" data-name="4-х місний номер" data-price="1400" data-label="4-х місний номер" data-max-guests="4">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="4-х місний номер" data-price="1400" data-label="4-х місний номер" data-max-guests="4">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">4-х місний номер</div>
                                             <div class="text-xs text-gray-400">Розраховано на 4 або менше людей</div>
@@ -880,7 +880,7 @@
                                         <span class="text-priceYellow font-extrabold text-sm text-right flex-shrink-0 ml-4">1 400 ₴</span>
                                     </button>
 
-                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-emerald-950/60 transition-colors flex items-center justify-between group" data-name="Номер «Люкс»" data-price="1500" data-label="Номер «Люкс»" data-max-guests="4">
+                                    <button type="button" class="room-option w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group" data-name="Номер «Люкс»" data-price="1500" data-label="Номер «Люкс»" data-max-guests="4">
                                         <div>
                                             <div class="text-white font-bold text-sm group-hover:text-accentCyan transition-colors">Номер «Люкс»</div>
                                             <div class="text-xs text-gray-400">Максимум комфорту: власний санвузол і душ</div>
@@ -928,14 +928,14 @@
                             <div class="bg-darkBg border border-accentCyan/40 p-5 rounded-2xl shadow-xl mt-2 mb-6">
                                 <div class="flex justify-between items-center mb-4 pb-2 border-b border-gray-800">
                                     <div class="flex items-center space-x-2">
-                                        <button type="button" id="calPrevMonth" class="w-8 h-8 rounded-lg bg-emerald-950 text-accentCyan border border-emerald-800/50 flex items-center justify-center hover:bg-emerald-900">
+                                        <button type="button" id="calPrevMonth" class="w-8 h-8 rounded-lg bg-cyan-950 text-accentCyan border border-cyan-800/50 flex items-center justify-center hover:bg-cyan-900">
                                             <i class="fa-solid fa-chevron-left text-xs"></i>
                                         </button>
-                                        <button type="button" id="calNextMonth" class="w-8 h-8 rounded-lg bg-emerald-950 text-accentCyan border border-emerald-800/50 flex items-center justify-center hover:bg-emerald-900">
+                                        <button type="button" id="calNextMonth" class="w-8 h-8 rounded-lg bg-cyan-950 text-accentCyan border border-cyan-800/50 flex items-center justify-center hover:bg-cyan-900">
                                             <i class="fa-solid fa-chevron-right text-xs"></i>
                                         </button>
                                     </div>
-                                    <button type="button" id="calResetBtn" class="text-xs text-accentCyan hover:underline bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-800/40">Скинути</button>
+                                    <button type="button" id="calResetBtn" class="text-xs text-accentCyan hover:underline bg-cyan-950/60 px-2.5 py-1 rounded-lg border border-cyan-800/40">Скинути</button>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1019,7 +1019,7 @@
 
     <!-- ШАХМАТНА ДОШКА ЗАЙНЯТОСТІ (АДМІН-ПАНЕЛЬ) -->
     <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden">
-        <div class="bg-[#101622] rounded-3xl p-6 sm:p-8 border border-slate-700/60 shadow-2xl">
+        <div class="bg-[#101622] rounded-3xl p-6 sm:p-8 border border-slate-800/60 shadow-2xl">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                 <div>
                     <h3 class="text-2xl font-bold text-white mb-1"><i class="fa-solid fa-table-cells text-accentCyan mr-2"></i>Шахматная доска занятости (Админ)</h3>
@@ -1040,39 +1040,39 @@
             <!-- Легенда кольорів -->
             <div class="flex flex-wrap items-center gap-4 mb-6 text-xs text-gray-300 bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-emerald-700/80 border border-emerald-600/80"></div>
+                    <div class="w-4 h-4 rounded bg-cyan-500/80 border border-sky-500/80"></div>
                     <span>Свободно</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-emerald-700/90 border border-orange-500"></div>
+                    <div class="w-4 h-4 rounded bg-cyan-500/90 border border-slate-500"></div>
                     <span>Забронировано (будущий заезд)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-lime-600/90 border border-lime-400"></div>
+                    <div class="w-4 h-4 rounded bg-slate-600/85 border border-slate-400"></div>
                     <span>Проживает (сегодня)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-emerald-700/90 border border-emerald-500 flex items-center justify-center text-[9px] text-white"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+                    <div class="w-4 h-4 rounded bg-cyan-500/90 border border-sky-400 flex items-center justify-center text-[9px] text-white"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
                     <span>Выезд сегодня</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 border border-emerald-400/70"></div>
+                    <div class="w-4 h-4 rounded bg-gradient-to-r from-cyan-500 via-purple-600 to-cyan-800 border border-orange-300/70"></div>
                     <span>Стыковка (выезд + заезд)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-slate-700/70 border border-slate-600/70"></div>
+                    <div class="w-4 h-4 rounded bg-slate-800/70 border border-slate-700/70"></div>
                     <span>Прошедшие дни (жили)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-slate-800/60 border border-slate-700/60"></div>
+                    <div class="w-4 h-4 rounded bg-slate-900/60 border border-slate-800/60"></div>
                     <span>Прошедшие дни (свободно)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <span class="w-3 h-3 rounded-full bg-blue-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-slate-400"></span>
                     <span>УБД (−10%)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <span class="w-3 h-3 rounded-full bg-yellow-300"></span>
+                    <span class="w-3 h-3 rounded-full bg-stone-300"></span>
                     <span>Питание</span>
                 </div>
             </div>
@@ -1101,28 +1101,28 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="p-8 rounded-2xl bg-cardBg border border-gray-800">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
                         <i class="fa-solid fa-utensils"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Велике кафе та барна стійка</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Простора зала з гарячим харчуванням та барною стійкою з широким вибором напоїв і коктейлів.</p>
                 </div>
                 <div class="p-8 rounded-2xl bg-cardBg border border-gray-800">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
                         <i class="fa-solid fa-fire-burner"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Зона барбекю</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Доступна зона з мангалом для приготування смачних шашликів та страв на вогнищі.</p>
                 </div>
                 <div class="p-8 rounded-2xl bg-cardBg border border-gray-800">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
                         <i class="fa-solid fa-umbrella-beach"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Пляж і шезлонги</h3>
                     <p class="text-gray-400 text-sm leading-relaxed">Зручний вихід до води та чистий простір для відпочинку.</p>
                 </div>
                 <div class="p-8 rounded-2xl bg-cardBg border border-gray-800">
-                    <div class="w-14 h-14 rounded-xl bg-emerald-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
+                    <div class="w-14 h-14 rounded-xl bg-cyan-950 flex items-center justify-center text-accentCyan text-2xl mb-6">
                         <i class="fa-solid fa-fish"></i>
                     </div>
                     <h3 class="text-xl font-bold text-white mb-3">Міжсезоння та риболовля</h3>
@@ -1242,7 +1242,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Хороша, проста база для сімейного відпочинку. Головне - тихо, є зелень і чисто. Природа тут дійсно дуже красива. Ми чудово провели час, діти теж задоволені. Рекомендую, якщо хочеться просто спокійно відпочити, купаючись, проводячи час на свіжому повітрі та готуючи шашлики. До моря приблизно 150 метрів.»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">С</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">С</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Себастьян Бах</div>
                             <div class="text-xs text-gray-400">місяць тому</div>
@@ -1258,7 +1258,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Я була там, коли була маленькою у 2016-2017 році. Залишилися дуже теплі враження. Спогади досі живі: приємні люди, доброзичливий персонал, затишна атмосфера. Зараз це місце далеко, але я часто згадую ті моменти. Сподіваюся, там усе так само добре, як тоді.»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">M</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">M</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Milana Tsvikilevych</div>
                             <div class="text-xs text-gray-400">рік тому</div>
@@ -1274,7 +1274,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Для таких цін кращого не бачив. Вода тепла, кондиціонери, інтернет, кухня, затишок, до моря йти 1 хвилину. Що ще потрібно? Друзья, а вид на море з номерів, тераси та їдальні - таке не всюди побачиш по всьому узбережжю.»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">Ц</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">Ц</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Циганков Володимир</div>
                             <div class="text-xs text-gray-400">4 роки тому</div>
@@ -1290,7 +1290,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Маленька затишна база, найостанніша на вулиці. Пляж у цьому місці зазвичай багатолюдний, є стоянка для машин. Неподалік можна знайти менш людне місце. Адміністрація порядча, хороші люди.»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">В</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">В</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Володимир Рабченюк</div>
                             <div class="text-xs text-gray-400">7 років тому</div>
@@ -1306,7 +1306,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Персонал привітний, номери за таку ціну чудові, до моря хвилини 3, вид із вікна чудовий.»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">V</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">V</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Vlados</div>
                             <div class="text-xs text-gray-400">2 роки тому</div>
@@ -1322,7 +1322,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Це нереально круто! Атмосфера домашня та приємна. Обов'язково повернемося і не раз)))»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">А</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">А</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Анастасія</div>
                             <div class="text-xs text-gray-400">нещодавно</div>
@@ -1338,7 +1338,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Номер «Люкс» - просто чудний вибір! Кондиціонер рятує у спеку, ліжко неймовірно зручне, а власний санвузол додає максимального комфорту. Дуже задоволені відпочинком!»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">Г</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">Г</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Ганна</div>
                             <div class="text-xs text-gray-400">нещодавно</div>
@@ -1354,7 +1354,7 @@
                         <p class="text-gray-300 text-base mb-8 leading-relaxed font-normal">«Приїжджали на сімейний відпочинок у 4-місний номер. Місця вистачило всім, чисто, затишно. Особливо сподобалась зелена територія та близькість до моря. Обов'язково повернемось!»</p>
                     </div>
                     <div class="border-t border-gray-800/80 pt-4 flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-emerald-950 border border-emerald-800/50 flex items-center justify-center font-bold text-accentCyan text-base">О</div>
+                        <div class="w-10 h-10 rounded-full bg-cyan-950 border border-cyan-800/50 flex items-center justify-center font-bold text-accentCyan text-base">О</div>
                         <div>
                             <div class="text-white font-semibold text-sm">Олександр</div>
                             <div class="text-xs text-gray-400">2 місяці тому</div>
@@ -1425,7 +1425,7 @@
         <div id="adminBookingModalBox" class="bg-cardBg border-2 border-accentCyan/45 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
-                    <div id="bookingModalIconWrap" class="w-12 h-12 rounded-2xl bg-emerald-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-2xl">
+                    <div id="bookingModalIconWrap" class="w-12 h-12 rounded-2xl bg-cyan-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-2xl">
                         <i class="fa-solid fa-address-card"></i>
                     </div>
                     <div>
@@ -1458,7 +1458,7 @@
         <div class="bg-cardBg border-2 border-accentCyan/45 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl modal-animate my-auto">
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-emerald-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-xl">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-xl">
                         <i class="fa-solid fa-calendar-plus"></i>
                     </div>
                     <div>
@@ -1564,13 +1564,13 @@
     <!-- ФІРМОВЕ МОДАЛЬНЕ ВІКНО -->
     <div id="customNoticeModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
         <div id="customNoticeBox" class="bg-cardBg border border-accentCyan/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center modal-animate">
-            <div id="noticeIconWrap" class="w-16 h-16 rounded-2xl bg-emerald-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-3xl mx-auto mb-5">
+            <div id="noticeIconWrap" class="w-16 h-16 rounded-2xl bg-cyan-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-3xl mx-auto mb-5">
                 <i id="noticeIcon" class="fa-solid fa-circle-info"></i>
             </div>
             <h3 id="noticeTitle" class="text-xl font-bold text-white mb-3">Повідомлення</h3>
             <p id="noticeMessage" class="text-gray-300 text-sm leading-relaxed mb-4"></p>
             
-            <div id="noticeHighlightBadge" class="hidden bg-emerald-950/60 border border-accentCyan/45 rounded-xl p-3 mb-6 text-emerald-200 text-sm font-semibold">
+            <div id="noticeHighlightBadge" class="hidden bg-cyan-950/60 border border-accentCyan/45 rounded-xl p-3 mb-6 text-cyan-200 text-sm font-semibold">
             </div>
 
             <button type="button" id="noticeCloseBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-accentCyan to-accentBlue text-darkBg font-extrabold text-sm shadow-sm hover:opacity-95 transition-all cursor-pointer">
@@ -1806,11 +1806,11 @@
                 icon.className = 'fa-solid fa-triangle-exclamation';
             } else if (type === 'success') {
                 box.className = 'bg-cardBg border border-accentCyan/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center modal-animate';
-                iconWrap.className = 'w-16 h-16 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-3xl mx-auto mb-5';
+                iconWrap.className = 'w-16 h-16 rounded-2xl bg-cyan-950/80 border border-sky-400/50 flex items-center justify-center text-sky-400 text-3xl mx-auto mb-5';
                 icon.className = 'fa-solid fa-circle-check';
             } else {
                 box.className = 'bg-cardBg border border-accentCyan/40 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl text-center modal-animate';
-                iconWrap.className = 'w-16 h-16 rounded-2xl bg-emerald-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-3xl mx-auto mb-5';
+                iconWrap.className = 'w-16 h-16 rounded-2xl bg-cyan-950/85 border border-accentCyan/40 flex items-center justify-center text-accentCyan text-3xl mx-auto mb-5';
                 icon.className = 'fa-solid fa-circle-info';
             }
 
@@ -2023,7 +2023,7 @@
                 for (let i = 1; i <= maxGuests; i++) {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'w-full px-4 py-3.5 text-left hover:bg-emerald-950/60 transition-colors flex items-center justify-between group';
+                    btn.className = 'w-full px-4 py-3.5 text-left hover:bg-cyan-950/60 transition-colors flex items-center justify-between group';
                     btn.innerHTML = `
                         <span class="text-white font-bold text-sm group-hover:text-accentCyan">${i === 1 ? '1 гість' : `${i} гостей`}</span>
                         ${i === currentVal ? '<i class="fa-solid fa-check text-accentCyan"></i>' : ''}
@@ -2823,8 +2823,8 @@
                         timeHint: 'Звільняють номер сьогодні до 10:00 ранку',
                         cardClass: 'border-y border-r border-[#518cb8]/45 border-l-4 border-l-[#5f829c] bg-[#162029]',
                         badgeClass: 'bg-[#356f9c] text-white',
-                        modalBorderClass: 'border-emerald-500 bg-[#0c1e38]',
-                        iconWrapClass: 'bg-emerald-950 border-emerald-500/50 text-emerald-300'
+                        modalBorderClass: 'border-sky-400 bg-[#0c1e38]',
+                        iconWrapClass: 'bg-cyan-950 border-sky-400/50 text-sky-300'
                     };
                 }
                 if (isCheckinToday || isLivingToday) {
@@ -2838,8 +2838,8 @@
                         timeHint: timeHint,
                         cardClass: 'border-y border-r border-[#479c77]/45 border-l-4 border-l-[#5b8c77] bg-[#16241f]',
                         badgeClass: 'bg-[#2f7d5b] text-white',
-                        modalBorderClass: 'border-emerald-500 bg-[#062419]',
-                        iconWrapClass: 'bg-emerald-950 border-emerald-500/50 text-emerald-400'
+                        modalBorderClass: 'border-sky-400 bg-[#062419]',
+                        iconWrapClass: 'bg-cyan-950 border-sky-400/50 text-sky-400'
                     };
                 }
                 if (isFuture) {
@@ -2963,7 +2963,7 @@
                                                 <span class="text-priceYellow font-black text-xl block">${Number(b.total_price).toLocaleString()} ₴</span>
                                             </div>
                                         </div>
-                                        <div class="text-sm text-emerald-200 font-bold mb-2 flex flex-wrap items-center gap-2">
+                                        <div class="text-sm text-cyan-200 font-bold mb-2 flex flex-wrap items-center gap-2">
                                             <span>🏨 ${b.room_type.replace(/\s*\[Офлайн[^\]]*\]/g, '')} - ${slotKey} ${guestsCountText ? '• ' + guestsCountText : ''}</span>
                                             <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${getBookingSourceInfo(b).badgeClass}">${getBookingSourceInfo(b).shortBadge}</span>
                                         </div>
@@ -3031,7 +3031,7 @@
                             const pastOccupiedClass = "bg-[#3c4450]/75 text-[#c2cbd6] border-[#596473]/65";
                             let bgClass = isPastCell
                                 ? "bg-[#21272f]/75 text-[#7a8694] border-[#353f4b]/75"
-                                : "bg-emerald-700/80 text-emerald-100 border-emerald-600/80";
+                                : "bg-cyan-500/80 text-emerald-100 border-sky-500/80";
                             let titleText = isPastCell ? "Прошедший день (свободно)" : "Свободно";
                             let clickAction = "";
                             let cellInner = "";
@@ -3039,10 +3039,10 @@
 
                             if (checkoutBooking && checkinBooking) {
                                 bgClass = isTodayCell
-                                    ? "bg-gradient-to-r from-emerald-700 via-teal-700 to-lime-600 text-white border-lime-300 ring-2 ring-lime-300 font-semibold"
+                                    ? "bg-gradient-to-r from-cyan-500 via-purple-600 to-lime-600 text-white border-lime-300 border-slate-300 font-semibold"
                                     : (isPastCell
                                         ? `${pastOccupiedClass} font-medium`
-                                        : "bg-gradient-to-r from-emerald-700/90 via-teal-700/80 to-emerald-800/90 text-white border-emerald-400/70 font-semibold");
+                                        : "bg-gradient-to-r from-cyan-500/90 via-purple-600/80 to-cyan-800/90 text-white border-orange-300/70 font-semibold");
                                 const promoFlags = getPromoFlags(checkinBooking);
                                 const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 titleText = `Стыковка: выезд (${checkoutBooking.guest_name}) → заезд (${checkinBooking.guest_name})${promoLabel ? ` [${promoLabel}]` : ''}`;
@@ -3054,7 +3054,7 @@
                                 const currentB = activeBooking || checkinBooking;
                                 const promoFlags = getPromoFlags(currentB);
                                 const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
-                                bgClass = "bg-lime-600/90 text-white border-lime-300 ring-1 ring-lime-300/80 font-semibold";
+                                bgClass = "bg-slate-600/85 text-slate-100 border-slate-400 font-semibold";
                                 titleText = `Проживает сегодня: ${currentB.guest_name} (${formatDateUa(currentB.start_date)} - ${formatDateUa(currentB.end_date)})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(currentB));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
@@ -3064,7 +3064,7 @@
                                 const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-l-4 border-l-slate-300/70`
-                                    : "bg-emerald-700/90 text-white border-emerald-500 border-l-4 border-l-orange-200 font-semibold";
+                                    : "bg-cyan-500/90 text-white border-sky-400 border-l-4 border-l-orange-200 font-semibold";
                                 titleText = `Заезд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
@@ -3074,7 +3074,7 @@
                                 const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 bgClass = isPastCell
                                     ? pastOccupiedClass
-                                    : "bg-emerald-700/80 text-white border-emerald-500/90 font-semibold";
+                                    : "bg-cyan-500/80 text-white border-sky-400/90 font-semibold";
                                 titleText = `Гость: ${activeBooking.guest_name} | ${formatDateUa(activeBooking.start_date)} - ${formatDateUa(activeBooking.end_date)}${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
@@ -3082,13 +3082,13 @@
                             } else if (checkoutBooking) {
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-r-4 border-r-slate-300/70`
-                                    : "bg-emerald-700/90 text-white border-emerald-500 border-r-4 border-r-blue-200 font-medium";
+                                    : "bg-cyan-500/90 text-white border-sky-400 border-r-4 border-r-blue-200 font-medium";
                                 titleText = `Выезд до 10:00: ${checkoutBooking.guest_name}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkoutBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '<i class="fa-solid fa-arrow-right-from-bracket text-[10px]"></i>';
                             } else if (isTodayCell) {
-                                bgClass = "bg-emerald-700/80 text-emerald-100 border-emerald-400 ring-1 ring-emerald-300/70 font-semibold";
+                                bgClass = "bg-cyan-500/80 text-emerald-100 border-orange-300 ring-1 ring-emerald-300/70 font-semibold";
                                 titleText = "Сегодня (свободно)";
                             }
 
@@ -3120,7 +3120,7 @@
                     isManual: false,
                     label: 'Онлайн-бронирование (через сайт)',
                     shortBadge: 'Онлайн • через сайт',
-                    badgeClass: 'bg-emerald-950/80 text-emerald-200 border border-accentCyan/50'
+                    badgeClass: 'bg-cyan-950/80 text-cyan-200 border border-accentCyan/50'
                 };
             }
 
@@ -3167,14 +3167,14 @@
                 if (matchedNext) {
                     const nextJson = encodeURIComponent(JSON.stringify(matchedNext));
                     immediateCheckinHtml = `
-                        <div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-600/50 text-emerald-200 text-xs font-semibold mt-2">
+                        <div class="p-3 rounded-xl bg-cyan-950/60 border border-sky-500/50 text-cyan-200 text-xs font-semibold mt-2">
                             <div class="flex items-center space-x-2 mb-1.5">
-                                <i class="fa-solid fa-arrows-rotate text-emerald-400 text-base flex-shrink-0"></i>
+                                <i class="fa-solid fa-arrows-rotate text-sky-400 text-base flex-shrink-0"></i>
                                 <span>При виїзді одразу ж заїжджає інша сім'я:</span>
                             </div>
-                            <button type="button" onclick='openBookingModal(decodeURIComponent("${nextJson}"))' class="w-full text-left bg-emerald-900/40 hover:bg-emerald-900/80 border border-emerald-500/40 p-2.5 rounded-xl text-white font-bold transition-all flex items-center justify-between cursor-pointer shadow-md">
+                            <button type="button" onclick='openBookingModal(decodeURIComponent("${nextJson}"))' class="w-full text-left bg-cyan-900/40 hover:bg-cyan-900/80 border border-sky-400/40 p-2.5 rounded-xl text-white font-bold transition-all flex items-center justify-between cursor-pointer shadow-md">
                                 <span class="truncate pr-2"><i class="fa-solid fa-user mr-1.5 text-accentCyan"></i>${matchedNext.guest_name}</span>
-                                <span class="text-[11px] text-accentCyan bg-darkBg/80 px-2.5 py-1 rounded-lg border border-emerald-600/30 flex-shrink-0">Картка <i class="fa-solid fa-chevron-right text-[9px] ml-1"></i></span>
+                                <span class="text-[11px] text-accentCyan bg-darkBg/80 px-2.5 py-1 rounded-lg border border-sky-500/30 flex-shrink-0">Картка <i class="fa-solid fa-chevron-right text-[9px] ml-1"></i></span>
                             </button>
                         </div>
                     `;
