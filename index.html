@@ -767,7 +767,10 @@
                         <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-800/50 flex items-center justify-center text-accentCyan text-xl mb-5">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
-
+                        <h3 class="text-xl font-bold text-white mb-3">Знижка 10% для УБД</h3>
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">
+                            Для учасників бойових дій діє знижка <strong class="text-white">10% на проживання</strong> (окрім номера «Люкс») та спеціальна ціна на комплексне харчування.
+                        </p>
 
                         <div class="bg-cyan-950/40 rounded-xl p-3.5 mb-4 border border-accentCyan/30 text-xs sm:text-sm text-gray-200 space-y-1.5">
                             <div class="flex items-center justify-between">
@@ -1578,6 +1581,186 @@
             console.warn('Supabase init warning:', e);
         }
 
+
+        // ЕДИНАЯ ФОРМУЛА РАСЧЕТА, СПРАВОЧНИК НОМЕРОВ И НОРМАЛИЗАЦИИ СЛОТОВ
+        window.MayakFormula = (function () {
+            const ROOM_CATALOG = {
+                '2-х місний номер': {
+                    basePrice: 800,
+                    maxGuests: 2,
+                    defaultGuests: 2,
+                    inventoryCount: 2,
+                    allowsUbd: true,
+                    candidates: ['Деревянный №7', 'Деревянный №12']
+                },
+                '3-х місний номер': {
+                    basePrice: 1050,
+                    maxGuests: 3,
+                    defaultGuests: 3,
+                    inventoryCount: 6,
+                    allowsUbd: true,
+                    candidates: ['Каменный №1', 'Каменный №2', 'Деревянный №1', 'Деревянный №3', 'Деревянный №6']
+                },
+                '4-х місний номер': {
+                    basePrice: 1400,
+                    maxGuests: 4,
+                    defaultGuests: 4,
+                    inventoryCount: 6,
+                    allowsUbd: true,
+                    candidates: ['Деревянный №2', 'Деревянный №4', 'Деревянный №5', 'Деревянный №8', 'Деревянный №9', 'Деревянный №10', 'Деревянный №11']
+                },
+                'Номер «Люкс»': {
+                    basePrice: 1500,
+                    maxGuests: 4,
+                    defaultGuests: 3,
+                    inventoryCount: 4,
+                    allowsUbd: false,
+                    candidates: ['Люкс №1', 'Люкс №2', 'Люкс №3', 'Люкс №4']
+                }
+            };
+
+            const MATRIX_BLOCKS = [
+                {
+                    id: 'lux',
+                    title: 'Блок 1 - Люкс (4 номера)',
+                    rooms: [
+                        { slotKey: 'Люкс №1', label: '№1 (Люкс)' },
+                        { slotKey: 'Люкс №2', label: '№2 (Люкс)' },
+                        { slotKey: 'Люкс №3', label: '№3 (Люкс)' },
+                        { slotKey: 'Люкс №4', label: '№4 (Люкс)' }
+                    ]
+                },
+                {
+                    id: 'wood',
+                    title: 'Блок 2 - Деревянный дом (10 номеров)',
+                    rooms: [
+                        { slotKey: 'Деревянный №1', label: '№1 (3-мест.)' },
+                        { slotKey: 'Деревянный №2', label: '№2 (4-мест.)' },
+                        { slotKey: 'Деревянный №3', label: '№3 (3-мест.)' },
+                        { slotKey: 'Деревянный №4', label: '№4 (4-мест.)' },
+                        { slotKey: 'Деревянный №5', label: '№5 (4-мест.)' },
+                        { slotKey: 'Деревянный №6', label: '№6 (3-мест.)' },
+                        { slotKey: 'Деревянный №8', label: '№8 (4-мест.)' },
+                        { slotKey: 'Деревянный №9', label: '№9 (4-мест.)' },
+                        { slotKey: 'Деревянный №10', label: '№10 (4-мест.)' },
+                        { slotKey: 'Деревянный №11', label: '№11 (4-мест.)' }
+                    ]
+                },
+                {
+                    id: 'stone',
+                    title: 'Блок 3 - Каменные номера (2 номера)',
+                    rooms: [
+                        { slotKey: 'Каменный №1', label: 'Каменный №1 (3-мест.)' },
+                        { slotKey: 'Каменный №2', label: 'Каменный №2 (3-мест.)' }
+                    ]
+                },
+                {
+                    id: 'double_wood',
+                    title: 'Блок 4 - 2-местные номера (№7 и №12)',
+                    rooms: [
+                        { slotKey: 'Деревянный №7', label: '№7 (2-мест.)' },
+                        { slotKey: 'Деревянный №12', label: '№12 (2-мест.)' }
+                    ]
+                }
+            ];
+
+            function cleanCategory(roomType) {
+                return String(roomType || '')
+                    .split(' (')[0]
+                    .replace(/\s*\[[^\]]*\]/g, '')
+                    .trim();
+            }
+
+            function normalizeSlotKey(booking) {
+                const rawNum = String(booking.room_number || '').trim();
+                const lowerType = cleanCategory(booking.room_type).toLowerCase();
+                if (rawNum.toLowerCase().includes('каменный') || rawNum.toLowerCase().includes('камінний')) {
+                    return rawNum.includes('2') ? 'Каменный №2' : 'Каменный №1';
+                }
+                if (rawNum.startsWith('Люкс ') || rawNum.startsWith('Деревянный ') || rawNum.startsWith('Каменный ')) {
+                    return rawNum;
+                }
+                if (lowerType.includes('люкс')) {
+                    return `Люкс №${rawNum.replace(/[^0-9]/g, '') || '1'}`;
+                }
+                const numOnly = rawNum.replace(/[^0-9]/g, '');
+                return numOnly ? `Деревянный №${numOnly}` : rawNum;
+            }
+
+            function getNightRate(category, guests) {
+                const cfg = ROOM_CATALOG[category] || ROOM_CATALOG['2-х місний номер'];
+                if (category === 'Номер «Люкс»' && Number(guests) === 4) return 2000;
+                return cfg.basePrice;
+            }
+
+            function getMealRate(nights, isUbd) {
+                return (isUbd || nights >= 3) ? 550 : 600;
+            }
+
+            function calculateBooking({ category, guests, nights, includeMeals, includeUbd }) {
+                const cfg = ROOM_CATALOG[category] || ROOM_CATALOG['2-х місний номер'];
+                const safeNights = Math.max(0, Number(nights) || 0);
+                const safeGuests = Math.max(1, Number(guests) || 1);
+                const nightRate = getNightRate(category, safeGuests);
+
+                const roomRaw = safeNights * nightRate;
+                const ubdApplied = Boolean(includeUbd && cfg.allowsUbd);
+                const discountAmount = ubdApplied ? Math.round(roomRaw * 0.1) : 0;
+                const roomFinal = roomRaw - discountAmount;
+
+                const mealRate = getMealRate(safeNights, ubdApplied);
+                const mealsAmount = (includeMeals && safeNights > 0) ? safeGuests * mealRate : 0;
+
+                const prepayAmount = ubdApplied ? Math.round(nightRate * 0.9) : nightRate;
+                const totalAmount = roomFinal + mealsAmount;
+
+                return {
+                    nightRate,
+                    roomRaw,
+                    ubdApplied,
+                    discountAmount,
+                    roomFinal,
+                    mealRate,
+                    mealsAmount,
+                    prepayAmount,
+                    totalAmount
+                };
+            }
+
+            function formatRoomTypeWithTags({ category, includeMeals, ubdApplied, discountAmount, mealRate, sourceTag }) {
+                const parts = [category];
+                if (includeMeals) parts.push(`(+ харчування 1 д. × ${mealRate} ₴)`);
+                if (ubdApplied) parts.push(`[УБД -10%: -${discountAmount} ₴]`);
+                if (sourceTag) parts.push(sourceTag);
+                return parts.join(' ');
+            }
+
+            function parseBookingTags(booking) {
+                const raw = String(booking.room_type || '');
+                const ubdMatch = raw.match(/\[УБД\s*-10%(?::\s*-?(\d+)\s*₴)?\]/i);
+                const mealsMatch = raw.match(/\(\+\s*харчування\s*1\s*д\.\s*×\s*(\d+)\s*₴\)/i);
+                return {
+                    hasUbd: Boolean(ubdMatch),
+                    ubdDiscount: ubdMatch && ubdMatch[1] ? Number(ubdMatch[1]) : 0,
+                    hasMeals: Boolean(mealsMatch),
+                    mealRate: mealsMatch && mealsMatch[1] ? Number(mealsMatch[1]) : null,
+                    isOffline: String(booking.booking_source || '').toLowerCase() === 'offline' || raw.includes('[Офлайн')
+                };
+            }
+
+            return {
+                ROOM_CATALOG,
+                MATRIX_BLOCKS,
+                cleanCategory,
+                normalizeSlotKey,
+                getNightRate,
+                getMealRate,
+                calculateBooking,
+                formatRoomTypeWithTags,
+                parseBookingTags
+            };
+        })();
+
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get('admin') === '1') {
             const adminSection = document.getElementById('adminMatrixSection');
@@ -2332,30 +2515,33 @@
                         return;
                     }
 
-                    function getBookingNightRate(rName, gCount, bRate) {
-                        if (rName === 'Номер «Люкс»' && gCount === 4) {
-                            return 2000;
-                        }
-                        return parseInt(bRate, 10);
-                    }
-
-                    let roomSum = 0;
                     let nights = 0;
                     let cursor = new Date(checkIn);
-                    const firstNightRate = getBookingNightRate(selectedRoomName, guestCount, baseRate);
-
                     while (cursor.getTime() < checkOut.getTime()) {
-                        roomSum += getBookingNightRate(selectedRoomName, guestCount, baseRate);
                         nights++;
                         cursor.setDate(cursor.getDate() + 1);
                     }
 
-                    const mealRate = getMealRatePerPerson(nights);
-                    let mealsSum = hasMeals ? calculateMealsSum(nights, guestCount) : 0;
-                    let totalSum = roomSum + mealsSum;
+                    const isUbd = !!(includeUbdCheckbox && includeUbdCheckbox.checked);
+                    const calc = window.MayakFormula.calculateBooking({
+                        category: selectedRoomName,
+                        guests: guestCount,
+                        nights: nights,
+                        includeMeals: hasMeals,
+                        includeUbd: isUbd
+                    });
+                    const firstNightRate = calc.prepayAmount;
+                    const mealRate = calc.mealRate;
+                    const totalSum = calc.totalAmount;
 
                     const payloadWithGuests = {
-                        room_type: selectedRoomName + (hasMeals ? ` (+ харчування 1 д. × ${mealRate} ₴)` : ''),
+                        room_type: window.MayakFormula.formatRoomTypeWithTags({
+                            category: selectedRoomName,
+                            includeMeals: hasMeals,
+                            ubdApplied: calc.ubdApplied,
+                            discountAmount: calc.discountAmount,
+                            mealRate: mealRate
+                        }),
                         booking_source: 'online',
                         room_number: assignedSlotKey,
                         start_date: newStart,
@@ -2918,10 +3104,13 @@
                 const guestCount = bookingObj.guest_count || 2;
                 const guestsText = bookingObj.guest_count ? `${bookingObj.guest_count} гостей` : 'Не вказано';
 
-                const hasMeals = bookingObj.room_type && bookingObj.room_type.includes('харчування');
-                const mealRateForBooking = totalNights >= 3 ? 550 : 600;
+                const tags = window.MayakFormula.parseBookingTags(bookingObj);
+                const hasMeals = tags.hasMeals || (bookingObj.room_type && bookingObj.room_type.includes('харчування'));
+                const mealRateForBooking = tags.mealRate || window.MayakFormula.getMealRate(totalNights, tags.hasUbd);
                 const mealsSum = hasMeals ? (guestCount * mealRateForBooking) : 0;
-                const roomSum = total - mealsSum;
+                const roomFinal = total - mealsSum;
+                const ubdDiscount = tags.hasUbd ? (tags.ubdDiscount || Math.round(roomFinal / 9)) : 0;
+                const roomSum = roomFinal + ubdDiscount;
 
                 let immediateCheckinHtml = '';
                 if (matchedNext) {
@@ -2966,6 +3155,11 @@
                             <span class="text-gray-300">Проживание (${totalNights} ночей):</span>
                             <span class="text-white font-semibold">${roomSum.toLocaleString()} ₴</span>
                         </div>
+                        ${tags.hasUbd ? `
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-accentCyan font-semibold">Скидка УБД (−10%):</span>
+                            <span class="text-accentCyan font-bold">-${ubdDiscount.toLocaleString()} ₴</span>
+                        </div>` : ''}
                         ${hasMeals ? `
                         <div class="flex justify-between items-center text-sm">
                             <span class="text-gray-300">Питание (1 д. × ${guestCount} чел. × ${mealRateForBooking} ₴):</span>
@@ -3000,6 +3194,7 @@
                 loadMatrixData();
             });
 
+            window.MayakMatrix = { refresh: loadMatrixData };
             loadMatrixData();
 
             if (new URLSearchParams(window.location.search).get('admin') === '1' && supabaseClient) {
@@ -3256,7 +3451,9 @@
                     phoneInput.value = '';
                     mealsCheck.checked = false;
 
-                    if (typeof loadMatrixData === 'function') {
+                    if (window.MayakMatrix && typeof window.MayakMatrix.refresh === 'function') {
+                        await window.MayakMatrix.refresh();
+                    } else if (typeof loadMatrixData === 'function') {
                         loadMatrixData();
                     } else {
                         location.reload();
