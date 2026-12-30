@@ -1040,11 +1040,11 @@
             <!-- Легенда кольорів -->
             <div class="flex flex-wrap items-center gap-4 mb-6 text-xs text-gray-300 bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-cyan-500/80 border border-sky-500/80"></div>
+                    <div class="w-4 h-4 rounded bg-emerald-600/80 border border-emerald-400/80"></div>
                     <span>Свободно</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-cyan-500/90 border border-slate-500"></div>
+                    <div class="w-4 h-4 rounded bg-cyan-600/85 border border-cyan-300/80"></div>
                     <span>Забронировано (будущий заезд)</span>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -3001,7 +3001,7 @@
                         const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                         const isTodayCol = (colIso === todayIso);
                         const thClass = isTodayCol
-                            ? "p-1 text-center text-[#b6e0ce] font-semibold w-8 bg-[#365449]/65 rounded-t"
+                            ? "p-1 text-center text-cyan-200 font-bold w-8 bg-cyan-700/65 border-b-2 border-cyan-300 rounded-t"
                             : "p-1 text-center text-gray-400 font-medium w-8";
                         html += `<th class="${thClass}">${d}</th>`;
                     }
@@ -3031,7 +3031,7 @@
                             const pastOccupiedClass = "bg-[#3c4450]/75 text-[#c2cbd6] border-[#596473]/65";
                             let bgClass = isPastCell
                                 ? "bg-[#21272f]/75 text-[#7a8694] border-[#353f4b]/75"
-                                : "bg-cyan-500/80 text-emerald-100 border-sky-500/80";
+                                : "bg-emerald-600/80 text-emerald-50 border-emerald-400/80";
                             let titleText = isPastCell ? "Прошедший день (свободно)" : "Свободно";
                             let clickAction = "";
                             let cellInner = "";
@@ -3054,7 +3054,7 @@
                                 const currentB = activeBooking || checkinBooking;
                                 const promoFlags = getPromoFlags(currentB);
                                 const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
-                                bgClass = "bg-slate-600/85 text-slate-100 border-slate-400 font-semibold";
+                                bgClass = "bg-cyan-600/90 text-white border-cyan-200 ring-1 ring-cyan-300/80 font-semibold";
                                 titleText = `Проживает сегодня: ${currentB.guest_name} (${formatDateUa(currentB.start_date)} - ${formatDateUa(currentB.end_date)})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(currentB));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
@@ -3088,7 +3088,7 @@
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '<i class="fa-solid fa-arrow-right-from-bracket text-[10px]"></i>';
                             } else if (isTodayCell) {
-                                bgClass = "bg-cyan-500/80 text-emerald-100 border-orange-300 ring-1 ring-emerald-300/70 font-semibold";
+                                bgClass = "bg-cyan-500/90 text-slate-950 border-cyan-200 ring-2 ring-cyan-300 font-bold";
                                 titleText = "Сегодня (свободно)";
                             }
 
