@@ -241,7 +241,7 @@
             background-size: 22px 22px;
         }
     
-        /* --- ПК-ОНЛИ АНИМАЦИИ ВХОДА И СКРОЛЛА (выраженный бархатный темп) --- */
+        /* --- ПК-ОНЛИ АНИМАЦИИ ВХОДА И СКРОЛЛА (уровень hero, без конфликтов transition) --- */
         @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
             .hero-bg-zoom {
                 transform: scale(1.12);
@@ -268,19 +268,23 @@
                 100% { opacity: 1; transform: translateY(0) scale(1); }
             }
 
+            /* Появление при скролле через keyframe — не конфликтует с hover-transition */
             .pc-reveal {
                 opacity: 0;
                 transform: translateY(42px) scale(0.96);
-                transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1), transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: opacity, transform;
             }
             .pc-reveal.is-visible {
-                opacity: 1;
-                transform: translateY(0) scale(1);
+                animation: pcRevealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+            }
+            @keyframes pcRevealUp {
+                0% { opacity: 0; transform: translateY(42px) scale(0.96); }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
             }
 
+            /* Плавный hover включается только на уже появившихся карточках */
             .pc-card-hover {
-                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+                transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
             }
             .pc-card-hover:hover {
                 transform: translateY(-8px) scale(1.015);
@@ -3494,7 +3498,7 @@
     </script>
 
     <script>
-        // Плавное появление блоков только на ПК (ширина >= 1024px)
+        // Плавное появление блоков при скролле только на ПК (ширина >= 1024px)
         document.addEventListener('DOMContentLoaded', () => {
             const isDesktop = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches;
             if (!isDesktop) return;
@@ -3507,19 +3511,39 @@
                 el.addEventListener('animationend', () => { el.style.willChange = 'auto'; }, { once: true });
             });
 
-            const targets = document.querySelectorAll('#rooms .bg-cardBg, #promotions .bg-cardBg, #services .bg-cardBg, #advantages .bg-cardBg, #faq .bg-cardBg, #reviews .bg-cardBg');
-            targets.forEach((el, idx) => {
-                if (el.id === 'calculator') return;
-                el.classList.add('pc-reveal', 'pc-card-hover');
-                el.style.transitionDelay = `${(idx % 3) * 140}ms`;
+            // Заголовки секций, блок "О нас", калькулятор, контакты и карта
+            const simpleTargets = document.querySelectorAll(
+                '#about .grid > div, #rooms > div > .text-center, #promotions > div > .text-center, #services > div > .text-center, #advantages > div > .text-center, #faq > div > .text-center, #reviews > div > .text-center, #calculator, #contacts > div > div'
+            );
+            simpleTargets.forEach((el, idx) => {
+                el.classList.add('pc-reveal');
+                el.style.animationDelay = `${(idx % 2) * 120}ms`;
+            });
+
+            // Карточки с каскадным появлением и hover-эффектом
+            const cardSections = ['#rooms', '#promotions', '#services', '#advantages', '#faq', '#reviews'];
+            cardSections.forEach(secSelector => {
+                const cards = document.querySelectorAll(`${secSelector} .bg-cardBg`);
+                cards.forEach((el, idx) => {
+                    if (el.id === 'calculator') return;
+                    el.classList.add('pc-reveal');
+                    el.dataset.addHover = '1';
+                    el.style.animationDelay = `${(idx % 3) * 140}ms`;
+                });
             });
 
             const revealEl = (el) => {
+                if (el.classList.contains('is-visible')) return;
                 el.classList.add('is-visible');
-                window.setTimeout(() => {
-                    el.style.transitionDelay = '0ms';
+                el.addEventListener('animationend', () => {
+                    el.style.animationDelay = '0ms';
                     el.style.willChange = 'auto';
-                }, 1150);
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    if (el.dataset.addHover === '1') {
+                        el.classList.add('pc-card-hover');
+                    }
+                }, { once: true });
             };
 
             if (!('IntersectionObserver' in window)) {
@@ -3534,7 +3558,7 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
             document.querySelectorAll('.pc-reveal').forEach(el => observer.observe(el));
         });
