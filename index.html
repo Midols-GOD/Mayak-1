@@ -1067,6 +1067,14 @@
                     <div class="w-4 h-4 rounded bg-[#222830]/80 border border-[#37414e]/80"></div>
                     <span>Прошедшие дни (свободно)</span>
                 </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 h-4 rounded bg-[#99763f] border border-[#c49e5e] flex items-center justify-center text-[9px] text-cyan-200"><i class="fa-solid fa-shield-halved"></i></div>
+                    <span>Заезд с УБД (−10%)</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-4 h-4 rounded bg-[#99763f] border border-[#c49e5e] flex items-center justify-center text-[9px] text-amber-200"><i class="fa-solid fa-utensils"></i></div>
+                    <span>Заезд с питанием</span>
+                </div>
             </div>
 
 
@@ -2776,6 +2784,31 @@
                 return forms[idx];
             }
 
+            function getPromoFlags(b) {
+                if (!b) return { hasUbd: false, hasMeals: false, anyPromo: false };
+                const tags = (window.MayakFormula && window.MayakFormula.parseBookingTags)
+                    ? window.MayakFormula.parseBookingTags(b)
+                    : { hasUbd: false, hasMeals: false };
+                const raw = String(b.room_type || '').toLowerCase();
+                const hasUbd = Boolean(tags.hasUbd || raw.includes('убд'));
+                const hasMeals = Boolean(tags.hasMeals || raw.includes('харчування') || raw.includes('питание'));
+                return { hasUbd, hasMeals, anyPromo: hasUbd || hasMeals };
+            }
+
+            function getCheckinPromoBadge(b) {
+                const { hasUbd, hasMeals } = getPromoFlags(b);
+                if (hasUbd && hasMeals) {
+                    return '<span class="inline-flex items-center gap-0.5 leading-none"><i class="fa-solid fa-shield-halved text-[9px] text-cyan-200"></i><i class="fa-solid fa-utensils text-[8px] text-amber-200"></i></span>';
+                }
+                if (hasUbd) {
+                    return '<i class="fa-solid fa-shield-halved text-[10px] text-cyan-200 leading-none"></i>';
+                }
+                if (hasMeals) {
+                    return '<i class="fa-solid fa-utensils text-[10px] text-amber-200 leading-none"></i>';
+                }
+                return '';
+            }
+
             function getBookingStatusInfo(b, todayIso) {
                 const isCheckoutToday = (todayIso === b.end_date);
                 const isCheckinToday = (todayIso === b.start_date);
@@ -3001,6 +3034,7 @@
                             let titleText = isPastCell ? "Прошедший день (свободно)" : "Свободно";
                             let clickAction = "";
                             let cellInner = "";
+                            let promoDot = "";
 
                             if (checkoutBooking && checkinBooking) {
                                 bgClass = isTodayCell
@@ -3008,30 +3042,45 @@
                                     : (isPastCell
                                         ? `${pastOccupiedClass} font-medium`
                                         : "bg-gradient-to-r from-[#5c819c] via-[#826f94] to-[#ba945c] text-[#f5f8fa] border-[#b2bfcc]/65 font-semibold");
-                                titleText = `Стыковка: выезд (${checkoutBooking.guest_name}) → заезд (${checkinBooking.guest_name})`;
+                                const promoBadge = getCheckinPromoBadge(checkinBooking);
+                                const promoFlags = getPromoFlags(checkinBooking);
+                                const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
+                                titleText = `Стыковка: выезд (${checkoutBooking.guest_name}) → заезд (${checkinBooking.guest_name})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
-                                cellInner = '⇄';
+                                cellInner = promoBadge ? `<span class="inline-flex items-center gap-0.5">⇄${promoBadge}</span>` : '⇄';
+                                if (promoFlags.anyPromo) promoDot = '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-300 ring-1 ring-[#101622]"></span>';
                             } else if (isTodayCell && (activeBooking || checkinBooking)) {
                                 const currentB = activeBooking || checkinBooking;
+                                const promoFlags = getPromoFlags(currentB);
+                                const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 bgClass = "bg-[#457d67] text-[#f2fbf7] border-[#8ec4ae] ring-1 ring-[#8ec4ae]/85 font-semibold";
-                                titleText = `Заехал / проживает сегодня: ${currentB.guest_name} (${formatDateUa(currentB.start_date)} - ${formatDateUa(currentB.end_date)})`;
+                                titleText = `Заехал / проживает сегодня: ${currentB.guest_name} (${formatDateUa(currentB.start_date)} - ${formatDateUa(currentB.end_date)})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(currentB));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
+                                if (checkinBooking && promoFlags.anyPromo) cellInner = getCheckinPromoBadge(checkinBooking);
+                                if (promoFlags.anyPromo) promoDot = '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-300 ring-1 ring-[#101622]"></span>';
                             } else if (checkinBooking) {
+                                const promoFlags = getPromoFlags(checkinBooking);
+                                const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-l-4 border-l-zinc-300/70`
                                     : "bg-[#99763f] text-[#fff9ee] border-[#c49e5e] border-l-4 border-l-[#ebd8b5]/90 font-semibold";
-                                titleText = `Заезд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})`;
+                                titleText = `Заезд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
+                                cellInner = getCheckinPromoBadge(checkinBooking);
+                                if (promoFlags.anyPromo) promoDot = '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-300 ring-1 ring-[#101622]"></span>';
                             } else if (activeBooking) {
+                                const promoFlags = getPromoFlags(activeBooking);
+                                const promoLabel = [promoFlags.hasUbd ? 'УБД −10%' : '', promoFlags.hasMeals ? 'Питание' : ''].filter(Boolean).join(' + ');
                                 bgClass = isPastCell
                                     ? pastOccupiedClass
                                     : "bg-[#91703b] text-[#fcf6ea] border-[#ba9456] font-semibold";
-                                titleText = `Гость: ${activeBooking.guest_name} | ${formatDateUa(activeBooking.start_date)} - ${formatDateUa(activeBooking.end_date)}`;
+                                titleText = `Гость: ${activeBooking.guest_name} | ${formatDateUa(activeBooking.start_date)} - ${formatDateUa(activeBooking.end_date)}${promoLabel ? ` [${promoLabel}]` : ''}`;
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
+                                if (promoFlags.anyPromo) promoDot = '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-300 ring-1 ring-[#101622]"></span>';
                             } else if (checkoutBooking) {
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-r-4 border-r-zinc-300/70`
@@ -3045,7 +3094,7 @@
                                 titleText = "Сегодня (свободно)";
                             }
 
-                            html += `<td class="p-1 text-center"><div ${clickAction} class="h-7 rounded border ${bgClass} flex items-center justify-center cursor-pointer transition-transform hover:scale-110 text-[10px]" title="${titleText}">${cellInner}</div></td>`;
+                            html += `<td class="p-1 text-center"><div ${clickAction} class="relative h-7 rounded border ${bgClass} flex items-center justify-center cursor-pointer transition-transform hover:scale-110 text-[10px]" title="${titleText}">${cellInner}${promoDot}</div></td>`;
                         }
                         html += `</tr>`;
                     });
