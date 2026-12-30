@@ -1019,7 +1019,7 @@
 
     <!-- ШАХМАТНА ДОШКА ЗАЙНЯТОСТІ (АДМІН-ПАНЕЛЬ) -->
     <div id="adminMatrixSection" class="max-w-7xl mx-auto px-4 py-12 hidden">
-        <div class="bg-cardBg/95 rounded-3xl p-6 sm:p-8 border border-gray-800 shadow-2xl">
+        <div class="bg-[#101622] rounded-3xl p-6 sm:p-8 border border-slate-700/60 shadow-2xl">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                 <div>
                     <h3 class="text-2xl font-bold text-white mb-1"><i class="fa-solid fa-table-cells text-accentCyan mr-2"></i>Шахматная доска занятости (Админ)</h3>
@@ -1040,19 +1040,19 @@
             <!-- Легенда кольорів -->
             <div class="flex flex-wrap items-center gap-4 mb-6 text-xs text-gray-300 bg-darkBg/60 p-3.5 rounded-xl border border-gray-800/80">
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-[#2f7d5b]/45 border border-[#4f9a79]"></div>
+                    <div class="w-4 h-4 rounded bg-[#243832]/70 border border-[#3e5c52]"></div>
                     <span>Свободно</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-[#b37d24] border border-[#cf993e]"></div>
+                    <div class="w-4 h-4 rounded bg-[#7a6035] border border-[#9c7d49]"></div>
                     <span>Забронировано (будущий заезд)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-[#2f7d5b] border border-[#479c77]"></div>
+                    <div class="w-4 h-4 rounded bg-[#386352] border border-[#588a75]"></div>
                     <span>Проживает (сегодня)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-[#356f9c] border border-[#518cb8]"></div>
+                    <div class="w-4 h-4 rounded bg-[#3f5e75] border border-[#5e819c]"></div>
                     <span>Выезд сегодня</span>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -1060,11 +1060,11 @@
                     <span>Стыковка (выезд + заезд)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-zinc-500/40 border border-zinc-300/50"></div>
+                    <div class="w-4 h-4 rounded bg-[#333a42]/70 border border-[#4c5561]/60"></div>
                     <span>Прошедшие дни (жили)</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <div class="w-4 h-4 rounded bg-zinc-800/60 border border-zinc-700/70"></div>
+                    <div class="w-4 h-4 rounded bg-[#1b2026]/70 border border-[#2c343e]/70"></div>
                     <span>Прошедшие дни (свободно)</span>
                 </div>
             </div>
@@ -2787,7 +2787,7 @@
                         type: 'checkout',
                         label: 'ВИЇЗД СЬОГОДНІ (до 10:00)',
                         timeHint: 'Звільняють номер сьогодні до 10:00 ранку',
-                        cardClass: 'border-y border-r border-[#518cb8]/45 border-l-4 border-l-[#518cb8] bg-[#132330]',
+                        cardClass: 'border-y border-r border-[#518cb8]/45 border-l-4 border-l-[#5f829c] bg-[#162029]',
                         badgeClass: 'bg-[#356f9c] text-white',
                         modalBorderClass: 'border-sky-400 bg-[#0c1e38]',
                         iconWrapClass: 'bg-sky-950 border-sky-400/50 text-sky-300'
@@ -2802,7 +2802,7 @@
                         type: 'living',
                         label: isCheckinToday ? 'ЗАЇЗД СЬОГОДНІ (з 10:30)' : 'ПРОЖИВАЮТЬ ЗАРАЗ',
                         timeHint: timeHint,
-                        cardClass: 'border-y border-r border-[#479c77]/45 border-l-4 border-l-[#479c77] bg-[#13261e]',
+                        cardClass: 'border-y border-r border-[#479c77]/45 border-l-4 border-l-[#5b8c77] bg-[#16241f]',
                         badgeClass: 'bg-[#2f7d5b] text-white',
                         modalBorderClass: 'border-emerald-500 bg-[#062419]',
                         iconWrapClass: 'bg-emerald-950 border-emerald-500/50 text-emerald-400'
@@ -2817,7 +2817,7 @@
                         type: 'booked',
                         label: 'ЗАБРОНЬОВАНО',
                         timeHint: timeHint,
-                        cardClass: 'border-y border-r border-[#cf993e]/45 border-l-4 border-l-[#cf993e] bg-[#292011]',
+                        cardClass: 'border-y border-r border-[#cf993e]/45 border-l-4 border-l-[#9e804c] bg-[#241f16]',
                         badgeClass: 'bg-[#b37d24] text-white',
                         modalBorderClass: 'border-amber-500 bg-[#261a08]',
                         iconWrapClass: 'bg-amber-950 border-amber-500/50 text-amber-400'
@@ -2913,7 +2913,7 @@
                                 );
                                 let turnaroundTag = '';
                                 if (hasTurnaround) {
-                                    turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-[#944250] px-3 py-1.5 rounded-xl border border-[#c46877] inline-flex items-center gap-2"><i class="fa-solid fa-arrows-rotate"></i> Стыковка: сразу заезд другой семьи!</div>`;
+                                    turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-[#5e3b45] px-3 py-1.5 rounded-xl border border-[#855a66] inline-flex items-center gap-2"><i class="fa-solid fa-arrows-rotate"></i> Стыковка: сразу заезд другой семьи!</div>`;
                                 } else if (todayIso === b.end_date) {
                                     turnaroundTag = `<div class="mt-2 text-xs font-bold text-white bg-[#356f9c] px-3 py-1.5 rounded-xl border border-[#6ba6d1] inline-flex items-center gap-2"><i class="fa-solid fa-door-open"></i> Виїзд (прибирання номера)</div>`;
                                 }
@@ -2967,7 +2967,7 @@
                         const colIso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                         const isTodayCol = (colIso === todayIso);
                         const thClass = isTodayCol
-                            ? "p-1 text-center text-[#6fd1a6] font-bold w-8 bg-[#2f7d5b]/25 rounded-t"
+                            ? "p-1 text-center text-[#9ec5b4] font-semibold w-8 bg-[#2c443b]/50 rounded-t"
                             : "p-1 text-center text-gray-400 font-medium w-8";
                         html += `<th class="${thClass}">${d}</th>`;
                     }
@@ -2994,10 +2994,10 @@
                             }
 
                             const isPastCell = (cellDateIso < todayIso);
-                            const pastOccupiedClass = "bg-zinc-500/35 text-zinc-200 border-zinc-400/50";
+                            const pastOccupiedClass = "bg-[#313842]/65 text-[#aeb7c2] border-[#49525e]/55";
                             let bgClass = isPastCell
-                                ? "bg-zinc-800/55 text-zinc-500 border-zinc-700/70"
-                                : "bg-[#2f7d5b]/35 text-[#bfe8d4] border-[#4f9a79]/65";
+                                ? "bg-[#1a1f25]/65 text-[#66707d] border-[#2a313b]/65"
+                                : "bg-[#21332e]/65 text-[#9fb8ad] border-[#3a554c]/70";
                             let titleText = isPastCell ? "Прошедший день (свободно)" : "Свободно";
                             let clickAction = "";
                             let cellInner = "";
@@ -3007,41 +3007,41 @@
                                     ? "bg-gradient-to-r from-[#356f9c] via-[#7c4d8a] to-[#2f7d5b] text-white border-emerald-300 ring-2 ring-emerald-300 font-semibold"
                                     : (isPastCell
                                         ? `${pastOccupiedClass} font-medium`
-                                        : "bg-gradient-to-r from-[#356f9c] via-[#7c4d8a] to-[#b37d24] text-white border-fuchsia-300/75 font-semibold");
+                                        : "bg-gradient-to-r from-[#4d6b82] via-[#6b5d78] to-[#9a7b4f] text-[#eef2f5] border-[#9aa5b1]/55 font-semibold");
                                 titleText = `Стыковка: выезд (${checkoutBooking.guest_name}) → заезд (${checkinBooking.guest_name})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '⇄';
                             } else if (isTodayCell && (activeBooking || checkinBooking)) {
                                 const currentB = activeBooking || checkinBooking;
-                                bgClass = "bg-[#2f7d5b] text-white border-[#67bd97] ring-2 ring-[#67bd97] font-semibold";
+                                bgClass = "bg-[#396654] text-[#eef6f2] border-[#78a894] ring-1 ring-[#78a894]/80 font-semibold";
                                 titleText = `Заехал / проживает сегодня: ${currentB.guest_name} (${formatDateUa(currentB.start_date)} - ${formatDateUa(currentB.end_date)})`;
                                 const bJson = encodeURIComponent(JSON.stringify(currentB));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkinBooking) {
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-l-4 border-l-zinc-300/70`
-                                    : "bg-[#b37d24] text-white border-[#deb05b] border-l-4 border-l-white/85 font-semibold";
+                                    : "bg-[#7d6236] text-[#f5efe4] border-[#a38450] border-l-4 border-l-[#d8c7a8]/80 font-semibold";
                                 titleText = `Заезд: ${checkinBooking.guest_name} (${formatDateUa(checkinBooking.start_date)} - ${formatDateUa(checkinBooking.end_date)})`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkinBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (activeBooking) {
                                 bgClass = isPastCell
                                     ? pastOccupiedClass
-                                    : "bg-[#b37d24] text-white border-[#d49f46] font-semibold";
+                                    : "bg-[#765d34] text-[#f2ece0] border-[#997b49] font-semibold";
                                 titleText = `Гость: ${activeBooking.guest_name} | ${formatDateUa(activeBooking.start_date)} - ${formatDateUa(activeBooking.end_date)}`;
                                 const bJson = encodeURIComponent(JSON.stringify(activeBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                             } else if (checkoutBooking) {
                                 bgClass = isPastCell
                                     ? `${pastOccupiedClass} border-r-4 border-r-zinc-300/70`
-                                    : "bg-[#356f9c] text-white border-[#6ba6d1] border-r-4 border-r-white/85 font-medium";
+                                    : "bg-[#405f78] text-[#eaf1f6] border-[#698ca8] border-r-4 border-r-[#b8cde0]/80 font-medium";
                                 titleText = `Выезд до 10:00: ${checkoutBooking.guest_name}`;
                                 const bJson = encodeURIComponent(JSON.stringify(checkoutBooking));
                                 clickAction = `onclick='openBookingModal(decodeURIComponent("${bJson}"))'`;
                                 cellInner = '🚪';
                             } else if (isTodayCell) {
-                                bgClass = "bg-[#2f7d5b]/60 text-white border-[#67bd97] ring-1 ring-[#67bd97]/70 font-semibold";
+                                bgClass = "bg-[#2c473e]/80 text-[#dceae3] border-[#6b9c89]/70 ring-1 ring-[#6b9c89]/50 font-semibold";
                                 titleText = "Сегодня (свободно)";
                             }
 
